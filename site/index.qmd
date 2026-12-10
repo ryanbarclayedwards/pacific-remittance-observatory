@@ -53,6 +53,6 @@ html`<div class="outage-banner">${openOutage
 - [**Methodology**](methodology.qmd): definitions, rendered from the project's own
   methodology document.
 
-The project is run from the Development Policy Centre at the Australian National University.
-Its code, data and complete archive of raw source pages are public on
+The observatory is a personal project by Ryan Barclay Edwards. Its code, data and complete
+archive of raw source pages are public on
 [GitHub](https://github.com/ryanbarclayedwards/pacific-remittance-observatory).

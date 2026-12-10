@@ -35,8 +35,8 @@ website:
         text: Methodology
   page-footer:
     center: >-
-      Development Policy Centre, Crawford School of Public Policy, Australian National
-      University. Not a remittance service.
+      Pacific Remittance Observatory, by Ryan Barclay Edwards. A personal project.
+      Not a remittance service.
 
 execute:
   echo: false

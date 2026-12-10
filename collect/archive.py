@@ -29,9 +29,12 @@ ARCHIVE_ROOT = REPO_ROOT / "archive"
 # flagged and removed rather than continuing to send an unverified claim to every site this
 # project fetches from. Replace with the real repository URL once the maintainer publishes it
 # (CLAUDE.md section 1.5 requires an honest contact URL, not a plausible-looking one).
+# Round 8 (reports/08-expansion.md): the repository is published, so the honest contact URL
+# CLAUDE.md section 1.5 requires is now real. The earlier institutional attribution is removed:
+# this is a personal project, not a Development Policy Centre or ANU product.
 USER_AGENT = (
-    "PacificRemittanceObservatory/0.1 "
-    "(Development Policy Centre, ANU -- repository URL to be added once published)"
+    "PacificRemittanceObservatory/0.2 "
+    "(+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
 )
 
 # Strong, structural phrases specific to known bot-challenge/interstitial products. Deliberately

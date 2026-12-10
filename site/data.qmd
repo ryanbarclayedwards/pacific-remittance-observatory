@@ -72,8 +72,7 @@ Inputs.table(dict, {rows: 50, layout: "auto"})
 ## How to cite
 
 ```{ojs}
-md`> Edwards, Ryan Barclay (2026). *Pacific Remittance Observatory* [dataset]. Development
-> Policy Centre, Crawford School of Public Policy, Australian National University.
+md`> Edwards, Ryan Barclay (2026). *Pacific Remittance Observatory* [dataset].
 > ${REPO}. Commit \`${shortCommit}\`. Accessed [date].
 
 Give the commit hash of the version you used (shown above for the data on this site) alongside

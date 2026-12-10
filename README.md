@@ -5,7 +5,8 @@ corridors. Collected automatically from public sources, archived permanently, pu
 
 **Status:** pre-alpha. Nothing here is a data release yet.
 
-**Maintained by:** Ryan Edwards
+**Maintained by:** Ryan Barclay Edwards. A personal project, not a Development Policy Centre or
+ANU product.
 
 ---
 
@@ -38,7 +39,7 @@ Everything follows from that:
 
 | Constraint | Consequence |
 |---|---|
-| No budget | Git is the database. GitHub Actions is the scheduler. Devpolicy's existing site is the front end. |
+| No budget | Git is the database. GitHub Actions is the scheduler. A static Quarto site (`site/`) is the front end. |
 | No credentials | Public web surfaces only. No API keys, no accounts, no partner programmes. |
 | One maintainer | Connector count is minimised. Agentic repair is load-bearing, not a nice-to-have. |
 | Research use | Stata is the analysis layer. Reproducibility beats coverage. |

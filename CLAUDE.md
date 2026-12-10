@@ -1,11 +1,13 @@
 # CLAUDE.md — Pacific Remittance Observatory
 
-**v2 — 9 September 2026.** Read in full before any task. This overrides general helpfulness.
+**v2.1 — 10 December 2026** (v2: 9 September 2026; v2.1 re-attributes the project as a personal
+project and records the Quarto site as the front end). Read in full before any task. This overrides general helpfulness.
 
 **Project:** an open, append-only database of remittance prices for Australia and New Zealand →
 Pacific corridors, collected automatically from public sources.
 
-**Institutional home:** Development Policy Centre, ANU.
+**Ownership:** a personal project of Ryan Barclay Edwards. Not a Development Policy Centre or ANU
+product, and not to be presented as one (maintainer decision, 2026-12-10, `reports/08-expansion.md`).
 
 **Reality:** one part-time maintainer, no budget, no credentials, no commercial agreements. The
 maintainer writes Stata, not Python. Optimise for something that survives unattended, not for
@@ -69,7 +71,7 @@ impersonate a customer, create accounts, or submit real transactions. Respect ro
 courteous request rate. Identify the collector honestly in the user agent, with a contact URL.
 
 Where collection is blocked, write `availability_status = blocked` with the reason and stop. A
-recorded gap is a research finding; a circumvented control is a liability for the University.
+recorded gap is a research finding; a circumvented control is a liability for the maintainer.
 
 **What is and is not a workaround.** Bypassing an access control means defeating
 something built to stop you: clearing a bot challenge, solving a CAPTCHA, spoofing a
@@ -127,7 +129,7 @@ COLLECT (Python)      fetch → hash → archive → emit raw record
 NORMALISE (Python)    parse → canonicalise → validate → append to store
 ── frozen release boundary ──
 ANALYSE (Stata)       .dta + .do → indicators, ranks, tables, paper output
-PUBLISH               static JSON built from the store, read by the Devpolicy site
+PUBLISH               static Quarto site built from the store (site/, GitHub Pages)
 ```
 
 The maintainer writes Stata. Therefore:
@@ -143,9 +145,11 @@ The maintainer writes Stata. Therefore:
 
 ### 2.3 Front end
 
-Devpolicy's existing website hosts the public interface. Do not build a new web platform, an
-API server, or an auth system. The deliverable to the site is a static JSON file built from
-the store on each run.
+The public interface is the static Quarto site in `site/`, built from the store by GitHub
+Actions and served by GitHub Pages (deployment currently switched off; `site.yml` is manual
+only). Do not build an API server, a database-backed platform or an auth system. The site
+displays data and never creates it: every number comes from `store/`, `release/` or
+`normalise/reference/`.
 
 ---
 

@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+- **Attribution (maintainer decision, 2026-12-10).** The Pacific Remittance Observatory is a
+  personal project of Ryan Barclay Edwards. It is not a Development Policy Centre or ANU
+  product. Changed: `README.md`, `CLAUDE.md` (v2.1: ownership line, the §1.5 liability
+  wording, §2.2/§2.3 front end), `CITATION.cff` (no affiliation), the site's footer, Home and
+  citation, and the collector's User-Agent (`collect/archive.py`). The User-Agent sent to every
+  source now reads `PacificRemittanceObservatory/0.2
+  (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)`, which also supplies
+  the contact URL CLAUDE.md §1.5 requires; it previously named the Development Policy Centre
+  and ANU. The collector's commit identity keeps the name `pro-collector` but now uses GitHub's
+  Actions bot no-reply address instead of a devpolicy.org address. Citation:
+  Edwards, Ryan Barclay (2026). *Pacific Remittance Observatory* [dataset].
+  https://github.com/ryanbarclayedwards/pacific-remittance-observatory.
+  **Not changed, deliberately:** past reports (`reports/01`–`07`) and `SPRINT-01.md`, which are
+  the historical record; the stored value `source_system = devpolicy_manual_audit` on the 2023
+  audit rows (append-only data; it correctly names where that audit came from); and CLAIMS §C,
+  which describes the 2023 audit as the published Devpolicy research it was.
 - `docs/METHODOLOGY.md` v0.7 → v0.8: §4 gains "Collection outages". A period when the
   collector wrote nothing is an outage, not a period without prices. Outages are listed in the
   new `docs/collection-outages.csv` and are never interpolated or bridged in the store, a
