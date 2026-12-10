@@ -1,0 +1,107 @@
+"""normalise/reference/cost.py against Round 4 Task C's committed results (the regression fixture:
+tests/golden/round04_task_c_cost_pct.csv, extracted unchanged from
+scratch/round-04/task_c_full_comparison.csv). If this fails, the implementation has drifted
+from the validated figures -- investigate; never adjust either side to make them agree."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from collect.benchmark_lookup import load_published_rates_from_store
+from normalise.reference import cost
+
+GOLDEN = Path(__file__).parent / "golden" / "round04_task_c_cost_pct.csv"
+
+
+@pytest.fixture(scope="module")
+def golden():
+    return pd.read_csv(GOLDEN, dtype={"observation_id": str})
+
+
+@pytest.fixture(scope="module")
+def same_day():
+    return cost.compute_for_store(carry_forward=False).set_index("observation_id")
+
+
+@pytest.fixture(scope="module")
+def carried():
+    return cost.compute_for_store(carry_forward=True).set_index("observation_id")
+
+
+def test_formula_is_round4_arithmetic():
+    # 200 NZD at a 1.5 benchmark = 300 TOP; 285 received -> 5% cost
+    assert cost.cost_pct_value(200.0, 285.0, 1.5) == pytest.approx(5.0)
+
+
+def test_reproduces_round4_row_by_row(golden, same_day):
+    got = same_day.loc[golden["observation_id"]]
+    expected = golden.set_index("observation_id")["cost_pct_nrbt"]
+    assert (got["cost_pct"].isna().values == expected.isna().values).all()
+    m = expected.notna()
+    assert (got["cost_pct"][m.values].astype(float).values - expected[m].values).max() == pytest.approx(0, abs=1e-9)
+    assert (got["cost_pct"][m.values].astype(float).values - expected[m].values).min() == pytest.approx(0, abs=1e-9)
+    assert m.sum() == 780
+
+
+def test_reproduces_round4_summary_statistics(golden, same_day):
+    g = golden.set_index("observation_id")
+    g["mine"] = same_day.loc[g.index, "cost_pct"].astype(float)
+    matched = g.dropna(subset=["mine", "cost_pp_paper"])
+    assert len(matched) == 780
+    assert round(matched["mine"].corr(matched["cost_pp_paper"]), 3) == 0.988
+    matched = matched.assign(date=matched["collected_at"].str[:10],
+                             key=matched["origin_currency"] + "_" + matched["source_url"])
+    agree = total = 0
+    for _, grp in matched.groupby(["date", "key"]):
+        if len(grp) < 2:
+            continue
+        total += 1
+        agree += grp.loc[grp["mine"].idxmin(), "provider_id"] == grp.loc[grp["cost_pp_paper"].idxmin(), "provider_id"]
+    assert (agree, total) == (110, 110)
+
+
+def test_carry_forward_only_adds_flagged_rows(golden, same_day, carried):
+    ids = golden["observation_id"]
+    exact = same_day.loc[ids, "cost_status"] == "computed"
+    # rows Round 4 matched are unchanged and not flagged
+    assert (carried.loc[ids[exact.values], "cost_pct"].astype(float).values
+            == same_day.loc[ids[exact.values], "cost_pct"].astype(float).values).all()
+    assert not carried.loc[ids[exact.values], "benchmark_is_carried_forward"].astype(bool).any()
+    # every newly computed row is flagged, with its age
+    new = carried.loc[ids[~exact.values]]
+    new = new[new["cost_status"] == "computed"]
+    assert len(new) > 0
+    assert new["benchmark_is_carried_forward"].astype(bool).all()
+    assert (new["benchmark_age_days"].astype(int) >= 1).all()
+
+
+def test_fee_unknown_is_not_computed_and_says_why():
+    published = {}
+    row = {"observation_id": "x", "availability_status": "observed", "amount_received": "1678.94",
+           "fee": None, "amount_sent": "1000", "collected_at": "2026-09-10T21:26:11+00:00",
+           "origin_currency": "AUD"}
+    r = cost.compute_for_observation(row, published)
+    assert r.cost_pct is None and r.cost_status == "fee_unknown" and "fee" in r.cost_reason
+
+
+def test_every_orbitremit_row_is_fee_unknown(carried):
+    store = pd.concat([pd.read_csv(p, dtype=str) for p in sorted(cost.STORE_DIR.glob("2026-*.csv"))])
+    ids = store.loc[(store["connector_id"] == "orbitremit") & (store["availability_status"] == "observed"),
+                    "observation_id"]
+    assert len(ids) > 0
+    assert set(carried.loc[ids, "cost_status"]) == {"fee_unknown"}
+
+
+def test_non_observed_row_is_not_computed():
+    r = cost.compute_for_observation({"observation_id": "e", "availability_status": "error"}, {})
+    assert r.cost_pct is None and r.cost_status == "not_observed"
+
+
+def test_no_benchmark_is_not_computed():
+    row = {"observation_id": "x", "availability_status": "observed", "amount_received": "280",
+           "fee": "0", "amount_sent": "200", "collected_at": "2001-01-01T00:00:00+00:00",
+           "origin_currency": "NZD"}
+    r = cost.compute_for_observation(row, load_published_rates_from_store())
+    assert r.cost_pct is None and r.cost_status == "no_benchmark"
