@@ -1,0 +1,26 @@
+2026/09/09 promo500=1.7348 std(1000)=1.6522 std(5000)=1.6522 std(10000)=1.6522 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] 
+2026/09/09 promo500=1.7341 std(1000)=1.6515 std(5000)=1.6515 std(10000)=1.6515 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/10 promo500=1.7337 std(1000)=1.6512 std(5000)=1.6512 std(10000)=1.6512 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/10 promo500=1.7199 std(1000)=1.6380 std(5000)=1.6380 std(10000)=1.6380 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/11 promo500=1.7225 std(1000)=1.6405 std(5000)=1.6405 std(10000)=1.6405 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/12 promo500=1.7225 std(1000)=1.6405 std(5000)=1.6405 std(10000)=1.6405 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/13 promo500=1.7212 std(1000)=1.6393 std(5000)=1.6393 std(10000)=1.6393 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/14 promo500=1.7155 std(1000)=1.6337 std(5000)=1.6338 std(10000)=1.6338 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/15 promo500=1.7126 std(1000)=1.6311 std(5000)=1.6311 std(10000)=1.6311 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/16 promo500=1.7026 std(1000)=1.6215 std(5000)=1.6215 std(10000)=1.6215 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/17 promo500=1.7081 std(1000)=1.6268 std(5000)=1.6268 std(10000)=1.6268 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/18 promo500=1.7115 std(1000)=1.6300 std(5000)=1.6300 std(10000)=1.6300 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/19 promo500=1.7115 std(1000)=1.6300 std(5000)=1.6300 std(10000)=1.6300 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/20 promo500=1.7092 std(1000)=1.6277 std(5000)=1.6278 std(10000)=1.6278 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/21 promo500=1.7106 std(1000)=1.6292 std(5000)=1.6292 std(10000)=1.6292 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/22 promo500=1.7096 std(1000)=1.6282 std(5000)=1.6282 std(10000)=1.6282 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/23 promo500=1.6911 std(1000)=1.6105 std(5000)=1.6105 std(10000)=1.6105 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/24 promo500=1.6847 std(1000)=1.6045 std(5000)=1.6045 std(10000)=1.6045 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/25 promo500=1.6853 std(1000)=1.6050 std(5000)=1.6050 std(10000)=1.6050 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/26 promo500=1.6853 std(1000)=1.6050 std(5000)=1.6050 std(10000)=1.6050 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/27 promo500=1.6854 std(1000)=1.6051 std(5000)=1.6051 std(10000)=1.6051 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/28 promo500=1.6856 std(1000)=1.6054 std(5000)=1.6054 std(10000)=1.6054 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/29 promo500=1.6779 std(1000)=1.5980 std(5000)=1.5980 std(10000)=1.5980 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/09/30 promo500=1.6684 std(1000)=1.5889 std(5000)=1.5889 std(10000)=1.5889 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/10/01 promo500=1.6645 std(1000)=1.5852 std(5000)=1.5852 std(10000)=1.5852 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
+2026/10/02 promo500=1.6710 std(1000)=1.5914 std(5000)=1.5914 std(10000)=1.5914 premium=5.00% ['promotional', 'new customer', 'first $500', '500 AUD'] store_detail_says_1.7336
