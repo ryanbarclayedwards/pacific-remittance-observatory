@@ -1,0 +1,27 @@
+name: tests
+
+# Round 7 (reports/07-site.md): pytest on every push and pull request, against the exact
+# pinned environment the collector uses. Tests passing locally on an older selectolax is what
+# hid the 2026-10-03 outage. (The collect workflow also runs pytest itself: its own commits,
+# pushed with GITHUB_TOKEN, do not trigger this workflow.)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python -m normalise.validate --strict
