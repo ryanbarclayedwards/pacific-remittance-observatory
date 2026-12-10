@@ -48,6 +48,7 @@ SHORT = ({fee_unknown: "fee not stated", no_benchmark: "no benchmark for this da
 costCell = d => {
   const c = costById.get(d.observation_id)
   if (!c) return html`<span class="status-note">Not computed: no result from the reference implementation</span>`
+  if (c.cost_status === "fee_unknown" && d.fee_statement) return html`<span class="status-note">Not computed: the stated fee is for a different customer than this rate (see <a href="#orbitremits-fee">OrbitRemit's fee</a>)</span>`
   if (c.cost_status !== "computed") return html`<span class="status-note" title="${c.cost_reason}">Not computed: ${SHORT[c.cost_status] ?? c.cost_status}</span>`
   const cf = /^true$/i.test(c.benchmark_is_carried_forward)
   return html`${fmtNum(num(c.cost_pct))}%${cf ? html`<br><span class="status-note">benchmark carried forward ${c.benchmark_age_days} day(s), from ${c.benchmark_source_date}</span>` : ""}`

@@ -207,7 +207,9 @@ def compute_for_store(store_dir: Path = STORE_DIR, *, carry_forward: bool = True
         bid = BENCHMARK_BY_DESTINATION[dest][0]
         rows.append(asdict(compute_for_observation(r, lookups[bid], carry_forward=carry_forward,
                                                    benchmark_source=bid, match=match, publications=pubs[bid])))
-    return pd.DataFrame(rows, columns=list(CostResult.__dataclass_fields__))
+    out = pd.DataFrame(rows, columns=list(CostResult.__dataclass_fields__))
+    out["benchmark_age_days"] = out["benchmark_age_days"].astype("Int64")  # whole days: "1", not "1.0"
+    return out
 
 
 def main(argv=None) -> int:

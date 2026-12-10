@@ -145,7 +145,9 @@ def compute_scenarios(store_dir: Path = STORE_DIR, repo_root: Path = REPO_ROOT) 
         res = new_customer_scenario(r, lookups, pubs, repo_root)
         if res is not None:
             out.append(asdict(res))
-    return pd.DataFrame(out, columns=list(ScenarioResult.__dataclass_fields__))
+    df_out = pd.DataFrame(out, columns=list(ScenarioResult.__dataclass_fields__))
+    df_out["benchmark_age_days"] = df_out["benchmark_age_days"].astype("Int64")  # whole days
+    return df_out
 
 
 def main(argv=None) -> int:
