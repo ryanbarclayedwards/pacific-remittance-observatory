@@ -16,7 +16,9 @@ What this module does NOT assume, by design:
   +5% for Tonga but about +1.1% for Fiji. Only the page's own statement is recorded: that a
   promotional rate applies to new customers, and the cap it states ("the first $500.00").
   No "standard rate" is fitted or stored.
-- **The fee.** No fee amount appears anywhere in the raw bytes; `fee` is null, never zero.
+- **The fee.** No fee amount appears anywhere in the converter page; `fee` is null, never zero.
+  From Round 9 the country page's own fee wording is recorded alongside, verbatim and never
+  applied (collect/orbitremit/fee_statement.py).
 - **Competitors.** The page also carries a "compare our fees" section about other firms. Only
   OrbitRemit's own `<amount> <SRC>` -> `<amount> <DST>` table rows are parsed (CLAUDE.md §1.4:
   never a comparison site's data about other providers).
@@ -220,6 +222,16 @@ def error_observation(
 
 
 def run_corridor(c: Corridor, collection_run_id: str) -> list[dict]:
+    rows = _run_converter(c, collection_run_id)
+    # Round 9: the country page's fee statement, recorded verbatim, never applied as fee
+    # (collect/orbitremit/fee_statement.py). Sought only when the converter gave prices.
+    if any(r["availability_status"] == "observed" for r in rows):
+        from collect.orbitremit.fee_statement import attach, fetch_fee_statement
+        attach(rows, fetch_fee_statement(c.destination_currency))
+    return rows
+
+
+def _run_converter(c: Corridor, collection_run_id: str) -> list[dict]:
     result = fetch_and_archive(PROVIDER_ID, c.source_url, expected=("self.__next_f.push",))
     common = dict(sha256=result.sha256, archive_path=result.archive_path,
                   collected_at=result.fetched_at, collection_run_id=collection_run_id)

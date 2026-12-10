@@ -4,14 +4,16 @@
 export const AUTOMATED_START = "2026-09"; // first month of automated collection
 
 export async function load(d3) {
-  const [manifest, outages, costRows] = await Promise.all([
+  const [manifest, outages, costRows, scenarios] = await Promise.all([
     d3.json("_data/manifest.json"),
     d3.csv("_data/collection-outages.csv"),
     d3.csv("_data/cost.csv"),
+    d3.csv("_data/scenarios.csv"),
   ]);
   return {
     manifest,
     outages,
+    scenarios,
     costById: new Map(costRows.map(r => [r.observation_id, r])),
     openOutage: outages.find(o => !o.last_missed_slot_utc),
     loadStore: pred => Promise.all(

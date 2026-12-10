@@ -9,8 +9,8 @@ from collect.orbitremit.corridor import PROVIDER_ID, PROVIDER_NAME_RAW, Corridor
 
 SOURCE_URL = "https://www.orbitremit.com/currency-converter/aud-to-fjd"
 CONNECTOR_ID = "orbitremit.aud_fjd"
-CONNECTOR_VERSION = "0.1.1"
-METHODOLOGY_VERSION = "0.9"
+CONNECTOR_VERSION = "0.2.0"  # 0.2.0 (Round 9): records the country page's fee statement
+METHODOLOGY_VERSION = "0.12"
 
 CORRIDOR = Corridor(
     connector_id=CONNECTOR_ID,

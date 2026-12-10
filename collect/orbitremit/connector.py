@@ -42,8 +42,8 @@ PROVIDER_ID = "orbitremit"
 PROVIDER_NAME_RAW = "OrbitRemit"
 SOURCE_URL = "https://www.orbitremit.com/currency-converter/aud-to-top"
 CONNECTOR_ID = "orbitremit"
-CONNECTOR_VERSION = "0.2.1"
-METHODOLOGY_VERSION = "0.4"
+CONNECTOR_VERSION = "0.3.0"  # 0.3.0 (Round 9): records the Tonga page's fee statement
+METHODOLOGY_VERSION = "0.12"
 
 PROMO_CAP_AUD = 500.0  # OrbitRemit's own advertised cap for the new-customer promotional rate
 
@@ -292,6 +292,16 @@ def error_observation(
 
 
 def run(collection_run_id: str) -> list[dict]:
+    rows = _run_converter(collection_run_id)
+    # Round 9: the Tonga page's fee statement, recorded verbatim, never applied as fee
+    # (collect/orbitremit/fee_statement.py). Sought only when the converter gave prices.
+    if any(r["availability_status"] == "observed" for r in rows):
+        from collect.orbitremit.fee_statement import attach, fetch_fee_statement
+        attach(rows, fetch_fee_statement("TOP"))
+    return rows
+
+
+def _run_converter(collection_run_id: str) -> list[dict]:
     result = fetch_and_archive(PROVIDER_ID, SOURCE_URL, expected=("self.__next_f.push",))
     collected_at = result.fetched_at
 

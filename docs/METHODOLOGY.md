@@ -1,9 +1,12 @@
-# METHODOLOGY v0.11 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
+# METHODOLOGY v0.12 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
 
 **Do not treat this as settled.** Sections marked OPEN are research decisions for the
 maintainer, not implementation details for an agent.
 
 **Version history:**
+- v0.12 (2026-12-11) adds to §2.5 a fee statement that is recorded but not applied, and
+  labelled scenarios. First uses: OrbitRemit's country-page fee wording, and the
+  "new customer, first transfer" scenario (`reports/09-fees-timing.md`).
 - v0.11 (2026-12-11) **changes the definition of which benchmark rate a quote is compared
   with** (§2.3, "Matching a quote to a benchmark"). It was the rate for the UTC date of
   `collected_at`. It is now the most recent rate published at or before the quote's
@@ -217,6 +220,32 @@ Store the amount, the currency, whether it is included in the send amount, wheth
 promotional or waived, and whether a recipient-side or intermediary fee is excluded.
 
 **A zero advertised fee is never a zero cost.**
+
+**A fee statement that does not fit the quote is recorded, not applied — decided,
+2026-12-11.** A provider may publish a fee on a page other than the quote, for a different
+customer or condition than the quote describes. Example: OrbitRemit's country page states "$4
+per transaction" to Tonga, while its converter shows new-customer rates, and a new customer's
+first transfer is fee-free. Such wording is archived on every run and stored verbatim in
+`fee_statement` (schema v0.6), with its own archived artefact. It is never parsed into `fee`,
+which stays `null`, and total cost stays unclosed. A fee is never moved from one customer type
+to another, never given a currency or payment method the source does not state, and never
+applied to rows collected before the statement was first archived.
+
+**Labelled scenarios — decided, 2026-12-11.** Where the provider's own archived pages state
+both the rate and the fee for one named kind of customer, the reference implementation
+(`normalise/reference/scenarios.py`) may compute total cost for that customer as a
+**scenario**: derived from stored rows plus the archived statement, never stored as an
+observation, always shown under its label, never as "the provider's cost", and never averaged
+or merged with other prices (CLAUDE.md §6.2). A scenario is built only when the archived pages
+support every part of it. Current scenarios:
+
+- *OrbitRemit, new customer, first transfer, paid by bank transfer or PayID:* the published
+  rate and a fee of 0 ("The fee-free promotion is valid on your first transfer only and applies
+  when you pay via bank transfer or PayID"). The rate is promotional up to $500 (in the
+  currency sent) and a published blend above that. It is a once-only promotional price.
+- *OrbitRemit, returning customer:* **not built.** No page states the rate a returning
+  customer gets (above $500 the table is a blend for new customers), and "$4" is not given a
+  currency or payment method.
 
 ## 3. Collection methods — never mixed silently
 

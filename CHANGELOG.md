@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- **OrbitRemit fee statement, recorded and not applied** (maintainer decision 2026-12-11,
+  option A). `schema/observation.schema.json` v0.5 → v0.6 appends `fee_statement`,
+  `fee_statement_source_url`, `fee_statement_raw_payload_sha256` and
+  `fee_statement_raw_payload_path`. `normalise.validate` requires the statement's artefact to
+  resolve, like the fee's. The three OrbitRemit connectors (`orbitremit` 0.2.1 → 0.3.0,
+  `orbitremit.aud_fjd` and `orbitremit.nzd_top` 0.1.1 → 0.2.0) archive the corridor's
+  country page (`/tonga`, `/fiji`) on every run and store its FAQ fee answer and first-transfer
+  footnote verbatim. `fee` stays null. A failed country page leaves the statement null with
+  the reason and never stops the rate rows. **Migration:** additive. Existing rows stay valid
+  with the new fields empty, and month files gain four trailing columns on their next append.
+- **Labelled scenarios** (`normalise/reference/scenarios.py`, METHODOLOGY v0.11 → v0.12 §2.5):
+  "OrbitRemit, new customer, first transfer, paid by bank transfer or PayID" (published rate,
+  fee 0, from the archived statement). It is derived only and never stored, and only for rows
+  that carry an archived statement. No returning-customer scenario: no page states the rate
+  such a customer gets (CLAIMS I6). `site/prep.sh` builds `scenarios.csv`, and Latest prices
+  shows the statement verbatim, explains why OrbitRemit's total cost is not shown, and shows
+  the scenario beside BNZ. **Migration:** none for stored data.
 - **`docs/METHODOLOGY.md` v0.10 → v0.11: change of definition (§2.3).** A quote is compared
   with the most recent benchmark rate published at or before its `collected_at`, no longer
   the rate for the UTC date of `collected_at`. A date-only rate counts as published from its

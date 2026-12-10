@@ -1,7 +1,8 @@
 #!/bin/sh
 # Prepare site/_data/ for `quarto preview` / `quarto render`. Run from anywhere.
-# Copies the store byte-for-byte (no transformation), and computes the only derived figure
-# (cost_pct) with the canonical reference implementation -- never with site code.
+# Copies the store byte-for-byte (no transformation), and computes the derived figures
+# (cost_pct, and the labelled scenarios) with the canonical reference implementation --
+# never with site code.
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/.." && pwd)
@@ -13,6 +14,7 @@ cp "$ROOT"/store/observations/*.csv "$OUT/store/"
 cp "$ROOT/schema/observation.schema.json" "$OUT/"
 cp "$ROOT/docs/collection-outages.csv" "$OUT/"
 (cd "$ROOT" && "$PY" -m normalise.reference.cost --out "$OUT/cost.csv")
+(cd "$ROOT" && "$PY" -m normalise.reference.scenarios --out "$OUT/scenarios.csv")
 # manifest of store files (names only) and the commit this build was made from
 "$PY" - "$OUT" "$ROOT" <<'PYEOF'
 import json, subprocess, sys

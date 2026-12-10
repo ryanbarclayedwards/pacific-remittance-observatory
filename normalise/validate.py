@@ -2,7 +2,7 @@
 
 CI gate (CLAUDE.md section 5): validates every row in store/observations/*.csv against
 schema/observation.schema.json, confirms every raw_payload_sha256 (and, from schema v0.5, every
-fee_raw_payload_sha256) resolves to a real file under archive/, and checks the arithmetic sanity gates (amount_received > 0, fee >= 0,
+fee_raw_payload_sha256; from v0.6, every fee_statement_raw_payload_sha256) resolves to a real file under archive/, and checks the arithmetic sanity gates (amount_received > 0, fee >= 0,
 amount_sent > 0) for rows with availability_status = "observed". Read-only; never writes.
 
 **Every check either runs or the validator fails loudly** (Round 9). Until Round 9 the schema's
@@ -152,20 +152,21 @@ def check_archive_resolves(obs: dict) -> str | None:
     return None
 
 
-def check_fee_archive_resolves(obs: dict) -> str | None:
+def check_fee_archive_resolves(obs: dict, prefix: str = "fee") -> str | None:
     """Schema v0.5: a fee read from a second page carries that page's own archived artefact,
-    which must resolve exactly like raw_payload_sha256 (CLAUDE.md section 1.2)."""
-    sha = obs.get("fee_raw_payload_sha256")
-    path = obs.get("fee_raw_payload_path")
+    which must resolve exactly like raw_payload_sha256 (CLAUDE.md section 1.2). Schema v0.6:
+    the same for a fee statement (prefix="fee_statement")."""
+    sha = obs.get(f"{prefix}_raw_payload_sha256")
+    path = obs.get(f"{prefix}_raw_payload_path")
     if not sha:
-        return "fee_raw_payload_path is set but fee_raw_payload_sha256 is missing" if path else None
+        return f"{prefix}_raw_payload_path is set but {prefix}_raw_payload_sha256 is missing" if path else None
     if not path:
-        return "fee_raw_payload_sha256 is set but fee_raw_payload_path is missing"
+        return f"{prefix}_raw_payload_sha256 is set but {prefix}_raw_payload_path is missing"
     full = REPO_ROOT / path
     if not full.is_file():
-        return f"fee_raw_payload_path {path!r} does not exist"
+        return f"{prefix}_raw_payload_path {path!r} does not exist"
     if full.name != f"{sha}.json.gz":
-        return f"fee_raw_payload_path {path!r} does not match fee_raw_payload_sha256 {sha!r}"
+        return f"{prefix}_raw_payload_path {path!r} does not match {prefix}_raw_payload_sha256 {sha!r}"
     return None
 
 
@@ -220,9 +221,10 @@ def validate_all(*, exemptions: dict[tuple[str, str], str] | None = None,
             archive_error = check_archive_resolves(obs)
             if archive_error:
                 all_errors.append(f"{row_label}: {archive_error}")
-            fee_archive_error = check_fee_archive_resolves(obs)
-            if fee_archive_error:
-                all_errors.append(f"{row_label}: {fee_archive_error}")
+            for prefix in ("fee", "fee_statement"):
+                fee_archive_error = check_fee_archive_resolves(obs, prefix)
+                if fee_archive_error:
+                    all_errors.append(f"{row_label}: {fee_archive_error}")
 
             for arithmetic_error in check_arithmetic(obs):
                 all_errors.append(f"{row_label}: {arithmetic_error}")
