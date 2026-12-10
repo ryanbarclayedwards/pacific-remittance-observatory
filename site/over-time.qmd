@@ -47,6 +47,15 @@ How many Tongan pa'anga each provider quoted for one Australian or New Zealand d
 the National Reserve Bank of Tonga's published rate (grey line). Fees are **not** included
 here: see total cost below.
 
+::: {.callout-warning}
+## NZD benchmark: unexplained movements under review
+The National Reserve Bank of Tonga's NZD series shows movements of 5–10% (up to 15%) on a few
+dates that are not explained: 26 Jan 2017, 27 Nov 2023, 2 Feb 2024, 14 Mar 2025,
+**19 May – 4 June 2025** (about +10% for 13 published days, above the AUD rate), and 7 Sep 2026.
+They are drawn exactly as stored, neither smoothed nor removed, while the cause is checked
+(possibly the bank's own figures, possibly how they were read). See `CLAIMS.md` H3.
+:::
+
 ```{ojs}
 viewof period = Inputs.radio(new Map([["Whole period", "all"], ["2023 audit", "2023"], ["2026 automated", "2026"]]), {value: "all", label: "Show"})
 viewof orbitAmount = Inputs.select(Array.from(new Set(auto.map(d => d.amount_sent))).sort((a, b) => num(a) - num(b)), {value: "1000.0", label: "OrbitRemit amount sent (AUD)"})
@@ -84,9 +93,7 @@ Plot.plot({
 OrbitRemit's rate includes a promotional rate for new customers on the first A$500 sent, so
 the rate shown depends on the amount chosen. **Grey shading is a collection outage**, when the collector recorded nothing;
 choose "2026 automated" to see it labelled. Weekend values of the benchmark repeat the bank's
-last business-day rate, as published on its page. A few short-lived jumps in the NZD
-benchmark (for example 19 May to 5 June 2025) are shown exactly as parsed from the bank's
-archived historical table. They have not been explained yet and are not smoothed or removed.
+last business-day rate, as published on its page. See the note above about unexplained movements in the NZD benchmark.
 :::
 
 ```{ojs}

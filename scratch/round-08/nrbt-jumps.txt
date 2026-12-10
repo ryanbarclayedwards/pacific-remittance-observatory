@@ -1,0 +1,33 @@
+AUD rows 2396 days >=4% from 21-day rolling median: 3
+  2017-01-26 to 2017-01-26: 1 published day(s), rate 1.9139-1.9139, +14.5% to +14.5% vs rolling median; connector benchmarks.nrbt.historical_backfill
+  2020-03-19 to 2020-03-20: 2 published day(s), rate 1.3831-1.3856, -4.2% to -4.1% vs rolling median; connector benchmarks.nrbt.historical_backfill
+NZD rows 2399 days >=4% from 21-day rolling median: 5
+  2017-01-26 to 2017-01-26: 1 published day(s), rate 1.8355-1.8355, +15.0% to +15.0% vs rolling median; connector benchmarks.nrbt.historical_backfill
+  2023-11-27 to 2023-11-27: 1 published day(s), rate 1.4999-1.4999, +5.1% to +5.1% vs rolling median; connector benchmarks.nrbt.historical_backfill
+  2024-02-02 to 2024-02-02: 1 published day(s), rate 1.5117-1.5117, +5.4% to +5.4% vs rolling median; connector benchmarks.nrbt.historical_backfill
+  2025-03-14 to 2025-03-14: 1 published day(s), rate 1.4533-1.4533, +5.0% to +5.0% vs rolling median; connector benchmarks.nrbt.historical_backfill
+  2026-09-07 to 2026-09-07: 1 published day(s), rate 1.5473-1.5473, +11.3% to +11.3% vs rolling median; connector benchmarks.nrbt.historical_backfill
+2025-05-12..06-10 NRBT rates (store):
+origin_currency                 AUD                 NZD
+day                                                    
+2025-05-12       1.5322427175098359   1.408851966771334
+2025-05-13        1.526630203430967  1.4029244497087037
+2025-05-14       1.5426336669451743  1.4100709976752512
+2025-05-15        1.534593325603664  1.4068291370867647
+2025-05-16        1.532854331990373   1.404926589553535
+2025-05-19        1.530937439244073  1.5512357260230214
+2025-05-20       1.5388155978090132  1.5557078088114151
+2025-05-21        1.530890230940097   1.554918960957142
+2025-05-22       1.5331350536046318  1.5563551573416965
+2025-05-23        1.529460548003179  1.5519299046803658
+2025-05-26       1.5429209728394535   1.557383931764129
+2025-05-27       1.5402480139797385   1.558318503598961
+2025-05-28       1.5353428789067585  1.5524294479719105
+2025-05-29        1.531256330725635  1.5549020575289227
+2025-05-30       1.5351808331657562  1.5569936428017215
+2025-06-03       1.5395847034444594   1.566180337615418
+2025-06-04       1.5346404201482735   1.560989344758296
+2025-06-05       1.5412315355158592   1.421171643907697
+2025-06-06       1.5413023143414122  1.4222793795233295
+2025-06-09       1.5404403072629445  1.4211640052840877
+2025-06-10        1.543751482180475  1.4261327181857648
