@@ -5,7 +5,7 @@ toc: true
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START} from "./common.js"
+import {load, num, fmtTs, fmtNum, AUTOMATED_START, collectingNow, corridorLabel} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -26,9 +26,24 @@ into one of three tiers (Methodology §3 and the register below):
 - **Tier 2:** a public calculator returns a quote without an account.
 - **Tier 3:** unobservable: no public price, a login required, or automated access blocked.
 
-As of the latest register check (9 September 2026), **one** provider is actually being
-collected (OrbitRemit, Australia → Tonga), alongside the National Reserve Bank of Tonga's
-published rates as a benchmark. Most candidate providers are Tier 3.
+```{ojs}
+//| output: false
+recentRows = loadStore(f => f.slice(0, 7) >= AUTOMATED_START)
+coverageNow = {
+  const now = collectingNow(recentRows)
+  const byProvider = d3.groups(now.providers, d => d.provider_name_raw)
+  const list = byProvider.map(([n, v]) => `${n} (${v.map(corridorLabel).join(", ")})`)
+  const banks = now.benchmarks.map(d => d.provider_name_raw)
+  const join = a => a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`
+  return {n: byProvider.length, list: join(list), banks: join(banks)}
+}
+```
+
+```{ojs}
+md`From the newest month of data, **${coverageNow.n}** provider${coverageNow.n === 1 ? " is" : "s are"} actually
+being collected: ${coverageNow.list}, alongside the published rates of ${coverageNow.banks} as
+benchmarks. Most candidate providers are Tier 3 (register last re-triaged 10 December 2026).`
+```
 
 ## The cheapest providers in 2023 cannot be observed now
 

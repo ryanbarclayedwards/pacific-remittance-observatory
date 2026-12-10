@@ -5,7 +5,7 @@ toc: false
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START} from "./common.js"
+import {load, num, fmtTs, fmtNum, AUTOMATED_START, collectingNow, corridorLabel} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -40,23 +40,38 @@ html`<div class="outage-banner">${openOutage
 
 ## What this is not
 
-- **It is not a remittance service.** You cannot send money here, and nothing on this site is
+```{ojs}
+//| output: false
+recentRows = recent
+coverageNow = {
+  const now = collectingNow(recentRows)
+  const byProvider = d3.groups(now.providers, d => d.provider_name_raw)
+  const list = byProvider.map(([n, v]) => `${n} (${v.map(corridorLabel).join(", ")})`)
+  const banks = now.benchmarks.map(d => d.provider_name_raw)
+  const join = a => a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`
+  return {n: byProvider.length, list: join(list), banks: join(banks)}
+}
+```
+
+```{ojs}
+md`- **It is not a remittance service.** You cannot send money here, and nothing on this site is
   an offer or a recommendation.
 - **It is not comprehensive.** It covers only the providers whose prices can be read from a
   public page without an account, a login or getting past a block. At the moment that is very
-  few: one money transfer operator on one corridor (Australia → Tonga), plus the National
-  Reserve Bank of Tonga's published exchange rates as a reference point. The providers that
-  were cheapest in our 2023 audit cannot currently be observed at all. See
-  [Coverage](coverage.qmd) for what that means for the figures shown.
+  few: ${coverageNow.list}, plus the published exchange rates of ${coverageNow.banks} as
+  reference points. The providers that were cheapest in our 2023 audit cannot currently be
+  observed at all. See [Coverage](coverage.qmd) for what that means for the figures shown.
 - **It is not real-time.** Prices are read once a day, at a time that varies (see
-  [Methodology](methodology.qmd) §4), and every figure shows when it was collected.
+  [Methodology](methodology.qmd) §4), and every figure shows when it was collected.`
+```
 
 ## What you can find here
 
 - [**Latest prices**](latest.qmd): the most recent price recorded for each provider and
   amount, with how old it is.
 - [**Over time**](over-time.qmd): the 2023 manual audit and the automated series since
-  September 2026, shown separately because they were collected in different ways.
+  September 2026, shown separately because they were collected in different ways, for each
+  destination collected.
 - [**Coverage**](coverage.qmd): which providers can and cannot be observed, and why.
 - [**Data**](data.qmd): download everything, the data dictionary, and how to cite it.
 - [**Methodology**](methodology.qmd): definitions, rendered from the project's own

@@ -6,7 +6,7 @@ page-layout: full
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START} from "./common.js"
+import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -22,8 +22,7 @@ is the headline: it is what the recipient actually gets for the amount sent. Pri
 ```{ojs}
 //| output: false
 rows = loadStore(f => f.slice(0, 7) >= AUTOMATED_START)
-providerRows = rows.filter(d => d.provider_id !== "nrbt" && !d.connector_id.startsWith("benchmarks.")
-                                && d.collection_method !== "manual_audit")
+providerRows = rows.filter(isProviderRow)
 builtAt = new Date(manifest.built_at)
 ageDays = ts => Math.floor((builtAt - new Date(ts)) / 86400000)
 METHOD = ({
@@ -38,8 +37,12 @@ groupKey = d => [d.provider_id, d.origin_currency, d.destination_currency, d.amo
                  d.option_id || d.option_name_raw || "", d.collection_method].join("|")
 latestObserved = Array.from(
   d3.rollup(providerRows.filter(d => d.availability_status === "observed"), v => d3.greatest(v, d => d.collected_at), groupKey).values()
-).sort((a, b) => d3.ascending(a.provider_name_raw, b.provider_name_raw) || d3.ascending(num(a.amount_sent), num(b.amount_sent)))
-latestAttempt = Array.from(d3.rollup(providerRows, v => d3.greatest(v, d => d.collected_at), d => d.provider_id).values())
+).sort((a, b) => d3.ascending(a.provider_name_raw, b.provider_name_raw)
+  || d3.ascending(a.origin_currency + a.destination_currency, b.origin_currency + b.destination_currency)
+  || d3.ascending(num(a.amount_sent), num(b.amount_sent)))
+// One line per connector (a provider can have several corridors), in name then corridor order.
+latestAttempt = Array.from(d3.rollup(providerRows, v => d3.greatest(v, d => d.collected_at), d => d.connector_id).values())
+  .sort((a, b) => d3.ascending(a.provider_name_raw, b.provider_name_raw) || d3.ascending(a.origin_currency + a.destination_currency, b.origin_currency + b.destination_currency))
 SHORT = ({fee_unknown: "fee not stated", no_benchmark: "no benchmark for this date", amount_received_missing: "amount received missing", not_observed: "not a price observation"})
 costCell = d => {
   const c = costById.get(d.observation_id)
@@ -53,11 +56,11 @@ costCell = d => {
 ```{ojs}
 html`<h2>Collection status by provider</h2>
 <table class="obs-table table table-sm">
-<thead><tr><th>Provider</th><th>Last collection attempt</th><th>Result</th><th>Newest price</th></tr></thead>
+<thead><tr><th>Provider</th><th>Corridor</th><th>Last collection attempt</th><th>Result</th><th>Newest price</th></tr></thead>
 <tbody>${latestAttempt.map(d => {
-  const newest = d3.max(providerRows.filter(r => r.provider_id === d.provider_id && r.availability_status === "observed"), r => r.collected_at)
+  const newest = d3.max(providerRows.filter(r => r.connector_id === d.connector_id && r.availability_status === "observed"), r => r.collected_at)
   const age = newest ? ageDays(newest) : null
-  return html`<tr><td>${d.provider_name_raw}</td><td>${fmtTs(d.collected_at)}</td>
+  return html`<tr><td>${d.provider_name_raw}</td><td>${d.origin_currency} → ${d.destination_currency}</td><td>${fmtTs(d.collected_at)}</td>
     <td>${d.availability_status}${d.availability_status !== "observed" ? html`<br><span class="status-note">${d.status_detail}</span>` : ""}</td>
     <td>${fmtTs(newest)}${age != null && age > 3 ? html`<br><strong>${age} days old at build time</strong>${openOutage ? " (collection outage, see Home)" : ""}` : ""}</td></tr>`
 })}</tbody></table>`
@@ -89,23 +92,37 @@ html`<table class="obs-table table table-sm">
 **Reading this table.** A fee shown as "Not stated by source" is unknown, not zero, and total
 cost is not computed for that row: the cost formula (Methodology §2.2) only includes a fee if
 it was taken out before the amount received, so with the fee unknown it could understate the
-cost. OrbitRemit's rates include a promotional rate for new customers on the first A$500 of a
-transfer, so its larger amounts get a blend of the promotional and standard rates. The
-promotion's own description stored in the data quotes figures that were never updated after
-10 September 2026 (a known defect, `CLAIMS.md` H2), so it is not reproduced here.
+cost. OrbitRemit's rates include a promotional rate for new customers on the first $500 of a
+transfer (in the currency sent), so its larger amounts get a blend of the promotional and
+standard rates. For OrbitRemit Australia → Tonga, the promotion's own description stored in the
+data quotes figures that were never updated after 10 September 2026 (a known defect,
+`CLAIMS.md` H2), so it is not reproduced here. A **reconstructed** price is calculated from a
+bank's published exchange rate and fee schedule, and is not a live quote. A fee of zero is not
+a low cost: the bank's margin is in its exchange rate, which total cost captures.
 :::
 
-## Benchmark: National Reserve Bank of Tonga
+## Benchmarks: receiving-country central banks
 
-A reference rate, not a provider. Cost figures compare what a provider delivers with what
-this rate would deliver (Methodology §2.3).
+Reference rates, not providers. Cost figures compare what a provider delivers with what the
+receiving country's central bank rate would deliver (Methodology §2.3). Each corridor is
+compared only with its own country's bank, never another's.
 
 ```{ojs}
-benchRows = Array.from(d3.rollup(rows.filter(d => d.provider_id === "nrbt" && d.availability_status === "observed"),
-  v => d3.greatest(v, d => d.collected_at), d => d.origin_currency).values())
+//| output: false
+benchAll = rows.filter(d => isBenchmark(d) && d.availability_status === "observed")
+benchRows = Array.from(d3.rollup(benchAll, v => d3.greatest(v, d => d.collected_at), d => d.provider_id, d => d.origin_currency))
+  .flatMap(([, m]) => Array.from(m.values()))
+  .sort((a, b) => d3.ascending(a.destination_currency, b.destination_currency) || d3.ascending(a.origin_currency, b.origin_currency))
+```
+
+```{ojs}
+html`${Array.from(new Set(benchRows.map(d => d.destination_currency))).flatMap(c => benchmarkNotes(html, benchAll.filter(d => d.destination_currency === c), c)).map(n => callout(html, n))}`
+```
+
+```{ojs}
 html`<table class="obs-table table table-sm">
-<thead><tr><th>Rate</th><th>Value</th><th>Date the bank says it applies</th><th>Collected at</th></tr></thead>
-<tbody>${benchRows.map(d => html`<tr><td>1 ${d.origin_currency} in ${d.destination_currency}</td>
-  <td class="num">${fmtNum(num(d.provider_fx_rate), 4)}</td><td>${d.source_last_updated || "—"}</td>
+<thead><tr><th>Bank</th><th>Rate</th><th>Value</th><th>Date the bank says it applies</th><th>Collected at</th></tr></thead>
+<tbody>${benchRows.map(d => html`<tr><td>${d.provider_name_raw}</td><td>1 ${d.origin_currency} in ${d.destination_currency}</td>
+  <td class="num">${fmtNum(num(d.provider_fx_rate), 4)}</td><td>${d.source_last_updated || (d.provider_quote_timestamp || "").slice(0, 10) || "—"}</td>
   <td>${fmtTs(d.collected_at)}<br><span class="status-note">${ageDays(d.collected_at)} days old at build time</span></td></tr>`)}</tbody></table>`
 ```
