@@ -51,6 +51,77 @@ the round proceeds.
 7. **Provider triage** under the `client_api` rule. The results are in §3.1, and **nothing has
    been built yet.**
 
+**After triage, the maintainer approved three builds, a detector fix, a takedown contact, and
+a recorded (not built) next round.** The items below follow that brief, in order.
+
+8. **Challenge detector false positive** (`831e6c7`). `collect/archive.detect_challenge()` used
+   to treat the mere presence of an `_Incapsula_Resource` script as a challenge, so ANZ
+   Australia's real rates page was flagged. It now judges the response: (1) if the connector's
+   expected content is present, it is not a challenge; (2) a visible challenge phrase ("Incapsula
+   incident ID", "Pardon Our Interruption", Cloudflare's interstitial text and so on) is one;
+   (3) a refusal status (403/429) **together with** a bot-management script is one; (4)
+   otherwise, not. A script reference alone is never enough. ANZ's real page is now a negative
+   fixture (`tests/fixtures/challenge-pages/anz-au-real-rates-page-2026-12-10.html`) and the
+   Round 2 Incapsula challenge stays positive at both 200 and 403. NRBT and OrbitRemit pass their
+   expected content. No stored row had ever been flagged by the removed marker (checked: 0).
+9. **Takedown contact** (`1913936`, METHODOLOGY v0.9). `[CONTACT]` in METHODOLOGY §8 and the
+   README is replaced by: open an issue on the GitHub repository, giving the file path and the
+   reason. No email address is published. CHANGELOG has the migration note.
+10. **Build 1: OrbitRemit AUD→FJD + Reserve Bank of Fiji** (`1b88225`, data `cacd97b`).
+    - `collect/orbitremit/corridor.py` is a shared, corridor-generic version of the OrbitRemit
+      parser (it reproduces the existing AUD→TOP connector's output exactly on that fixture, but
+      the AUD→TOP connector itself is left untouched). The promotion's cap and new-customer
+      wording are parsed from each page, never assumed (CLAIMS I3); no fee is stated, so `fee`
+      is null.
+    - `collect/benchmarks/rbf/` reads the homepage "Exchange Rates" panel (foreign units per
+      FJ$1, dated), refuses if the heading, date or a currency is missing, and inverts to FJD per
+      AUD/NZD (CLAIMS I1). **RBF publishes current rates only** (CLAIMS I2), so the Fiji benchmark
+      series begins on 2026-12-10, the first collection day, with no backfill.
+    - `normalise/reference/cost.py` now picks the benchmark by destination currency (TOP → NRBT,
+      FJD → RBF). An unmapped destination gives `no_benchmark` with the reason; there is never a
+      substitute benchmark (CLAUDE.md §6.5).
+11. **Schema v0.5** (`5c3f0f8`). BNZ's fee comes from a second page, so a row needs to trace it
+    to its own archived artefact: `fee_schedule_date`, `fee_source_url`,
+    `fee_raw_payload_sha256` and `fee_raw_payload_path` are appended (trailing columns, so the
+    store's header-widening migration applies). The validator gains a gate that a fee hash
+    resolves in `archive/`, like the main one. Additive; every stored row still validates.
+12. **Build 2: BNZ NZD→TOP, Tier 1 `published_tariff`** (`0baa243`, data `1ccac25`). Reads TT
+    sell for TOP from the server-rendered `ForeignExchangeRatesTable` JSON, only after checking
+    the page's own orientation sentence ("foreign units to one NZ Dollar"). The stated effective
+    time is stored as `source_last_updated` (Pacific/Auckland, ISO). The fee ("Self-service
+    online: sending a foreign currency" → "No charge") is 0.0 NZD, from the archived fee page.
+    **The fee schedule states no date of its own, so `fee_schedule_date` is null** (CLAIMS I4).
+    Rows at NZ$200, 500 and 1,000; every `status_detail` begins "RECONSTRUCTED", and the site
+    shows them as reconstructed, not live.
+13. **Build 3: OrbitRemit NZD→TOP** (`40c490f`; fix `d308d04`; data `d105c3c`). The same shared
+    module on `/currency-converter/nzd-to-top`. **A defect shipped and was fixed forward:** React
+    chunk ids are hexadecimal (`$L7f`, `$L80`) and the hoisted-row regex only matched decimal,
+    so the first live run (`run-20261210T120531Z-073321ba`, v0.1.0) wrote 8 rows, missing
+    NZ$10,000. It is kept as recorded (append-only) and documented as CLAIMS H4. v0.1.1 matches
+    hex; the re-run (`run-20261210T120748Z-87348a1c`) wrote 9 rows. The same fix went into the
+    AUD→TOP connector (0.2.1) and AUD→FJD (0.1.1). The connector commit itself was made with one
+    failing test because a `&&` chain took `tail`'s exit code, not pytest's; I now check
+    pytest's own exit status.
+14. **Registration.** All three connectors and the RBF benchmark are in `collect/run.py`, so
+    the daily workflow runs them, and `collect/report_failures.py`'s health check and 3-day
+    staleness check apply to them automatically (both iterate over the registry; `tests/test_run.py`
+    checks the registry against each module's constants). Raw fixtures and offline golden tests
+    exist for each (`tests/test_orbitremit_corridor.py`, `tests/test_rbf.py`, `tests/test_bnz.py`).
+15. **Site** (`ceaf929`). No page names a provider, corridor or benchmark any more: Over time
+    has a "Sent to" selector built from the destinations in the store, one colour per automated
+    provider (fixed order, folding past the palette's three-series cap), squares for
+    reconstructed quotes, and total cost for any provider whose cost closes. Latest shows status
+    per connector and every benchmark bank. Home and Coverage compute "what is collected" from
+    the newest month of data. **Benchmark notes travel with the series**: the NRBT NZD note on
+    Tonga and, on any Fiji chart or table, "the Reserve Bank of Fiji publishes only its current
+    rates … this benchmark series starts on 2026-12-10, the day collection began. Nothing before
+    that date is shown, and nothing is filled in." Design otherwise unchanged; all five pages
+    checked headless with no OJS errors. Not deployed; `site.yml` stays manual.
+16. **PROVIDERS.md** (`e0e68b2`). BNZ's row records that Round 2's result has reversed; a
+    standing note says triage should be re-run every few months because sites change both
+    ways; Remitly and Western Union recorded as hard stops; Wise and ANZ Australia recorded in a
+    new "Next round" table with their conditions; RBF and OrbitRemit rows updated.
+
 ---
 
 ## 3. Findings
@@ -97,3 +168,61 @@ unless the page's own script calls it, and none needing an identity was called a
 
 **Not proposed:** adding OrbitRemit NZD→TOP to the same connector. The page shape is the same,
 so it would cost little, but it is a corridor expansion you didn't ask for.
+
+### 3.2 Rows from the local runs (2026-12-10)
+
+All runs were local, appended to `store/observations/2026-12.csv` through the normal collector.
+Full tables: `scratch/round-08/run1-rows.txt` (RBF + OrbitRemit FJD), `run2-rows.txt` (NRBT +
+BNZ), `run3-rows.txt` (the NZD→TOP comparison).
+
+| Connector | Corridor | Key values |
+|---|---|---|
+| `benchmarks.rbf` | AUD→FJD, NZD→FJD | 1.52648 and 1.25849 FJD per unit, dated 2026-12-10 |
+| `orbitremit.aud_fjd` | AUD→FJD | 8 rows, A$5 to A$5,000. A$500 → FJ$760.50 (1.521); A$1,000 → FJ$1,504.30; fee not stated |
+| `benchmarks.nrbt` | NZD→TOP, AUD→TOP | 1.344086 and 1.615248 TOP per unit, "Last Updated: 10 December 2026" |
+| `bnz` | NZD→TOP | TT sell 1.2295; NZ$200 → T$245.90, 500 → 614.75, 1,000 → 1,229.50; fee 0.0; **cost_pct 8.53%** against same-day NRBT (not carried forward) |
+| `orbitremit.nzd_top` | NZD→TOP | v0.1.1: 9 rows. 1.3002 up to NZ$500 (new-customer promotion), 1.2693 at 1,000, 1.2445 at 5,000, 1.2414 at 10,000; fee not stated, so cost not computed |
+
+`validate --strict` reports all rows valid after every run; the full test suite passes (107).
+
+### 3.3 The first live comparison: one corridor, a bank and a specialist, one benchmark
+
+NZD→TOP now has BNZ (Tier 1, reconstructed) and OrbitRemit (Tier 2, public quote) against the
+same NRBT NZD rate on the same day. **What can be said:**
+
+- BNZ's whole cost is in its rate: its fee is zero, and its total cost is 8.53% at every
+  amount. A zero fee is not a low cost (CLAUDE.md §6.3).
+- OrbitRemit's quoted rate sits 3.26% below the benchmark up to NZ$500 and 5.57% below at
+  NZ$1,000. The NZ$500-and-under rate is a new-customer promotion; larger amounts blend
+  promotional and standard rates.
+
+**What cannot be said:** that OrbitRemit is cheaper overall. Its page states no fee, so its
+total cost cannot be closed, and a rate gap is not a total cost. The site shows OrbitRemit's
+rate on the rate chart and leaves it off the cost chart with the reason. Nor is either a
+statement about the market: one day, two providers, and BNZ's figure is reconstructed from a
+published table, not a quote a customer was given.
+
+### 3.4 Smaller findings
+
+- **NRBT `source_last_updated` is not ISO.** Live NRBT rows store the bank's own words ("10
+  December 2026") where the schema says `date-time`. `jsonschema` does not enforce `format` by
+  default, so the validator passes it. It is not changed here (it is a connector change, and
+  stored rows are append-only); proposed for its own PR, with the validator then enforcing the
+  format.
+- **Day alignment across time zones.** BNZ's effective time (00:57 on 11 December, NZ time) and
+  NRBT's latest published date (10 December) were matched because the cost lookup keys on the
+  UTC date of collection, while BNZ's own stated time was already the next calendar day in
+  New Zealand. "Same day" therefore depends on which clock is used. It is flagged here, not changed; any change belongs in
+  METHODOLOGY with a version bump.
+- **The 2026-12 file holds two `orbitremit.nzd_top` runs on one day** (v0.1.0 and v0.1.1). Both
+  are kept. The site's "latest" picks the newest row for each provider, corridor and amount.
+
+### 3.5 Still open
+
+- **Outage O1 / CLAIMS H1 is not closed.** These were local runs. The first scheduled run of the
+  fixed workflow (19:00 UTC, 2026-12-10) should close it; its end date then goes in
+  `docs/collection-outages.csv` and CLAIMS H1.
+- **Next round (recorded, not built):** Wise (its own quote at 1,000 only, never the competitor
+  quotes on the same page) and ANZ Australia (`client_api`; fee table undated). See
+  PROVIDERS.md, "Next round".
+- Pages remains off. The site is built from the store but not deployed.
