@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://devpolicy.org/pro/schema/observation.schema.json",
+  "$id": "https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/schema/observation.schema.json",
   "title": "Remittance price observation",
-  "description": "One observation = one service option, one corridor, one amount, one collection event. DRAFT v0.3 (2026-09-10: added benchmark_is_carried_forward, benchmark_age_days). v0.2 added rate_is_promotional, promotion_detail. Reconciled against the real 2023 audit files in Round 4 (reports/04-historical.md) -- fit cleanly, no distortion, no field without a documented home.",
+  "description": "One observation = one service option, one corridor, one amount, one collection event. DRAFT v0.4 (2026-12-10: added client_api to collection_method, which METHODOLOGY v0.3 and CLAUDE.md section 3 already define; $id moved off devpolicy.org, as this is a personal project). v0.3 (2026-09-10: added benchmark_is_carried_forward, benchmark_age_days). v0.2 added rate_is_promotional, promotion_detail. Reconciled against the real 2023 audit files in Round 4 (reports/04-historical.md) -- fit cleanly, no distortion, no field without a documented home.",
   "type": "object",
   "required": [
     "observation_id", "collection_run_id", "collected_at",
@@ -27,8 +27,8 @@
 
     "collection_method": {
       "type": "string",
-      "enum": ["published_tariff", "public_quote", "manual_audit"],
-      "description": "published_tariff = reconstructed arithmetically from a public FX table and fee schedule. NEVER present as a live quote."
+      "enum": ["published_tariff", "client_api", "public_quote", "manual_audit"],
+      "description": "published_tariff = reconstructed arithmetically from a public FX table and fee schedule, read from the page's server-rendered HTML. client_api = reconstructed the same way, from the public, unauthenticated JSON/XHR endpoint the page's own script calls (CLAUDE.md section 1.5); a distinct brittleness profile, never folded into published_tariff. Neither is a live quote: NEVER present either as one. public_quote = a quote returned by a public calculator for fixed inputs. manual_audit = recorded by hand (the 2023 audit)."
     },
     "source_system": { "type": "string" },
     "source_url": { "type": "string" },

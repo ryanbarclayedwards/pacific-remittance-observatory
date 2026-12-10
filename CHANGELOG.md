@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `schema/observation.schema.json` v0.3 → v0.4: `collection_method` gains `client_api`
+  (already defined by METHODOLOGY v0.3 and CLAUDE.md §3, but missing from the enum, so any
+  `client_api` connector would have failed validation; found by the site's data dictionary,
+  `reports/07-site.md` §3.10). The field's description now defines all four values. `$id`
+  moves from a devpolicy.org URL to the repository. **Migration:** none needed. The change is
+  additive: every existing row stays valid and no stored row changes.
 - **Licence added** (`LICENSE`, maintainer decision 2026-12-10): code MIT; observations, derived
   data, schema and documentation CC BY 4.0; holder Ryan Barclay Edwards. `archive/` (and
   third-party content kept as evidence or test fixtures) holds copies of third-party pages,
