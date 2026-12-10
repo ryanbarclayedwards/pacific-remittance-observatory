@@ -1,0 +1,28 @@
+{
+ "url": "https://www.westpac.com.au/personal-banking/services/currency-converter/",
+ "final_url": "https://www.westpac.com.au/personal-banking/services/foreign-exchange-rates/",
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=UTF-8",
+  "content-length": "27933",
+  "connection": "keep-alive",
+  "date": "Thu, 10 Dec 2026 07:35:34 GMT",
+  "x-frame-options": "SAMEORIGIN",
+  "accept-ranges": "bytes",
+  "cache-control": "max-age=600",
+  "expires": "Thu, 10 Dec 2026 07:45:34 GMT",
+  "content-encoding": "gzip",
+  "x-ua-compatible": "IE=edge",
+  "content-security-policy": "frame-ancestors 'self';",
+  "strict-transport-security": "max-age=16070400;",
+  "vary": "Accept-Encoding",
+  "x-cache": "Miss from cloudfront",
+  "via": "1.1 f3405208f368b682f8c8a96590ab1596.cloudfront.net (CloudFront)",
+  "x-amz-cf-pop": "SYD62-P2",
+  "x-amz-cf-id": "MlI_sbjFpWOg6vOPqXs32gjOsu_w4lBkrdKLCglErtY28SR15pfUlw==",
+  "age": "4460"
+ },
+ "sha256": "539f8443d349cd60f7d21d9b96cdbff1b531e09ad94a34933801f1a4ff21beee",
+ "fetched_at": "2026-12-10T07:35:31.146461+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

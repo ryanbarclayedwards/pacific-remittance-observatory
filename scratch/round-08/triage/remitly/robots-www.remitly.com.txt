@@ -1,0 +1,126 @@
+User-Agent: *
+
+# Account, login and transaction flows
+Disallow: /oauth/
+Disallow: /transfer/receipt/
+Disallow: /transfer/receipt$
+Disallow: /transfer/payouts/
+Disallow: /*/transfer/
+Disallow: /*/*/users/settings
+Disallow: /*/*/users/share
+Disallow: /*/*/users/register
+Disallow: /*/*/users/change_language
+Disallow: /*/*/resolution/
+Disallow: /*/*/resolution$
+Disallow: /*/*/claim/
+Disallow: /*/*/wallet/
+Disallow: /*/*/oauth/claimLogin
+Disallow: /pay/
+
+# Beacons, internal search and redirect-only parameters
+Disallow: /pixelmetrics/
+Disallow: /*/*/help/search-results
+Disallow: /*/*/help/sendflow-redirect/
+Disallow: /*?exchange=
+Disallow: /*&exchange=
+
+# Tracking and promo parameters
+Disallow: /*?fb_campaign=
+Disallow: /*&fb_campaign=
+Disallow: /*?g_acctid=
+Disallow: /*&g_acctid=
+Disallow: /*?rtid=
+Disallow: /*&rtid=
+Disallow: /*?promo_code=
+Disallow: /*&promo_code=
+
+# Retired campaign and terms pages
+Disallow: /*/stilt
+Disallow: /*/fbasia
+Disallow: /*/free-transaction-terms-and-conditions
+Disallow: /*/fx-terms-and-conditions
+Disallow: /*/fx-free-transaction-terms-and-conditions
+Disallow: /*/transfer-bonus-free-transaction-terms-and-conditions
+Disallow: /*/transfer-bonus-terms-and-conditions
+Disallow: /*/discount-free-transaction-terms-and-conditions
+Disallow: /*/fx-discount-free-transaction-terms-and-conditions
+Disallow: /*/fx-discount-referral-terms-and-conditions
+Disallow: /*/referred-by-sender-discount-tnc
+Disallow: /*/quora
+Disallow: /*/youtube-latin-america
+Disallow: /*/us-hurricane-florence-free-txn-tnc
+Disallow: /*/hurricane-michael-free-txn-tnc
+Disallow: /*/transfer-bonus-tnc
+Disallow: /*/transfer-bonus-free-txn-tnc
+Disallow: /*/amazon-gift-card
+Disallow: /*/*/facebook$
+Disallow: /*/proof_of_work/
+Disallow: /*/log_pow_metric
+Disallow: /*/sendpesospromo
+Disallow: /*/tvamobeephl
+Disallow: /*/special-fx-cap-free-txn-tnc
+Disallow: /*/special-fx-cap-tnc
+Disallow: /*/special-fx-cap-free-txn-eg-tnc
+Disallow: /*/special-fx-cap-free-transfer-tnc
+Disallow: /*/special-fx-cap-free-txn-sem-tnc
+Disallow: /*/special-fx-cap-free-txn-500-tnc
+Disallow: /*/special-fx-cap-free-txn-500-sem-tnc
+Disallow: /*/special-fx-cap-free-txn-500-tnc-treatment
+Disallow: /*/FX-free-txn-gc-tnc
+Disallow: /*/free-txn-gc-tnc
+Disallow: /*/special-fx-cap-test-free-txn-tnc
+Disallow: /*/special-referral-program
+Disallow: /*/seafarer-fx-account-credit-free-transfer-tnc
+Disallow: /*/free-transfer-tnc
+Disallow: /*/fx-tnc
+Disallow: /*/fx-plus-freetxn-tnc
+Disallow: /*/fx-stt-tnc
+Disallow: /*/fx-plus-free-txn-referral-terms
+Disallow: /*/NamamaskoPo2019tnc
+Disallow: /*/free-transfer-nth-tnc
+Disallow: /*/fx-promo-nth-tnc
+Disallow: /*/namamaskopostt
+Disallow: /*/tvamobeeindia
+Disallow: /*/freelancers-referred
+
+# Referral share pages
+Disallow: /*/*/share-*-*
+Allow: /*/*/help/article/share-transfer-details$
+Allow: /*/*/swift-codes/*/*/share-*$
+
+# Other excluded pages
+Disallow: /*/*/home/complaints$
+Disallow: /*/*/home/key-service$
+Disallow: /*/*/home/error$
+Disallow: /fr/en/home/send_to/morocco
+
+Disallow: /in/*/*
+Allow: /in/*/receive-money
+
+Disallow: /r/*
+
+# Blog
+Disallow: /blog/*?s=
+Disallow: /blog/search/
+Disallow: /blog/*/anexo/
+Disallow: /blog/*/fichier_joint/
+Disallow: /blog/*/archivo_adjunto/
+Disallow: /blog/wp-admin/
+Allow: /blog/wp-admin/admin-ajax.php
+Disallow: /blog/wp-includes/
+Allow: /blog/wp-includes/js/
+Allow: /blog/wp-includes/css/
+Allow: /blog/wp-includes/blocks/
+Allow: /blog/wp-includes/fonts/
+Allow: /blog/wp-includes/images/
+
+# Link-preview fetchers
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: Twitterbot
+User-agent: LinkedInBot
+Allow: /
+
+Sitemap: https://www.remitly.com/sitemap/index.xml
+Sitemap: https://www.remitly.com/sitemap/cms/index.xml
+Sitemap: https://www.remitly.com/blog/sitemap_index.xml

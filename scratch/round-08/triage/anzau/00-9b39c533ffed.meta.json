@@ -1,0 +1,31 @@
+{
+ "url": "https://www.anz.com.au/personal/travel-international/foreign-exchange-rates/",
+ "final_url": "https://www.anz.com.au/personal/travel-international/foreign-exchange-rates/",
+ "status": 200,
+ "headers": {
+  "etag": "\"0d11b75c\"",
+  "last-modified": "Thu, 10 Dec 2026 04:09:43 GMT",
+  "content-type": "text/html;charset=utf-8",
+  "content-length": "23128",
+  "content-encoding": "gzip",
+  "cache-control": "max-age=60, public",
+  "age": "1",
+  "date": "Thu, 10 Dec 2026 07:35:33 GMT",
+  "x-dispatcher": "dispatcher1apsoutheast2-29625426",
+  "x-vhost": "publish",
+  "content-security-policy": "frame-ancestors 'self' https://anz.sharepoint.com;",
+  "access-control-allow-methods": "POST, GET, OPTIONS",
+  "access-control-max-age": "1000",
+  "access-control-allow-headers": "x-requested-with, Content-Type, Origin, authorization, accept, client-security-token",
+  "x-content-type-options": "nosniff",
+  "accept-ranges": "bytes",
+  "vary": "Accept-Encoding,User-Agent,Origin",
+  "x-frame-options": "SAMEORIGIN",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "x-cdn": "Imperva",
+  "x-iinfo": "54-69705686-69700248 2cNN RT(1796888131193 2932) q(0 1 1 -1) r(1 1)"
+ },
+ "sha256": "9b39c533ffedef06cc07979d2d9bfc90f6f9084ef9177838bfba7f89dafdf339",
+ "fetched_at": "2026-12-10T07:35:31.225541+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

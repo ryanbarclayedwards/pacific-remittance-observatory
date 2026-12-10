@@ -1,0 +1,22 @@
+{
+ "url": "https://api.remitly.com/robots.txt",
+ "final_url": "https://api.remitly.com/robots.txt",
+ "status": 200,
+ "headers": {
+  "server": "CloudFront",
+  "date": "Thu, 10 Dec 2026 07:33:09 GMT",
+  "content-type": "text/plain; charset=utf-8",
+  "content-length": "23",
+  "connection": "keep-alive",
+  "x-cache": "FunctionGeneratedResponse from cloudfront",
+  "via": "1.1 0e61cdf08a154ac7d647c2dc742467a6.cloudfront.net (CloudFront)",
+  "x-amz-cf-pop": "SYD62-P2",
+  "alt-svc": "h3=\":443\"; ma=86400",
+  "x-amz-cf-id": "6u1oAp4t30yEAa6xqEo9uWXia9XRbikZt2SNKKZ1xKEfazF4cViKmg==",
+  "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+  "vary": "Origin"
+ },
+ "sha256": "603587120bf7a39aaec16e02e0665735019d2281f3bf16ae1eaa57d532dc5372",
+ "fetched_at": "2026-12-10T07:33:06.324593+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

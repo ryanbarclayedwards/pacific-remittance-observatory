@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /api/ #Siverstripe APIs
+Disallow: /content/ #Silverstripe api for cards
+Disallow: /XMLFeed/ #Rates feeds
+Disallow: /static/www/html/
+Disallow: /search/
+Disallow: /search/api/search/
+Disallow: /client/
+
+Sitemap: https://www.bnz.co.nz/sitemap.xml

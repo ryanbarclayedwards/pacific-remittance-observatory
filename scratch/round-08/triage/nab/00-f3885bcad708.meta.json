@@ -1,0 +1,30 @@
+{
+ "url": "https://www.nab.com.au/personal/international-banking/foreign-exchange-rates",
+ "final_url": "https://www.nab.com.au/personal/international-banking/foreign-exchange-rates",
+ "status": 200,
+ "headers": {
+  "last-modified": "Thu, 10 Dec 2026 07:05:37 GMT",
+  "etag": "\"75645-6624233d63289-gzip\"",
+  "x-vhost": "publish",
+  "content-type": "text/html;charset=utf-8",
+  "accept-ranges": "bytes",
+  "x-served-by": "cache-wsi-ysbk1060052-WSI",
+  "x-timer": "S1796886741.213880,VS0,VS0,VE2",
+  "vary": "Accept-Encoding",
+  "x-akamai-transformed": "0 - 0 -",
+  "content-encoding": "gzip",
+  "cache-control": "max-age=1200",
+  "expires": "Thu, 10 Dec 2026 07:55:34 GMT",
+  "date": "Thu, 10 Dec 2026 07:35:34 GMT",
+  "transfer-encoding": "chunked",
+  "connection": "keep-alive, Transfer-Encoding",
+  "set-cookie": "X-NAB-Geo=OC; path=/; secure, _abck=F5A5048730B3257E626694543A2AF26C~-1~YAAQNGcoF0ES4ACiAQAAMALhXhFunJsoZrU8eztqg8h+7FR9N48lIhHC2JT28iCW6j+6Q76hdYhhvPIIHZE2fxXYvcUqACDS1TisTReoymd6XFwfFIzHf/YHFBLHKfhHNQTGK5ZSNlhCljyi4orarzRqQBDCKmmhcgLbJa0QQGoCWnQZ9WVlBx6ldw7WGdc3e6eagskjNrO9V6jkLCl0HDhZGJTDCRpfy18lZr3iBDWkH4Y/zw1aqzg7vEzLWBwoPBwc/L6mv3V8FCSkqUe/rgZUmubQ41Z1WB5a4APBa+MLAmLusZz81O3Wd60lHXjhhdWwUrEMlDfM9K5ln2JRcWwjq6k7OotFxHqaSYj7Snh1my9zICsIMAc75wZtUUElB3CuyUqktdbwRwPSbv6j0IJG5wFL6VlnbW0QfjeBod95ehr9VysNp1Iv4qKPatKj/oPMUik=~-1~-1~-1~-1~-1; Domain=.nab.com.au; Path=/; Expires=Fri, 10 Dec 2027 07:35:34 GMT; Max-Age=31536000; Secure, bm_sz=CC0F295BC6F322BD19CF78AF23045206~YAAQNGcoF0IS4ACiAQAAMALhXgIxpXksyhhGsfUp3UqPwQzH3eBU+8JAZBY/bCh/314gKFv6HsodTxjT7QWlHkKQ0UP/g1SuVZifnkxr6n36+WocfMDqst5zVJywoq1QnDa/xDeZtoavaTd37lp/EmT3RDXrGPFJpvyADOeQkGsY6ZfFaaxYlgFfZ/PbxDCzEWV3fXio8iwfCydxDzJQGcN6a+eAi7hDN5L8FajdTTxrieHCF3okMaijVejOZxFyMpUAbb19QvQLk+yDXMAsZnFMF9qN9XJ27n/fgfVilHSFP3keCR7GbqKQiOlCfBW3oppVuxgxJtoh/IVhEVZyxHBkbfSe7bZF3SXfoS18MA==~3359282~4605241; Domain=.nab.com.au; Path=/; Expires=Thu, 10 Dec 2026 11:35:34 GMT; Max-Age=14400",
+  "x-origin": "green",
+  "x-content-type-options": "nosniff",
+  "strict-transport-security": "max-age=31536000 ; includeSubDomains ; preload",
+  "content-disposition": "Inline"
+ },
+ "sha256": "f3885bcad708b39387382170eb8ccea2da64ed6ec8d4768ad235440461b34aca",
+ "fetched_at": "2026-12-10T07:35:31.384465+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

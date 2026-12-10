@@ -1,0 +1,25 @@
+{
+ "url": "https://www.bnz.co.nz/personal-banking/international/exchange-rates",
+ "final_url": "https://www.bnz.co.nz/personal-banking/international/exchange-rates",
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=utf-8",
+  "content-length": "27869",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "x-frame-options": "sameorigin",
+  "x-content-type-options": "nosniff",
+  "x-xss-protection": "1",
+  "cache-control": "must-revalidate, no-transform, max-age=120",
+  "expires": "Thu, 10 Dec 2026 07:37:35 GMT",
+  "etag": "\"5ad89a2c71b86bcadb0ffc2ebfeba15b-gzip\"",
+  "content-encoding": "gzip",
+  "date": "Thu, 10 Dec 2026 07:35:35 GMT",
+  "connection": "keep-alive",
+  "vary": "Accept-Encoding",
+  "strict-transport-security": "max-age=31536000 ; includeSubDomains ; preload",
+  "akamai-grn": "0.2f672817.1796888134.ada1781b"
+ },
+ "sha256": "b6bfc9290d6de1a20373fdf02570de814e731f135099f682a7f029851123a30f",
+ "fetched_at": "2026-12-10T07:35:31.255287+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

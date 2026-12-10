@@ -1,0 +1,28 @@
+{
+ "url": "https://www.stgeorge.com.au/help/calculators/currency-converter",
+ "final_url": "https://www.stgeorge.com.au/help/calculators/foreign-exchange-rates",
+ "status": 200,
+ "headers": {
+  "content-type": "text/html; charset=UTF-8",
+  "content-length": "12530",
+  "connection": "keep-alive",
+  "date": "Thu, 10 Dec 2026 07:35:34 GMT",
+  "x-frame-options": "SAMEORIGIN",
+  "accept-ranges": "bytes",
+  "cache-control": "max-age=600",
+  "expires": "Thu, 10 Dec 2026 07:45:34 GMT",
+  "content-encoding": "gzip",
+  "x-ua-compatible": "IE=edge",
+  "content-security-policy": "frame-ancestors 'self';",
+  "strict-transport-security": "max-age=16070400;",
+  "vary": "Accept-Encoding",
+  "x-cache": "Miss from cloudfront",
+  "via": "1.1 a677a54d2bd52e067b40a37705f17fa0.cloudfront.net (CloudFront)",
+  "x-amz-cf-pop": "SYD3-P3",
+  "x-amz-cf-id": "T5OgxYtt56bSVzx4XsRv3ZmH1EOXUUIyWv9eVZMTZUX4ksjdTGNAmg==",
+  "age": "4255"
+ },
+ "sha256": "2439e0e5aee12842d7d9455cd54fb05210fe4e4b2592caaabff63f23c8127193",
+ "fetched_at": "2026-12-10T07:35:31.309657+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

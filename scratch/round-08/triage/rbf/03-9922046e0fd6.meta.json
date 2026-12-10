@@ -1,0 +1,29 @@
+{
+ "url": "https://www.rbf.gov.fj/sitemap_index.xml",
+ "final_url": "https://www.rbf.gov.fj/sitemap_index.xml",
+ "status": 200,
+ "headers": {
+  "date": "Thu, 10 Dec 2026 07:30:56 GMT",
+  "content-type": "text/xml; charset=UTF-8",
+  "content-length": "431",
+  "connection": "keep-alive",
+  "vary": "Accept-Encoding, Accept-Encoding",
+  "x-sucuri-id": "16007",
+  "x-frame-options": "SAMEORIGIN",
+  "x-content-type-options": "nosniff",
+  "strict-transport-security": "max-age=31536000; includeSubdomains; preload, max-age=15768000",
+  "content-security-policy": "upgrade-insecure-requests;",
+  "referrer-policy": "no-referrer",
+  "x-robots-tag": "noindex, follow",
+  "permissions-policy": "geolocation=(), midi=(), notifications=(), push=(), sync-xhr=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), camera=(), microphone=(), xr-spatial-tracking=()",
+  "content-encoding": "gzip",
+  "server": "Sucuri/Cloudproxy",
+  "expires": "Thu, 10 Dec 2026 08:30:56 GMT",
+  "cache-control": "max-age=3600",
+  "x-sucuri-cache": "MISS",
+  "alt-svc": "h3=\":443\"; ma=86400"
+ },
+ "sha256": "9922046e0fd630709bceb4cc5765cf5885556d4ea8ef2fac62ad5e1dea9c8a20",
+ "fetched_at": "2026-12-10T07:30:53.394182+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

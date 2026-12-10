@@ -1,0 +1,29 @@
+{
+ "url": "https://www.rbf.gov.fj/statistics/exchange-rates/",
+ "final_url": "https://www.rbf.gov.fj/statistics/exchange-rates/",
+ "status": 404,
+ "headers": {
+  "date": "Thu, 10 Dec 2026 07:30:10 GMT",
+  "content-type": "text/html; charset=UTF-8",
+  "transfer-encoding": "chunked",
+  "connection": "keep-alive",
+  "vary": "Accept-Encoding",
+  "x-sucuri-id": "16007",
+  "x-frame-options": "SAMEORIGIN",
+  "x-content-type-options": "nosniff",
+  "strict-transport-security": "max-age=31536000; includeSubdomains; preload, max-age=15768000",
+  "content-security-policy": "upgrade-insecure-requests;",
+  "referrer-policy": "no-referrer",
+  "expires": "Wed, 11 Jan 1984 05:00:00 GMT",
+  "cache-control": "no-cache, must-revalidate, max-age=0, no-store, private",
+  "link": "<https://www.rbf.gov.fj/wp-json/>; rel=\"https://api.w.org/\"",
+  "permissions-policy": "geolocation=(), midi=(), notifications=(), push=(), sync-xhr=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), camera=(), microphone=(), xr-spatial-tracking=()",
+  "server": "Sucuri/Cloudproxy",
+  "x-sucuri-cache": "BYPASS",
+  "alt-svc": "h3=\":443\"; ma=86400",
+  "content-encoding": "gzip"
+ },
+ "sha256": "e4dbad0a4cfa99281bc18c06097fcee0aa13c1a9cb763a431ab1213585b547f5",
+ "fetched_at": "2026-12-10T07:30:08.890320+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

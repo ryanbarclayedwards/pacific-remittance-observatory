@@ -1,0 +1,54 @@
+ANZ (New Zealand) | tier: **Split: fee schedule Tier 1-observable; FX rate table BLOCK | robots: Y (allow all; no robots.txt on tools subdomain)
+   notes: **Corrected 2026-09-09** (`reports/02-connectors.md` §5/§6): Round 1's "confirmed via WebFetch" finding does not survive a fresh, honest `curl` fetch. `tools.anz.co.nz/foreign-exchange/fx-rates/` — the only URL ANZ's own site links to for rates, confirmed by following their own navigation and redirect chain — returns an Incapsula bot-challenge page to a plain HTTP client. The fee schedule page is genuinely open and was independently re-confirmed. No workaround was attempted.
+
+Kiwibank | tier: **1 (probable)** | robots: Y
+   notes: Re-confirmed via raw fetch Round 2 (`reports/02-connectors.md` §6): identical result to Round 1 -- `data-rate="240"` is a small sequential widget-row ID, not a real FX rate magnitude. No WAF/bot-management signal detected on this page at all -- this is purely a client-rendering gap, not an access-control one.
+
+ANZ (Australia) | tier: raw_fetch | robots: N
+   notes: Round 1's flagged gap (rates page not independently confirmed) is now resolved: not blocked, but genuinely no rate data in raw bytes. See `reports/02-connectors.md` §3.1's sweep and §5.1's implications for the Tier 1 premise generally.
+
+Commonwealth Bank | tier: **2** | robots: Y
+   notes: Re-confirmed via raw fetch Round 2: identical result to Round 1's own direct `curl` check -- real page (Cloudflare bot-management cookie `__cf_bm` present but not blocking), no currency codes in raw HTML. Fee PDF (Round 1) remains the strongest first-party evidence for this provider.
+
+BNZ | tier: **3 (provisional)** | robots: Y (only blocks `/XMLFeed/` rates feed, not the HTML page)
+   notes: Round 1's open question (did WebFetch just fail to parse the table, or is it genuinely JS-only?) is resolved via raw fetch Round 2: real page shell (Akamai present, not blocking), `window.__PRELOADED_STATE__` inspected directly and contains navigation/feature-flag data only -- no rate table. Genuinely requires a separate client-side API call this round did not pursue.
+
+NAB | tier: **3** | robots: Y
+   notes: Notable finding: broadest *stated* destination coverage of any bank, but no table, no calculator, incomplete public fee info — coverage claims and observability diverge sharply here.
+
+ASB | tier: **3** | robots: Blocked at connection level before readable
+   notes: Automated access refused outright for an honestly-identified client.
+
+Westpac (Australia) | tier: **3** | robots: Y (explicitly allows calculator paths)
+   notes: Byte-level check specifically ruled out treating the "converter" as Tier 2 — it returns no rate.
+
+Westpac (New Zealand) | tier: **3** | robots: Blocked before robots.txt was readable
+   notes: Outright automated-access block for an honestly-identified client.
+
+Remitly | tier: **2** | robots: Y
+   notes: Re-confirmed via raw fetch Round 2: real page (istio-envoy backend, no bot-management signal), no embedded rate -- expected for a Tier 2 calculator that needs interactive input, not evidence of a problem.
+
+Wise | tier: **2 (provisional)** | robots: Y
+   notes: **Downgraded from "2 for Fiji, confirmed" 2026-09-09.** Re-reading Round 1's own evidence: the "live worked example" it saw was AUD→PHP, not Fiji -- Fiji was only mentioned as a supported-destination label. Raw fetch Round 2 confirms real content (Cloudflare present, not blocking) but likewise no computed Pacific-currency rate in raw bytes. Still Tier 2 on the calculator's evident existence; "confirmed for Fiji" was never actually earned.
+
+Western Union | tier: **2 (provisional)** | robots: Y
+   notes: Re-confirmed via raw fetch Round 2: real page (Akamai Bot Manager cookies present -- `_abck`, `bm_sz` -- but not blocking), FJD appears only as a currency-picker dropdown label, no rate number in raw bytes. Consistent with a genuine Tier 2 calculator needing interactive input.
+
+OrbitRemit | tier: **2** | robots: Y (`Allow: /`, a few promo paths disallowed)
+   notes: **Upgraded from "2 (provisional)" 2026-09-09** -- this is the one candidate in the Round 2 sweep that survives with real numbers in raw bytes (`reports/02-connectors.md` §5.1). Covers AU-origin AUD→TOP and AUD→FJD; **no NZD→TOP page was found** (only NZD→AUD/INR/LKR/NPR/PHP/VND listed) -- this does not serve the NZ→Tonga corridor Session 4 currently targets. Cloudflare present, not blocking.
+
+IMEX Money Transfer | tier: **3 (provisional — boundary)** | robots: Y (empty Disallow)
+   notes: The unresolved rate widget is the one thing that could move this to Tier 2 — worth a browser-based re-check.
+
+'Ave Pa'anga Pau | tier: **3** | robots: AU: no robots.txt (404). NZ: fetch inconclusive, unconfirmed — needs re-check
+   notes: Own copy states live quotes are gated behind account creation.
+
+KlickEx | tier: **3** | robots: robots.txt names ClaudeBot and other AI crawlers as disallowed; otherwise permit
+   notes: Active bot wall plus explicit AI-crawler exclusion in robots.txt.
+
+KlickEx Pacific | tier: **3** | robots: –
+   notes: klickex.com is run by KlickEx Pacific Limited — this is not a separate provider on the evidence found. Kept as its own row to match the original candidate list.
+
+Reserve Bank of Fiji | tier:  | robots: 
+   notes: 2026-09-09
+

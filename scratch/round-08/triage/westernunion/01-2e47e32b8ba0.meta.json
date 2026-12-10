@@ -1,0 +1,33 @@
+{
+ "url": "https://www.westernunion.com/nz/en/currency-converter/nzd-to-top-rate.html",
+ "final_url": "https://www.westernunion.com/nz/en/currency-converter/nzd-to-top-rate.html",
+ "status": 404,
+ "headers": {
+  "content-type": "text/html",
+  "accept-ranges": "bytes",
+  "server": "AmazonS3",
+  "last-modified": "Sat, 07 Nov 2026 01:09:02 GMT",
+  "etag": "\"ef77f4f29421aaa92f86ca7a5c875c7d\"",
+  "x-amz-server-side-encryption": "AES256",
+  "x-amz-cf-pop": "SEA900-P5",
+  "x-amz-cf-id": "x87qUUSbEHz4CP-xH2a4De8237GiQw0IHdxgV_ZTx7bo1_BN9qb3Mw==",
+  "x-akamai-transformed": "0 - 0 -",
+  "cache-control": "max-age=86400",
+  "expires": "Fri, 11 Dec 2026 07:32:04 GMT",
+  "date": "Thu, 10 Dec 2026 07:32:04 GMT",
+  "transfer-encoding": "chunked",
+  "connection": "keep-alive, Transfer-Encoding",
+  "set-cookie": "AKCountry=AU; expires=Wed, 10-Mar-2027 07:32:04 GMT; path=/; domain=westernunion.com, AKZip=; expires=Wed, 10-Mar-2027 07:32:04 GMT; path=/; domain=westernunion.com, AKRegioncode=ACT; expires=Wed, 10-Mar-2027 07:32:04 GMT; path=/; domain=westernunion.com, AKCity=CANBERRA; expires=Wed, 10-Mar-2027 07:32:04 GMT; path=/; domain=westernunion.com, AKAreacode=; expires=Wed, 10-Mar-2027 07:32:04 GMT; path=/; domain=westernunion.com, AKCounty=; expires=Wed, 10-Mar-2027 07:32:04 GMT; path=/; domain=westernunion.com, WUCountryCookie_=NZ; expires=Wed, 10-Mar-2027 07:32:04 GMT; path=/; domain=westernunion.com, WULanguageCookie_=en; expires=Wed, 10-Mar-2027 07:32:04 GMT; path=/; domain=westernunion.com, AK_TLS_Version=tls1.3; path=/; domain=.westernunion.com, aka_cd_failover_www_Phased_Release=1; path=/; Expires=Thu, 10 Dec 2026 07:32:34 GMT; Secure; SameSite=None, resolution_height=; path=/; domain=.www.westernunion.com;, resolution_width=; path=/; domain=.www.westernunion.com;, is_tablet=false; path=/; domain=.www.westernunion.com;, is_mobile=false; path=/; domain=.www.westernunion.com;",
+  "x-akam-sw-version": "0.5.0",
+  "access-control-max-age": "86400",
+  "access-control-allow-credentials": "true",
+  "access-control-allow-headers": "",
+  "access-control-allow-methods": "POST, GET, PUT, PATCH, DELETE, OPTIONS",
+  "access-control-allow-origin": "",
+  "strict-transport-security": "max-age=86400 ; includeSubDomains",
+  "server-timing": "ak_p; desc=\"1796887924324_400412914_1676524321_18072_28423_98_0_-\";dur=1"
+ },
+ "sha256": "2e47e32b8ba09b60260655070b6268058255fb145f32c7d04524f3970ffa964a",
+ "fetched_at": "2026-12-10T07:32:00.761105+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

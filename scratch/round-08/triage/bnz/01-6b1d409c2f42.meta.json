@@ -1,0 +1,26 @@
+{
+ "url": "https://www.bnz.co.nz/support/rates-and-fees/essentials/service-fees",
+ "final_url": "https://www.bnz.co.nz/support/rates-and-fees/essentials/service-fees",
+ "status": 200,
+ "headers": {
+  "expires": "Thu, 10 Dec 2026 07:38:15 GMT",
+  "etag": "\"888feff7efc59d963a58a4f3598c0dd8-gzip\"",
+  "cache-control": "must-revalidate, no-transform, max-age=120",
+  "content-type": "text/html; charset=utf-8",
+  "content-length": "28421",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "x-frame-options": "sameorigin",
+  "x-content-type-options": "nosniff",
+  "x-xss-protection": "1",
+  "content-encoding": "gzip",
+  "date": "Thu, 10 Dec 2026 07:36:15 GMT",
+  "connection": "keep-alive",
+  "vary": "Accept-Encoding",
+  "set-cookie": "HIDE_COMPONENT_IDS=deleted; expires=Thu, 01 Jan 1970 00:00:01 GMT; Max-Age=0; path=/; HttpOnly; SameSite=Lax",
+  "strict-transport-security": "max-age=31536000 ; includeSubDomains ; preload",
+  "akamai-grn": "0.24672817.1796888174.b9df88e7"
+ },
+ "sha256": "6b1d409c2f4201742c2070e573fff7b129d3b0e553a7382c71975b2a75484315",
+ "fetched_at": "2026-12-10T07:36:11.269492+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

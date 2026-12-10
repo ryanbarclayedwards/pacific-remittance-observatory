@@ -1,0 +1,28 @@
+{
+ "url": "https://www.remitly.com/static-assets/astro/MarketingCalculatorJsonIsland.kcQxFT0_.js",
+ "final_url": "https://www.remitly.com/static-assets/astro/MarketingCalculatorJsonIsland.kcQxFT0_.js",
+ "status": 200,
+ "headers": {
+  "content-type": "text/javascript",
+  "transfer-encoding": "chunked",
+  "connection": "keep-alive",
+  "server": "AmazonS3",
+  "date": "Wed, 09 Dec 2026 14:47:53 GMT",
+  "last-modified": "Wed, 09 Dec 2026 14:26:52 GMT",
+  "content-encoding": "gzip",
+  "cache-control": "public, max-age=31536000, immutable",
+  "x-amz-version-id": "jJ0SwsDooCxFswq3ihuxeaS4w.uJlH4e",
+  "etag": "W/\"132e2c181a44b9e1e55cdd6205d3a2b2\"",
+  "vary": "Accept-Encoding, Origin",
+  "x-cache": "Hit from cloudfront",
+  "via": "1.1 2232887ba0422bbe2b2a9f1ebf020f00.cloudfront.net (CloudFront)",
+  "x-amz-cf-pop": "SYD62-P1",
+  "alt-svc": "h3=\":443\"; ma=86400",
+  "x-amz-cf-id": "h4X6SeCR0ZfThiSVDcOKWK2TyKOy_UOTTWSkNVNd-WDq9c0by7K8xQ==",
+  "age": "60349",
+  "strict-transport-security": "max-age=31536000; includeSubDomains; preload"
+ },
+ "sha256": "b02d0d4f4639b3a4f3ecc873dc3fe35bc6782ae16c7dd3985b82e3dca19429d1",
+ "fetched_at": "2026-12-10T07:33:38.403986+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

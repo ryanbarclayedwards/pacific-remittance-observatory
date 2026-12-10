@@ -1,0 +1,1 @@
+import{Z as e,q as t}from"./core-shared.CjS1wwXe.js";var n=new URLSearchParams(window.location.search).get(`geo`)?.trim().toUpperCase(),r=document.getElementById(`geo-sim-input`)!==null;if(n&&r){let r=()=>{t.get().customerData.geolocation?.country!==n&&e({geolocation:{country:n}})};r(),t.subscribe(r)}

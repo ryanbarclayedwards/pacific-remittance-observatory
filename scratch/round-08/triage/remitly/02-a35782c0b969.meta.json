@@ -1,0 +1,27 @@
+{
+ "url": "https://www.remitly.com/static-assets/astro/calculator.astro_astro_type_script_index_0_lang.cgwfBzi7.js",
+ "final_url": "https://www.remitly.com/static-assets/astro/calculator.astro_astro_type_script_index_0_lang.cgwfBzi7.js",
+ "status": 200,
+ "headers": {
+  "content-type": "text/javascript",
+  "content-length": "302",
+  "connection": "keep-alive",
+  "accept-ranges": "bytes",
+  "date": "Thu, 10 Dec 2026 07:33:06 GMT",
+  "server": "AmazonS3",
+  "last-modified": "Wed, 09 Dec 2026 19:55:02 GMT",
+  "etag": "\"729cd8e07dd6bd8f7a0c16b9ddacc157\"",
+  "x-amz-version-id": "AekiyGpjkCAI99Et5KakK7H6GxBt1Pel",
+  "cache-control": "public, max-age=31536000, immutable",
+  "x-cache": "Miss from cloudfront",
+  "via": "1.1 d9766b9925771288ecfcf1392328f114.cloudfront.net (CloudFront)",
+  "x-amz-cf-pop": "SYD62-P1",
+  "alt-svc": "h3=\":443\"; ma=86400",
+  "x-amz-cf-id": "VN_nimB2ZDxdHBi805PMNIrM_rqEXi-Mwp3XiscTC51S7xUVg_1A5w==",
+  "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+  "vary": "Origin"
+ },
+ "sha256": "a35782c0b9693ff818445c0deb0306ebd9369472360b6c99d7fe5cbbeec994cc",
+ "fetched_at": "2026-12-10T07:33:02.704812+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}
