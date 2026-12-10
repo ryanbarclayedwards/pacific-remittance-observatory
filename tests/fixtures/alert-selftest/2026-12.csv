@@ -1,0 +1,4 @@
+connector_id,availability_status,collected_at,status_detail,raw_payload_path
+benchmarks.nrbt,observed,2026-12-10T19:00:00+00:00,SELF-TEST FIXTURE -- not a real observation,archive/selftest.json.gz
+orbitremit,error,2026-12-10T19:00:00+00:00,SELF-TEST FIXTURE -- deliberately forced failure to prove alerts are delivered,archive/selftest.json.gz
+orbitremit,observed,2026-12-10T19:00:00+00:00,SELF-TEST FIXTURE -- not a real observation,archive/selftest.json.gz

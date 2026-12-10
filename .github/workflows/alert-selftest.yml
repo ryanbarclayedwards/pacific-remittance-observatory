@@ -1,0 +1,49 @@
+name: alert-selftest
+
+# Proves the health gate's alerts are actually delivered: deliberately forced failures,
+# against a fixture store (tests/fixtures/alert-selftest/), never against store/ -- so no
+# fake error row ever enters the append-only data, and there is nothing to revert.
+# Runs once when this file changes, and on demand (Actions -> alert-selftest -> Run workflow).
+# Expected result: the job is GREEN and two issues titled "[collector self-test] ..." appear
+# (one connector error, one zero-observations run). Close them once seen.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/alert-selftest.yml
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      FIXTURE: tests/fixtures/alert-selftest
+      NOW: "2026-12-10T20:00:00+00:00"
+      PREFIX: "[collector self-test]"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Forced connector error -> one issue, not red
+        run: |
+          echo '{}' > "$RUNNER_TEMP/empty.json"
+          python -m collect.report_failures check --before "$RUNNER_TEMP/empty.json" \
+            --store-dir "$FIXTURE" --now "$NOW" --title-prefix "$PREFIX" --open-issues
+
+      - name: Forced zero-observation run -> one issue, and red
+        run: |
+          python -m collect.report_failures snapshot --out "$RUNNER_TEMP/full.json" --store-dir "$FIXTURE"
+          if python -m collect.report_failures check --before "$RUNNER_TEMP/full.json" \
+               --store-dir "$FIXTURE" --now "$NOW" --title-prefix "$PREFIX" --open-issues; then
+            echo "FAIL: a zero-observation run did not exit red"; exit 1
+          fi
+          echo "OK: zero-observation run exited red as it should"
