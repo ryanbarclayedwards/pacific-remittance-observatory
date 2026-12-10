@@ -44,7 +44,9 @@ def test_import_failure_becomes_error_row_and_others_still_run(sandbox, monkeypa
         return real_import(name)
 
     monkeypatch.setattr(run_mod.importlib, "import_module", fake_import)
-    obs = run_mod.run_all()
+    # Only the two connectors this test is about: any other registered connector would be
+    # imported for real and fetch live, and tests never touch the network.
+    obs = run_mod.run_all(["benchmarks.nrbt", "orbitremit"])
 
     by_cid = {o["connector_id"]: o for o in obs}
     assert by_cid["orbitremit"]["availability_status"] == "observed"

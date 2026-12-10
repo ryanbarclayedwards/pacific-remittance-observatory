@@ -22,8 +22,13 @@ What this module adds around the unchanged arithmetic, and nothing else:
    - `fee_unknown`: the source did not state a fee (e.g. every OrbitRemit row). The formula
      only captures the fee if it was deducted before `amount_received`; with the fee unknown,
      the figure could silently understate cost, so it is not computed.
-   - `no_benchmark`: no NRBT rate for that date and origin currency (within the carry-forward
-     window, if carry-forward is on)
+   - `no_benchmark`: no rate from the corridor's benchmark for that date and origin currency
+     (within the carry-forward window, if carry-forward is on), or no benchmark is defined for
+     the destination currency at all
+2a. **The benchmark is chosen by destination currency** (Round 8): TOP against the National
+   Reserve Bank of Tonga, FJD against the Reserve Bank of Fiji. A destination with no defined
+   benchmark is `no_benchmark`; another corridor's benchmark is never substituted (CLAUDE.md
+   §6.5).
 2. **The benchmark join**, through Round 6's `collect.benchmark_lookup.resolve_benchmark_rate()`.
    With `carry_forward=False` it matches the same date only, which is exactly Round 4's join
    (date of `collected_at`, origin currency). With `carry_forward=True` (the default; CLAUDE.md
@@ -57,7 +62,15 @@ from collect.benchmark_lookup import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 STORE_DIR = REPO_ROOT / "store" / "observations"
-BENCHMARK_SOURCE = "nrbt"
+BENCHMARK_SOURCE = "nrbt"  # the default, and the only benchmark before Round 8
+
+# Destination currency -> (benchmark provider_id, its name). Extend deliberately, one
+# receiving-country central bank at a time; never map a currency to another country's bank.
+BENCHMARK_BY_DESTINATION = {
+    "TOP": ("nrbt", "National Reserve Bank of Tonga"),
+    "FJD": ("rbf", "Reserve Bank of Fiji"),
+}
+BENCHMARK_NAMES = dict(BENCHMARK_BY_DESTINATION.values())
 
 REASONS = {
     "computed": "Computed against the NRBT benchmark (METHODOLOGY §2.2).",
@@ -97,11 +110,19 @@ def _blank(v) -> bool:
     return v is None or (isinstance(v, float) and pd.isna(v)) or (isinstance(v, str) and v.strip() == "")
 
 
-def compute_for_observation(row: dict, published_rates: dict, *, carry_forward: bool = True) -> CostResult:
+def compute_for_observation(
+    row: dict, published_rates: dict, *, carry_forward: bool = True, benchmark_source: str = BENCHMARK_SOURCE,
+) -> CostResult:
+    """published_rates is the lookup for `benchmark_source` only (the row's own corridor's
+    benchmark); compute_for_store() chooses it by destination currency."""
     oid = row.get("observation_id", "")
+    bname = BENCHMARK_NAMES.get(benchmark_source, benchmark_source)
 
     def no(status: str) -> CostResult:
-        return CostResult(oid, None, status, REASONS[status])
+        reason = REASONS[status]
+        if status == "no_benchmark":
+            reason = f"No {bname} rate for this date and origin currency."
+        return CostResult(oid, None, status, reason)
 
     if row.get("availability_status") != "observed":
         return no("not_observed")
@@ -116,9 +137,11 @@ def compute_for_observation(row: dict, published_rates: dict, *, carry_forward: 
         return no("no_benchmark")
 
     value = cost_pct_value(float(row["amount_sent"]), float(row["amount_received"]), res.rate)
+    reason = (REASONS["computed"] if benchmark_source == BENCHMARK_SOURCE
+              else f"Computed against the {bname} benchmark (METHODOLOGY §2.2).")
     return CostResult(
-        oid, value, "computed", REASONS["computed"],
-        benchmark_source=BENCHMARK_SOURCE,
+        oid, value, "computed", reason,
+        benchmark_source=benchmark_source,
         benchmark_rate=res.rate,
         benchmark_observation_id=res.source_observation_id,
         benchmark_source_date=res.source_date.isoformat(),
@@ -130,14 +153,25 @@ def compute_for_observation(row: dict, published_rates: dict, *, carry_forward: 
 def compute_for_store(store_dir: Path = STORE_DIR, *, carry_forward: bool = True) -> pd.DataFrame:
     """One result per provider observation in the store (benchmark rows are excluded: a
     benchmark has no cost against itself)."""
-    published = load_published_rates_from_store(provider_id=BENCHMARK_SOURCE, store_dir=store_dir)
+    lookups = {bid: load_published_rates_from_store(provider_id=bid, store_dir=store_dir)
+               for bid, _ in BENCHMARK_BY_DESTINATION.values()}
     frames = [pd.read_csv(p, dtype=str, keep_default_na=False, na_values=[""])
               for p in sorted(store_dir.glob("*.csv"))]
     df = pd.concat(frames, ignore_index=True)
-    providers = df[(df["provider_id"] != BENCHMARK_SOURCE)
+    providers = df[~df["provider_id"].isin(list(lookups))
                    & ~df["connector_id"].fillna("").str.startswith("benchmarks.")]
-    rows = [asdict(compute_for_observation(r, published, carry_forward=carry_forward))
-            for r in providers.to_dict("records")]
+    rows = []
+    for r in providers.to_dict("records"):
+        dest = r.get("destination_currency")
+        if dest not in BENCHMARK_BY_DESTINATION:
+            res = compute_for_observation(r, {}, carry_forward=carry_forward)
+            if res.cost_status == "no_benchmark":
+                res.cost_reason = f"No benchmark is defined for destination currency {dest!r}."
+            rows.append(asdict(res))
+            continue
+        bid = BENCHMARK_BY_DESTINATION[dest][0]
+        rows.append(asdict(compute_for_observation(r, lookups[bid], carry_forward=carry_forward,
+                                                   benchmark_source=bid)))
     return pd.DataFrame(rows, columns=list(CostResult.__dataclass_fields__))
 
 

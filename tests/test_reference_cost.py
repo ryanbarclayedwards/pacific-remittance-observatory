@@ -105,3 +105,29 @@ def test_no_benchmark_is_not_computed():
            "origin_currency": "NZD"}
     r = cost.compute_for_observation(row, load_published_rates_from_store())
     assert r.cost_pct is None and r.cost_status == "no_benchmark"
+
+
+def test_benchmark_is_chosen_by_destination_never_substituted(tmp_path):
+    """Round 8: an FJD row is compared with the Reserve Bank of Fiji only. With no RBF rate it
+    is no_benchmark -- the NRBT AUD rate for the same day is never used in its place."""
+    cols = ["observation_id", "provider_id", "connector_id", "availability_status", "collected_at",
+            "provider_quote_timestamp", "origin_currency", "destination_currency", "amount_sent",
+            "amount_received", "fee", "provider_fx_rate"]
+    rows = [
+        ["b1", "nrbt", "benchmarks.nrbt", "observed", "2026-12-10T19:00:00+00:00", "", "AUD", "TOP", "1", "1.6", "", "1.6"],
+        ["p1", "x", "x.aud_fjd", "observed", "2026-12-10T19:00:00+00:00", "", "AUD", "FJD", "100", "150", "0", ""],
+        ["p2", "x", "x.aud_top", "observed", "2026-12-10T19:00:00+00:00", "", "AUD", "TOP", "100", "150", "0", ""],
+        ["p3", "x", "x.aud_wst", "observed", "2026-12-10T19:00:00+00:00", "", "AUD", "WST", "100", "150", "0", ""],
+    ]
+    pd.DataFrame(rows, columns=cols).to_csv(tmp_path / "2026-12.csv", index=False)
+    out = cost.compute_for_store(tmp_path).set_index("observation_id")
+    assert out.loc["p1", "cost_status"] == "no_benchmark" and "Reserve Bank of Fiji" in out.loc["p1", "cost_reason"]
+    assert out.loc["p2", "cost_status"] == "computed" and out.loc["p2", "benchmark_source"] == "nrbt"
+    assert out.loc["p3", "cost_status"] == "no_benchmark" and "'WST'" in out.loc["p3", "cost_reason"]
+    # add an RBF rate for the day: now p1 computes against it
+    rows.append(["b2", "rbf", "benchmarks.rbf", "observed", "2026-12-10T19:00:00+00:00",
+                 "2026-12-10T00:00:00+00:00", "AUD", "FJD", "1", "1.5", "", "1.5"])
+    pd.DataFrame(rows, columns=cols).to_csv(tmp_path / "2026-12.csv", index=False)
+    out = cost.compute_for_store(tmp_path).set_index("observation_id")
+    assert out.loc["p1", "benchmark_source"] == "rbf"
+    assert out.loc["p1", "cost_pct"] == pytest.approx(0.0)

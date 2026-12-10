@@ -65,6 +65,41 @@ CONNECTORS: dict[str, dict] = {
             "provider_name_raw": "OrbitRemit",
         },
     },
+    # Round 8 (reports/08-expansion.md).
+    "benchmarks.rbf": {
+        "module": "collect.benchmarks.rbf.connector",
+        "provider_slug": "rbf",
+        "error_row": {
+            "source_url": "https://www.rbf.gov.fj/",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.9",
+            "collection_method": "published_tariff",
+            "origin_country_iso3": "AUS",
+            "origin_currency": "AUD",
+            "destination_country_iso3": "FJI",
+            "destination_currency": "FJD",
+            "amount_sent": 1.0,
+            "provider_id": "rbf",
+            "provider_name_raw": "Reserve Bank of Fiji",
+        },
+    },
+    "orbitremit.aud_fjd": {
+        "module": "collect.orbitremit.aud_fjd",
+        "provider_slug": "orbitremit",
+        "error_row": {
+            "source_url": "https://www.orbitremit.com/currency-converter/aud-to-fjd",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.9",
+            "collection_method": "public_quote",
+            "origin_country_iso3": "AUS",
+            "origin_currency": "AUD",
+            "destination_country_iso3": "FJI",
+            "destination_currency": "FJD",
+            "amount_sent": 500.0,
+            "provider_id": "orbitremit",
+            "provider_name_raw": "OrbitRemit",
+        },
+    },
 }
 
 
