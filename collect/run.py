@@ -1,29 +1,120 @@
 """python -m collect.run --all
 
-Minimal connector registry and CLI, matching the entrypoint .github/workflows/collect.yml
-already expects. Round 2 registers exactly the two connectors this round builds. Adding a
-third connector to this dict is a later, deliberate decision -- not a side effect of this
-file's structure.
+Connector registry and CLI, matching the entrypoint .github/workflows/collect.yml expects.
+
+Round 7 (reports/07-site.md §3.5): connectors are now imported *inside* the per-connector
+guard, not at module level. Until then, `from selectolax.parser import HTMLParser` failing in
+one connector (selectolax 1.0.0, 2026-10-03) took the whole collector down before any fetch,
+including connectors that never used selectolax, and wrote nothing at all -- no observation,
+no error row, no archive file -- for 66 days. Now a connector that cannot be imported, or
+that raises, is recorded like any other failure: an archived artefact holding the traceback,
+and an `availability_status = "error"` row that traces to it (CLAUDE.md section 1.2).
+
+The static metadata in CONNECTORS exists so that an error row can still be written when the
+connector's own module cannot even be imported. tests/test_run.py checks it stays identical
+to each module's own constants.
 """
 from __future__ import annotations
 
 import argparse
+import importlib
+import json
 import sys
+import traceback
 import uuid
 from datetime import datetime, timezone
 
-from collect.benchmarks.nrbt import connector as nrbt_connector
-from collect.orbitremit import connector as orbitremit_connector
+from collect import archive as archive_mod
 from collect.store import append_observations
 
-CONNECTORS = {
-    "benchmarks.nrbt": nrbt_connector,
-    "orbitremit": orbitremit_connector,
+# Adding a connector here is a deliberate decision, not a side effect of this file's structure.
+# "error_row" holds the fields an error row needs that cannot come from the failed module:
+# the same corridor and placeholder amount_sent the connector's own error_observation() uses.
+CONNECTORS: dict[str, dict] = {
+    "benchmarks.nrbt": {
+        "module": "collect.benchmarks.nrbt.connector",
+        "provider_slug": "nrbt",
+        "error_row": {
+            "source_url": "https://www.reservebank.to/index.php/financial-system/financial-markets/exchange-rates",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.2",
+            "collection_method": "published_tariff",
+            "origin_country_iso3": "NZL",
+            "origin_currency": "NZD",
+            "destination_country_iso3": "TON",
+            "destination_currency": "TOP",
+            "amount_sent": 1.0,
+            "provider_id": "nrbt",
+            "provider_name_raw": "National Reserve Bank of Tonga",
+        },
+    },
+    "orbitremit": {
+        "module": "collect.orbitremit.connector",
+        "provider_slug": "orbitremit",
+        "error_row": {
+            "source_url": "https://www.orbitremit.com/currency-converter/aud-to-top",
+            "connector_version": "0.2.0",
+            "methodology_version": "0.4",
+            "collection_method": "public_quote",
+            "origin_country_iso3": "AUS",
+            "origin_currency": "AUD",
+            "destination_country_iso3": "TON",
+            "destination_currency": "TOP",
+            "amount_sent": 500.0,
+            "provider_id": "orbitremit",
+            "provider_name_raw": "OrbitRemit",
+        },
+    },
 }
 
 
 def new_collection_run_id() -> str:
     return f"run-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
+
+
+def _relative_archive_path(path) -> str:
+    try:
+        return str(path.relative_to(archive_mod.ARCHIVE_ROOT.parent))
+    except ValueError:  # ARCHIVE_ROOT redirected (tests) -- keep the archive/... shape
+        return str("archive" / path.relative_to(archive_mod.ARCHIVE_ROOT))
+
+
+def connector_failure_row(cid: str, stage: str, exc: BaseException, collection_run_id: str) -> dict:
+    """Archive the traceback as the artefact, then build an error row that traces to it."""
+    meta = CONNECTORS[cid]
+    now = datetime.now(timezone.utc)
+    tb = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
+    body = json.dumps(
+        {
+            "connector_id": cid,
+            "module": meta["module"],
+            "stage": stage,
+            "attempted_at": now.isoformat(),
+            "error_type": type(exc).__name__,
+            "error_message": str(exc),
+            "traceback": tb,
+        },
+        sort_keys=True,
+    ).encode("utf-8")
+    sha256, path = archive_mod.archive_bytes(
+        meta["provider_slug"], meta["error_row"]["source_url"], 0, {}, body, fetched_at=now
+    )
+    last_line = tb.strip().splitlines()[-1] if tb.strip() else repr(exc)
+    row = {
+        "observation_id": str(uuid.uuid4()),
+        "collection_run_id": collection_run_id,
+        "collected_at": now.isoformat(),
+        "source_system": "collector",
+        "connector_id": cid,
+        "amount_sent_includes_fee": None,
+        "provider_name_canonical": meta["error_row"]["provider_name_raw"],
+        "availability_status": "error",
+        "status_detail": f"connector {stage} failed: {last_line} (full traceback in the archived artefact)",
+        "raw_payload_sha256": sha256,
+        "raw_payload_path": _relative_archive_path(path),
+    }
+    row.update(meta["error_row"])
+    return row
 
 
 def run_all(connector_ids: list[str] | None = None) -> list[dict]:
@@ -32,23 +123,25 @@ def run_all(connector_ids: list[str] | None = None) -> list[dict]:
     all_observations: list[dict] = []
 
     for cid in ids:
-        module = CONNECTORS[cid]
-        # A connector failing outright (an unhandled exception, not a handled
-        # availability_status="error" row) never takes down the whole run -- CLAUDE.md
-        # section 4.1: losing a whole day because one provider changed its markup is the
-        # failure mode to avoid. The exception itself is still surfaced, not swallowed.
+        # One connector failing -- at import or at run time -- never takes down the others
+        # (CLAUDE.md section 4.1), and never fails silently: it becomes an error row.
+        try:
+            module = importlib.import_module(CONNECTORS[cid]["module"])
+        except Exception as exc:  # noqa: BLE001 -- deliberately broad
+            print(f"collect.run: {cid} failed to import: {exc!r}", file=sys.stderr)
+            all_observations.append(connector_failure_row(cid, "import", exc, collection_run_id))
+            continue
         try:
             observations = module.run(collection_run_id)
-        except Exception as exc:  # noqa: BLE001 -- deliberately broad, see comment above
-            print(f"collect.run: {cid} raised {exc!r}; recording as an error and continuing", file=sys.stderr)
-            observations = []
+        except Exception as exc:  # noqa: BLE001 -- deliberately broad
+            print(f"collect.run: {cid} raised {exc!r}", file=sys.stderr)
+            observations = [connector_failure_row(cid, "run", exc, collection_run_id)]
         all_observations.extend(observations)
 
     if all_observations:
         by_month: dict[str, list[dict]] = {}
         for obs in all_observations:
-            month = obs["collected_at"][:7]
-            by_month.setdefault(month, []).append(obs)
+            by_month.setdefault(obs["collected_at"][:7], []).append(obs)
         for month, obs_list in by_month.items():
             append_observations(obs_list, month=month)
 
@@ -73,7 +166,9 @@ def main(argv=None) -> int:
     print(f"collect.run: {len(observations)} observation(s), {len(not_observed)} not 'observed'")
     for o in not_observed:
         print(f"  - {o['connector_id']}: {o['availability_status']}: {o['status_detail']}")
-    return 0
+    # Zero rows is a failure, never a quiet day (reports/07-site.md §3.5). The workflow's
+    # health check enforces this independently too, in case this process never gets here.
+    return 0 if observations else 1
 
 
 if __name__ == "__main__":
