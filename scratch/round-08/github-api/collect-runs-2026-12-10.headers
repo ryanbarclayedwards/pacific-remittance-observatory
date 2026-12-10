@@ -1,0 +1,27 @@
+HTTP/2 200 
+date: Thu, 10 Dec 2026 12:20:56 GMT
+content-type: application/json; charset=utf-8
+cache-control: public, max-age=60, s-maxage=60
+vary: Accept,Accept-Encoding, Accept, X-Requested-With
+etag: W/"0bf7fd11550c327bfacbe510882f8d1603757e39a0b51bcacafcd5a70b0fcca8"
+x-github-media-type: github.v3; format=json
+link: <https://api.github.com/repositories/1364008252/actions/workflows/collect.yml/runs?per_page=5&page=2>; rel="next", <https://api.github.com/repositories/1364008252/actions/workflows/collect.yml/runs?per_page=5&page=18>; rel="last"
+x-github-api-version-selected: 2022-11-28
+access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+access-control-allow-origin: *
+strict-transport-security: max-age=31536000; includeSubdomains; preload
+x-frame-options: deny
+x-content-type-options: nosniff
+x-xss-protection: 0
+referrer-policy: origin-when-cross-origin, strict-origin-when-cross-origin
+content-security-policy: default-src 'none'
+server: github.com
+accept-ranges: bytes
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 58
+x-ratelimit-used: 2
+x-ratelimit-resource: core
+x-ratelimit-reset: 1796908849
+x-github-request-id: DC20:17E16C:0B53:14AC:6B1A9928
+x-github-edge-region: australiaeast
+

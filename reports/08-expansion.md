@@ -219,9 +219,19 @@ published table, not a quote a customer was given.
 
 ### 3.5 Still open
 
-- **Outage O1 / CLAIMS H1 is not closed.** These were local runs. The first scheduled run of the
-  fixed workflow (19:00 UTC, 2026-12-10) should close it; its end date then goes in
-  `docs/collection-outages.csv` and CLAIMS H1.
+- **Outage O1 is closed.** While pushing, the pull brought in the scheduled collector's own
+  commit (`907e565`): run `run-20261210T080425Z-dd5bd35d`, created 2026-12-10T08:04:07Z,
+  collected 8 OrbitRemit and 2 NRBT rows, all observed. The fixed workflow works unattended.
+  The last empty run was created 2026-12-09T04:00:07Z, recorded as the 2026-12-08 19:00 UTC
+  slot (GitHub fires the daily cron hours late; evidence archived under
+  `scratch/round-08/github-api/`, two unauthenticated requests). `docs/collection-outages.csv`
+  and CLAIMS H1 are updated. That run predates this round's connectors, so the new connectors
+  have not yet run on the schedule; the next scheduled run is their first.
+- **The merge.** The scheduled run and this round's local runs had both created
+  `store/observations/2026-12.csv`. The merge (`0238d9f`) keeps every row of both, in
+  collection order: the scheduled run's 10 rows widened to schema v0.5 by `collect.store`'s
+  own header migration (four trailing nulls, no value changed), then the 32 local rows
+  byte-for-byte. `validate --strict`: 6,265 rows valid.
 - **Next round (recorded, not built):** Wise (its own quote at 1,000 only, never the competitor
   quotes on the same page) and ANZ Australia (`client_api`; fee table undated). See
   PROVIDERS.md, "Next round".
