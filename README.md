@@ -68,8 +68,8 @@ itself, not anything personal or sensitive; reproducing an observation requires 
 it was parsed from, not a description of them (`docs/METHODOLOGY.md` §8); and full publication
 is standard practice for a research web archive. If you believe a specific archived file
 shouldn't be published — a technical error on your platform's end swept up in a fetch, say, not
-a request to suppress an unfavourable price — contact **[CONTACT]** with the file path and the
-reason.
+a request to suppress an unfavourable price — open an issue on the GitHub repository (https://github.com/ryanbarclayedwards/pacific-remittance-observatory/issues),
+giving the file path and the reason.
 
 ## Start here
 

@@ -1,9 +1,11 @@
-# METHODOLOGY v0.8 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
+# METHODOLOGY v0.9 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
 
 **Do not treat this as settled.** Sections marked OPEN are research decisions for the
 maintainer, not implementation details for an agent.
 
 **Version history:**
+- v0.9 (2026-12-10) fills in §8's takedown contact: open an issue on the GitHub repository.
+  No email address is published.
 - v0.8 (2026-12-10) adds collection outages to §4: a period when the collector did not run is
   an outage, not a period without prices, is listed in `docs/collection-outages.csv`, and is
   never interpolated or bridged in any output. First entry: 2026-10-03 until collection
@@ -282,8 +284,8 @@ tree entirely (Round 6, `reports/06-live.md`) rather than published in any form.
 
 **Takedown.** If a provider or platform believes a specific archived page shouldn't be
 published (a technical error on their end swept up in a fetch, for instance — not a request to
-suppress an unfavourable price), contact **[CONTACT]** with the specific file path and the
-reason. A takedown removes the file from future releases; it does not retroactively alter
+suppress an unfavourable price), open an issue on the GitHub repository (https://github.com/ryanbarclayedwards/pacific-remittance-observatory/issues),
+giving the specific file path and the reason. No email address is published. A takedown removes the file from future releases; it does not retroactively alter
 already-published git history or already-tagged releases, per this project's append-only
 design (CLAUDE.md §1.3) — a correction is a new, dated entry, the same as any other correction
 in this project, not an edit to the historical record.

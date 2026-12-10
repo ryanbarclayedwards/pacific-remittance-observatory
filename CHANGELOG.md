@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `docs/METHODOLOGY.md` v0.8 → v0.9: §8's takedown procedure filled in (maintainer decision
+  2026-12-10). The `[CONTACT]` placeholder becomes "open an issue on the GitHub repository";
+  no email address is published. README updated to match. **Migration:** none; no data or
+  field changes.
 - **Challenge detector** (`collect/archive.py`): it no longer treats the mere presence of a
   bot-management script (`/_Incapsula_Resource`) as a challenge, which had flagged ANZ
   Australia's real rates page as blocked. A challenge is now judged from the response itself:
