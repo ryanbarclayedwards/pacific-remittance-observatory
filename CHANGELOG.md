@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Licence added** (`LICENSE`, maintainer decision 2026-12-10): code MIT; observations, derived
+  data, schema and documentation CC BY 4.0; holder Ryan Barclay Edwards. `archive/` (and
+  third-party content kept as evidence or test fixtures) holds copies of third-party pages,
+  is not covered, and is retained for verification only. Also reflected in `README.md`,
+  `CITATION.cff` and the site's Data page.
 - **Attribution (maintainer decision, 2026-12-10).** The Pacific Remittance Observatory is a
   personal project of Ryan Barclay Edwards. It is not a Development Policy Centre or ANU
   product. Changed: `README.md`, `CLAUDE.md` (v2.1: ownership line, the §1.5 liability

@@ -42,7 +42,11 @@ md`Built from commit [\`${shortCommit}\`](${REPO}/tree/${manifest.commit}) on ${
 **Releases:** none yet. No versioned release (with Stata, CSV and Parquet files) has been made.
 Until one exists, cite a commit (below).
 
-**Licence:** no licence has been chosen for the data or code yet.
+**Licence:** the observations, derived data and documentation are licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code is MIT; both are held by
+Ryan Barclay Edwards. The raw source pages in `archive/` are copies of third-party pages,
+**not** covered by this licence, and are kept for verification only. See
+[`LICENSE`](https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/LICENSE).
 
 ```{ojs}
 html`<details><summary>All ${manifest.store_files.length} monthly observation files</summary><ul>${manifest.store_files.map(f =>

@@ -8,6 +8,9 @@ title: "Pacific Remittance Observatory"
 authors:
   - family-names: Edwards
     given-names: Ryan Barclay
+license:
+  - CC-BY-4.0
+  - MIT
 repository-code: "https://github.com/ryanbarclayedwards/pacific-remittance-observatory"
 url: "https://github.com/ryanbarclayedwards/pacific-remittance-observatory"
 abstract: >-

@@ -1,0 +1,46 @@
+Pacific Remittance Observatory -- licensing
+Copyright (c) 2026 Ryan Barclay Edwards
+
+This repository is licensed in three parts.
+
+1. CODE -- MIT License (below)
+   Everything that is software: collect/, normalise/, tests/, stata/, the site's source in
+   site/, .github/workflows/, and any other source code in this repository.
+
+2. OBSERVATIONS, DERIVED DATA AND DOCUMENTATION -- Creative Commons Attribution 4.0
+   International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+   The observations in store/ and any release/ artefacts; derived data built from them (for
+   example the cost_pct file produced by normalise/reference/cost.py); schema/; and the
+   documentation (README.md, CLAUDE.md, CLAIMS.md, PROVIDERS.md, CHANGELOG.md, docs/,
+   reports/). Attribute as:
+     Edwards, Ryan Barclay (2026). Pacific Remittance Observatory [dataset].
+     https://github.com/ryanbarclayedwards/pacific-remittance-observatory
+
+3. NOT LICENSED HERE -- third-party material
+   archive/ holds copies of third-party web pages and data responses (providers' and central
+   banks' own pages), saved exactly as fetched so that every observation can be checked
+   against its source. They are not the copyright holder's work and are NOT covered by
+   either licence above. They are retained for verification only. Rights in them remain with
+   their owners. The same applies to third-party page content kept as evidence under scratch/
+   and as test fixtures under tests/fixtures/. For an objection to a specific archived file,
+   see the takedown procedure in docs/METHODOLOGY.md section 8.
+
+------------------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2026 Ryan Barclay Edwards
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

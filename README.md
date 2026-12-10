@@ -78,3 +78,11 @@ reason.
 - `SPRINT-01.md` — the current plan.
 - `PROVIDERS.md` — the collection triage.
 - `docs/METHODOLOGY.md` — cost definitions. Versioned.
+
+---
+
+## Licence
+
+See [`LICENSE`](LICENSE). Code: MIT. Observations, derived data and documentation: CC BY 4.0.
+Both are held by Ryan Barclay Edwards. **`archive/` is not covered by either licence:** it
+holds copies of third-party web pages, kept exactly as fetched for verification only.
