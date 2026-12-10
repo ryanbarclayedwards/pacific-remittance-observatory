@@ -3,7 +3,16 @@ title: "Pacific Remittance Observatory"
 toc: false
 ---
 
-{{< include _common.qmd >}}
+```{ojs}
+//| output: false
+import {load, num, fmtTs, fmtNum, AUTOMATED_START} from "./common.js"
+common = load(d3)
+manifest = common.manifest
+outages = common.outages
+costById = common.costById
+openOutage = common.openOutage
+loadStore = common.loadStore
+```
 
 ```{ojs}
 //| output: false

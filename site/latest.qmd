@@ -4,7 +4,16 @@ toc: false
 page-layout: full
 ---
 
-{{< include _common.qmd >}}
+```{ojs}
+//| output: false
+import {load, num, fmtTs, fmtNum, AUTOMATED_START} from "./common.js"
+common = load(d3)
+manifest = common.manifest
+outages = common.outages
+costById = common.costById
+openOutage = common.openOutage
+loadStore = common.loadStore
+```
 
 The most recent price the collector recorded for each provider and amount. **Amount received**
 is the headline: it is what the recipient actually gets for the amount sent. Prices from the
