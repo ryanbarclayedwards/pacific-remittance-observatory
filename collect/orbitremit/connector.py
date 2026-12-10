@@ -42,7 +42,7 @@ PROVIDER_ID = "orbitremit"
 PROVIDER_NAME_RAW = "OrbitRemit"
 SOURCE_URL = "https://www.orbitremit.com/currency-converter/aud-to-top"
 CONNECTOR_ID = "orbitremit"
-CONNECTOR_VERSION = "0.2.0"
+CONNECTOR_VERSION = "0.2.1"
 METHODOLOGY_VERSION = "0.4"
 
 PROMO_CAP_AUD = 500.0  # OrbitRemit's own advertised cap for the new-customer promotional rate
@@ -60,7 +60,10 @@ COMPARISON_ROW_RE = re.compile(r'"children":"([\d,]+) AUD"\}\].*?"children":"([\
 # streaming format hoists it into two separately-numbered chunks and references them by id
 # (e.g. "children":"$L56"..."$L57") instead of embedding the text directly in the row. Resolve
 # that one reference pair explicitly rather than silently dropping the ninth amount.
-REFERENCED_ROW_RE = re.compile(r'"children":"\$L(\d+)"\}\],"\$L(\d+)"')
+# React's chunk ids are hexadecimal ("$L56" on the 2026-09-09 AUD->TOP page, "$L7f"/"$L80" on
+# the 2026-12-10 NZD->TOP page). Round 8 fix: the pattern accepted decimal digits only, so a
+# hex-numbered hoisted row was silently dropped.
+REFERENCED_ROW_RE = re.compile(r'"children":"\$L([0-9a-f]+)"\}\],"\$L([0-9a-f]+)"')
 
 
 class ParseError(Exception):

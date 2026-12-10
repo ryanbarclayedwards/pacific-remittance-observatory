@@ -35,7 +35,10 @@ PROVIDER_ID = "orbitremit"
 PROVIDER_NAME_RAW = "OrbitRemit"
 
 NEXT_F_PUSH_RE = re.compile(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', re.S)
-REFERENCED_ROW_RE = re.compile(r'"children":"\$L(\d+)"\}\],"\$L(\d+)"')
+# React's chunk ids are hexadecimal ("$L56" on the 2026-09-09 AUD->TOP page, "$L7f"/"$L80" on
+# the 2026-12-10 NZD->TOP page). Round 8 fix: the pattern accepted decimal digits only, so a
+# hex-numbered hoisted row was silently dropped.
+REFERENCED_ROW_RE = re.compile(r'"children":"\$L([0-9a-f]+)"\}\],"\$L([0-9a-f]+)"')
 # The page's own promotion statement, as served on every OrbitRemit converter page checked in
 # Round 8: "The promotional rate is only applied to the first $500.00."
 PROMO_CAP_RE = re.compile(r"promotional rate is only applied to the first \$([\d,]+(?:\.\d+)?)")

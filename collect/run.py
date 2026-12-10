@@ -53,7 +53,7 @@ CONNECTORS: dict[str, dict] = {
         "provider_slug": "orbitremit",
         "error_row": {
             "source_url": "https://www.orbitremit.com/currency-converter/aud-to-top",
-            "connector_version": "0.2.0",
+            "connector_version": "0.2.1",
             "methodology_version": "0.4",
             "collection_method": "public_quote",
             "origin_country_iso3": "AUS",
@@ -88,7 +88,7 @@ CONNECTORS: dict[str, dict] = {
         "provider_slug": "orbitremit",
         "error_row": {
             "source_url": "https://www.orbitremit.com/currency-converter/aud-to-fjd",
-            "connector_version": "0.1.0",
+            "connector_version": "0.1.1",
             "methodology_version": "0.9",
             "collection_method": "public_quote",
             "origin_country_iso3": "AUS",
@@ -105,7 +105,7 @@ CONNECTORS: dict[str, dict] = {
         "provider_slug": "orbitremit",
         "error_row": {
             "source_url": "https://www.orbitremit.com/currency-converter/nzd-to-top",
-            "connector_version": "0.1.0",
+            "connector_version": "0.1.1",
             "methodology_version": "0.9",
             "collection_method": "public_quote",
             "origin_country_iso3": "NZL",

@@ -127,3 +127,11 @@ def test_build_observations_raises_on_empty_table():
             collected_at=datetime(2026, 9, 9, tzinfo=timezone.utc),
             collection_run_id="run-test",
         )
+
+
+def test_hex_numbered_hoisted_row_is_resolved():
+    """Round 8: React's chunk ids are hex. The 2026-12-10 NZD->TOP page hoists its 10,000 row
+    into chunks 7f/80; the old decimal-only pattern dropped it silently."""
+    from collect.orbitremit.connector import REFERENCED_ROW_RE
+    assert REFERENCED_ROW_RE.search('"children":"$L7f"}],"$L80"').groups() == ("7f", "80")
+    assert REFERENCED_ROW_RE.search('"children":"$L56"}],"$L57"').groups() == ("56", "57")

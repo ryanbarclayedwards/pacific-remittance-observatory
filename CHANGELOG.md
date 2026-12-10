@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- OrbitRemit connectors: the hoisted-row pattern accepts hexadecimal chunk ids (React numbers
+  its chunks in hex). `orbitremit.nzd_top`'s first run dropped its NZ$10,000 row because of
+  this (CLAIMS H4). Versions: `orbitremit` 0.2.0 → 0.2.1, `orbitremit.aud_fjd` and
+  `orbitremit.nzd_top` 0.1.0 → 0.1.1. No stored row changes.
 - `schema/observation.schema.json` v0.4 → v0.5: four nullable fields at the end of the list,
   for a fee read from a different page than the rate (first used by BNZ, whose rates and fee
   schedule are separate pages). `fee_schedule_date` is the schedule's own stated date, null

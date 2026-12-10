@@ -11,7 +11,7 @@ from collect.orbitremit.corridor import PROVIDER_ID, PROVIDER_NAME_RAW, Corridor
 
 SOURCE_URL = "https://www.orbitremit.com/currency-converter/nzd-to-top"
 CONNECTOR_ID = "orbitremit.nzd_top"
-CONNECTOR_VERSION = "0.1.0"
+CONNECTOR_VERSION = "0.1.1"
 METHODOLOGY_VERSION = "0.9"
 
 CORRIDOR = Corridor(
