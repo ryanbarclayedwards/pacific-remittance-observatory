@@ -1,9 +1,13 @@
-# METHODOLOGY v0.7 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
+# METHODOLOGY v0.8 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
 
 **Do not treat this as settled.** Sections marked OPEN are research decisions for the
 maintainer, not implementation details for an agent.
 
 **Version history:**
+- v0.8 (2026-12-10) adds collection outages to §4: a period when the collector did not run is
+  an outage, not a period without prices, is listed in `docs/collection-outages.csv`, and is
+  never interpolated or bridged in any output. First entry: 2026-10-03 until collection
+  resumed (`CLAIMS.md` H1, `reports/07-site.md`).
 - v0.7 (2026-09-11) documents collection-cadence drift under freshness (§4): GitHub Actions'
   scheduled trigger is best-effort, confirmed by the collector's first scheduled run landing
   2h26m after its 19:00 UTC target (`CLAIMS.md` G7). `collected_at`, never the cron schedule,
@@ -206,6 +210,26 @@ record of when an observation actually happened — never assume a fixed daily c
 time from the cron schedule, only a fixed daily collection *attempt*. Any downstream
 analysis that buckets or aligns observations by time of day, not just by date, must use
 `collected_at` and expect it to drift.
+
+**Collection outages — decided, 2026-12-10.** When the collector does not run, or runs but
+writes nothing, there are no observations for that period. That is a fact about the
+collector, not about the market. It is never a period of "no prices", "no change" or "no
+service". Every known outage is listed in `docs/collection-outages.csv` (first and last missed
+scheduled slot, connectors affected, cause, reference); an empty `last_missed_slot_utc` means
+the outage is still open. Rules:
+
+- No value is ever interpolated, carried forward or bridged across an outage, in the store,
+  in a release or on the website (CLAUDE.md §1.1). Charts show an outage as a visible gap,
+  labelled, never a line drawn across it. The benchmark carry-forward exception (§2.3) covers
+  a source's own non-publication days; it never covers our outage.
+- Observations missed during an outage are not recoverable for providers' live quotes. A
+  benchmark source's own published history may be backfilled later, as new rows with a new
+  `collection_run_id`, never presented as collected on the day.
+- Any statistic over a window that overlaps an outage states the outage alongside it.
+
+First entry, O1: from the 2026-10-03 scheduled run until collection resumed, every connector
+wrote nothing, because a dependency release broke the collector's imports and every check
+reported success (`CLAIMS.md` G8, H1; `reports/07-site.md` §3.5).
 
 ## 5. Rankings
 

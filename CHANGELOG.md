@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- `docs/METHODOLOGY.md` v0.7 → v0.8: §4 gains "Collection outages". A period when the
+  collector wrote nothing is an outage, not a period without prices. Outages are listed in the
+  new `docs/collection-outages.csv` and are never interpolated or bridged in the store, a
+  release or the website. First entry O1: 2026-10-03 until collection resumed. No schema
+  change; no stored row changes. See `reports/07-site.md`.
+- `requirements.txt` pinned exactly; `collect/run.py` isolates connector imports;
+  `collect/report_failures.py` became a health gate that opens issues and fails the run red;
+  CI runs pytest (`tests.yml`, and inside `collect.yml`); `alert-selftest.yml` added. No
+  change to any data contract. See `reports/07-site.md` §3.5.
 - `docs/METHODOLOGY.md` v0.6 → v0.7: §4 (freshness) documents collection-cadence drift —
   GitHub Actions' scheduled trigger is best-effort, confirmed by the collector's first
   scheduled run landing 2h26m after its 19:00 UTC cron target. `collected_at` is the only
