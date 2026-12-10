@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- `schema/observation.schema.json` v0.4 → v0.5: four nullable fields at the end of the list,
+  for a fee read from a different page than the rate (first used by BNZ, whose rates and fee
+  schedule are separate pages). `fee_schedule_date` is the schedule's own stated date, null
+  when it states none (never the fetch date). `fee_source_url`, `fee_raw_payload_sha256` and
+  `fee_raw_payload_path` trace the fee to its own archived artefact. `normalise.validate` now
+  requires that artefact to resolve, exactly like `raw_payload_sha256` (CLAUDE.md §1.2, §5).
+  **Migration:** additive. Existing rows stay valid with the new fields empty. A month file
+  gains the four trailing columns the next time a row is appended to it, via
+  `collect/store.py`'s existing header-widening (no existing value changes).
 - `docs/METHODOLOGY.md` v0.8 → v0.9: §8's takedown procedure filled in (maintainer decision
   2026-12-10). The `[CONTACT]` placeholder becomes "open an issue on the GitHub repository";
   no email address is published. README updated to match. **Migration:** none; no data or

@@ -1,8 +1,8 @@
 """python -m normalise.validate --strict
 
 CI gate (CLAUDE.md section 5): validates every row in store/observations/*.csv against
-schema/observation.schema.json, confirms every raw_payload_sha256 resolves to a real file
-under archive/, and checks the arithmetic sanity gates (amount_received > 0, fee >= 0,
+schema/observation.schema.json, confirms every raw_payload_sha256 (and, from schema v0.5, every
+fee_raw_payload_sha256) resolves to a real file under archive/, and checks the arithmetic sanity gates (amount_received > 0, fee >= 0,
 amount_sent > 0) for rows with availability_status = "observed". Read-only; never writes.
 """
 from __future__ import annotations
@@ -79,6 +79,23 @@ def check_archive_resolves(obs: dict) -> str | None:
     return None
 
 
+def check_fee_archive_resolves(obs: dict) -> str | None:
+    """Schema v0.5: a fee read from a second page carries that page's own archived artefact,
+    which must resolve exactly like raw_payload_sha256 (CLAUDE.md section 1.2)."""
+    sha = obs.get("fee_raw_payload_sha256")
+    path = obs.get("fee_raw_payload_path")
+    if not sha:
+        return "fee_raw_payload_path is set but fee_raw_payload_sha256 is missing" if path else None
+    if not path:
+        return "fee_raw_payload_sha256 is set but fee_raw_payload_path is missing"
+    full = REPO_ROOT / path
+    if not full.is_file():
+        return f"fee_raw_payload_path {path!r} does not exist"
+    if full.name != f"{sha}.json.gz":
+        return f"fee_raw_payload_path {path!r} does not match fee_raw_payload_sha256 {sha!r}"
+    return None
+
+
 def check_arithmetic(obs: dict) -> list[str]:
     errors = []
     if obs.get("availability_status") != "observed":
@@ -119,6 +136,9 @@ def validate_all() -> tuple[int, list[str]]:
             archive_error = check_archive_resolves(obs)
             if archive_error:
                 all_errors.append(f"{row_label}: {archive_error}")
+            fee_archive_error = check_fee_archive_resolves(obs)
+            if fee_archive_error:
+                all_errors.append(f"{row_label}: {fee_archive_error}")
 
             for arithmetic_error in check_arithmetic(obs):
                 all_errors.append(f"{row_label}: {arithmetic_error}")

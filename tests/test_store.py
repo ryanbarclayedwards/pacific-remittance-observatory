@@ -83,3 +83,18 @@ def test_append_observations_migrates_then_appends(tmp_path, monkeypatch):
     assert rows[0] == ["observation_id", "amount_sent", "new_field"]
     assert rows[1] == ["old-1", "100", ""]  # old row: untouched value, backfilled null
     assert rows[2] == ["new-1", "200", "true"]
+
+
+def test_fee_archive_gate(tmp_path, monkeypatch):
+    """Schema v0.5: fee_raw_payload_sha256, when present, must resolve like raw_payload_sha256."""
+    import normalise.validate as v
+    monkeypatch.setattr(v, "REPO_ROOT", tmp_path)
+    sha = "c" * 64
+    assert v.check_fee_archive_resolves({}) is None
+    assert "does not exist" in v.check_fee_archive_resolves(
+        {"fee_raw_payload_sha256": sha, "fee_raw_payload_path": f"archive/bnz/{sha}.json.gz"})
+    (tmp_path / "archive" / "bnz").mkdir(parents=True)
+    (tmp_path / "archive" / "bnz" / f"{sha}.json.gz").write_bytes(b"")
+    assert v.check_fee_archive_resolves(
+        {"fee_raw_payload_sha256": sha, "fee_raw_payload_path": f"archive/bnz/{sha}.json.gz"}) is None
+    assert "missing" in v.check_fee_archive_resolves({"fee_raw_payload_sha256": sha})
