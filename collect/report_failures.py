@@ -1,46 +1,234 @@
-"""python -m collect.report_failures
+"""python -m collect.report_failures snapshot --out FILE
+python -m collect.report_failures check --before FILE [--step NAME=OUTCOME ...] [--open-issues]
 
-Minimal Round 2 stub: scans the most recent collection run for any observation whose
-availability_status isn't "observed" and prints it. Does not open or update a GitHub issue --
-that is CLAUDE.md section 4.1's repair loop, deliberately not built this round (out of scope
-for "two connectors and nothing else," and better designed against a real failure than an
-imagined one).
+The collect workflow's health gate. Round 7 (reports/07-site.md §3.5) replaced a Round 2
+stub that re-read the *last stored* run and never opened an issue -- so when collection
+stopped writing anything on 2026-10-03, it re-examined the healthy 2026-10-02 run every day for
+66 days and printed "no failures".
+
+`snapshot` records how many rows each store CSV holds *before* collection. `check` compares
+against it, so "this run's rows" means rows actually appended by this run (the store is
+append-only, so they are always at the end of a file), never "whatever was last in the store".
+
+Conditions, and what each does:
+
+| Condition                                             | Issue | Job red |
+|-------------------------------------------------------|-------|---------|
+| a connector wrote an `error` or `blocked` row         | yes   | no      |
+| an active connector wrote no row at all this run      | yes   | yes     |
+| the run appended zero rows                            | yes   | yes     |
+| an active connector's newest `observed` row > 3 days  | yes   | yes     |
+| a workflow step (tests, collect, validate) failed     | yes   | yes     |
+
+A connector's honest error row is the system working, so it alerts without turning the run
+red; three days of it trips the staleness check, which does. Issues are deduplicated by
+title: an open issue with the same title gets a comment instead of a duplicate. GitHub emails
+the repository owner on new issues -- that email is the alert.
+
+Uses only the workflow's own GITHUB_TOKEN (permission `issues: write`), never a personal token
+or any other account (CLAUDE.md section 1.4). If opening an issue itself fails, the job goes
+red: an alert that cannot be delivered must not be silent either.
 """
 from __future__ import annotations
 
+import argparse
+import json
+import os
 import sys
+from dataclasses import dataclass
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
 
+from collect.run import CONNECTORS
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 STORE_DIR = REPO_ROOT / "store" / "observations"
+STALE_AFTER = timedelta(days=3)
+TITLE_PREFIX = "[collector]"
+
+
+@dataclass
+class Alert:
+    title: str
+    body: str
+    red: bool
+
+
+def _read(path: Path) -> pd.DataFrame:
+    return pd.read_csv(path, dtype=str, keep_default_na=False, na_values=[""])
+
+
+def snapshot(store_dir: Path) -> dict[str, int]:
+    return {p.name: len(_read(p)) for p in sorted(store_dir.glob("*.csv"))}
+
+
+def new_rows(store_dir: Path, before: dict[str, int]) -> pd.DataFrame:
+    frames = []
+    for p in sorted(store_dir.glob("*.csv")):
+        df = _read(p)
+        start = before.get(p.name, 0)
+        if len(df) > start:
+            frames.append(df.iloc[start:])
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+
+
+def newest_observed(store_dir: Path) -> dict[str, datetime]:
+    newest: dict[str, datetime] = {}
+    for p in sorted(store_dir.glob("*.csv")):
+        df = _read(p)
+        if df.empty or "availability_status" not in df.columns:
+            continue
+        obs = df[df["availability_status"] == "observed"]
+        for cid, ts in obs.groupby("connector_id")["collected_at"].max().items():
+            t = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+            if cid not in newest or t > newest[cid]:
+                newest[cid] = t
+    return newest
+
+
+def evaluate(
+    store_dir: Path,
+    before: dict[str, int],
+    *,
+    connectors: list[str],
+    steps: dict[str, str],
+    now: datetime,
+    title_prefix: str = TITLE_PREFIX,
+) -> list[Alert]:
+    alerts: list[Alert] = []
+    rows = new_rows(store_dir, before)
+
+    for name, outcome in steps.items():
+        if outcome != "success":
+            alerts.append(Alert(
+                f"{title_prefix} workflow step failing: {name}",
+                f"The `{name}` step's outcome was `{outcome}`.",
+                red=True,
+            ))
+
+    if rows.empty:
+        alerts.append(Alert(
+            f"{title_prefix} run collected zero observations",
+            "This run appended no rows to store/ -- not even an error row. Collection did not "
+            "run, or died before writing anything. This is how the 2026-10-03 to 2026-12-10 "
+            "outage looked (reports/07-site.md); read the Collect step's log.",
+            red=True,
+        ))
+    else:
+        for cid in connectors:
+            mine = rows[rows["connector_id"] == cid]
+            if mine.empty:
+                alerts.append(Alert(
+                    f"{title_prefix} {cid}: wrote no rows",
+                    f"Connector `{cid}` is registered in collect/run.py but appended no row this run, "
+                    "not even an error row.",
+                    red=True,
+                ))
+                continue
+            bad = mine[mine["availability_status"].isin(["error", "blocked"])]
+            if not bad.empty:
+                lines = "\n".join(
+                    f"- `{r.availability_status}` at {r.collected_at}: {r.status_detail} "
+                    f"(artefact `{r.raw_payload_path}`)"
+                    for r in bad.itertuples()
+                )
+                alerts.append(Alert(
+                    f"{title_prefix} {cid}: {', '.join(sorted(set(bad['availability_status'])))}",
+                    f"Connector `{cid}` wrote {len(bad)} non-observed row(s) this run:\n\n{lines}\n\n"
+                    "Input to the repair loop (CLAUDE.md section 4.1).",
+                    red=False,
+                ))
+
+    newest = newest_observed(store_dir)
+    for cid in connectors:
+        t = newest.get(cid)
+        if t is None or now - t > STALE_AFTER:
+            age = "never observed" if t is None else f"newest observed row {t.isoformat()}, {(now - t).days} days old"
+            alerts.append(Alert(
+                f"{title_prefix} {cid}: stale (no observed row for more than 3 days)",
+                f"Connector `{cid}`: {age}. Threshold: {STALE_AFTER.days} days.",
+                red=True,
+            ))
+    return alerts
+
+
+def deliver(alerts: list[Alert], *, repo: str, token: str, run_url: str) -> bool:
+    """Open or comment on one issue per alert. Returns False if any delivery failed."""
+    import httpx  # only needed when actually delivering
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    api = f"https://api.github.com/repos/{repo}"
+    ok = True
+    with httpx.Client(headers=headers, timeout=30) as client:
+        open_issues = client.get(f"{api}/issues", params={"state": "open", "per_page": 100})
+        if open_issues.status_code != 200:
+            print(f"report_failures: listing issues failed: HTTP {open_issues.status_code} {open_issues.text}", file=sys.stderr)
+            return False
+        by_title = {i["title"]: i["number"] for i in open_issues.json() if "pull_request" not in i}
+        for a in alerts:
+            body = f"{a.body}\n\nRun: {run_url}"
+            if a.title in by_title:
+                r = client.post(f"{api}/issues/{by_title[a.title]}/comments", json={"body": f"Still happening.\n\n{body}"})
+            else:
+                r = client.post(f"{api}/issues", json={"title": a.title, "body": body})
+            if r.status_code not in (200, 201):
+                print(f"report_failures: delivering {a.title!r} failed: HTTP {r.status_code} {r.text}", file=sys.stderr)
+                ok = False
+            else:
+                print(f"report_failures: delivered {a.title!r} -> {r.json().get('html_url')}")
+    return ok
 
 
 def main(argv=None) -> int:
-    csv_files = sorted(STORE_DIR.glob("*.csv"))
-    if not csv_files:
-        print("collect.report_failures: no store files found -- nothing to report")
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("snapshot")
+    s.add_argument("--out", required=True)
+    s.add_argument("--store-dir", default=str(STORE_DIR))
+    c = sub.add_parser("check")
+    c.add_argument("--before", required=True)
+    c.add_argument("--store-dir", default=str(STORE_DIR))
+    c.add_argument("--step", action="append", default=[], help="NAME=OUTCOME, e.g. tests=success")
+    c.add_argument("--open-issues", action="store_true")
+    c.add_argument("--now", help="ISO timestamp; defaults to the current time (used by the self-test)")
+    c.add_argument("--title-prefix", default=TITLE_PREFIX)
+    args = parser.parse_args(argv)
+
+    store_dir = Path(args.store_dir)
+    if args.cmd == "snapshot":
+        Path(args.out).write_text(json.dumps(snapshot(store_dir), indent=1))
         return 0
 
-    latest = csv_files[-1]
-    df = pd.read_csv(latest, dtype=str, keep_default_na=False, na_values=[""])
-    if df.empty or "collection_run_id" not in df.columns:
-        print("collect.report_failures: no rows to check")
+    before = json.loads(Path(args.before).read_text())
+    steps = dict(s.split("=", 1) for s in args.step)
+    now = datetime.fromisoformat(args.now) if args.now else datetime.now(timezone.utc)
+    alerts = evaluate(store_dir, before, connectors=list(CONNECTORS), steps=steps, now=now,
+                      title_prefix=args.title_prefix)
+
+    if not alerts:
+        print("report_failures: healthy -- every connector wrote observed rows, nothing stale, every step succeeded")
         return 0
+    for a in alerts:
+        print(f"report_failures: {'RED ' if a.red else ''}{a.title}\n    {a.body}")
 
-    last_run_id = df["collection_run_id"].iloc[-1]
-    last_run = df[df["collection_run_id"] == last_run_id]
-    failures = last_run[last_run["availability_status"] != "observed"]
+    delivered = True
+    if args.open_issues:
+        token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+        if not token or not repo:
+            print("report_failures: --open-issues needs GITHUB_TOKEN and GITHUB_REPOSITORY", file=sys.stderr)
+            delivered = False
+        else:
+            run_url = (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repo}"
+                       f"/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}")
+            delivered = deliver(alerts, repo=repo, token=token, run_url=run_url)
 
-    if failures.empty:
-        print(f"collect.report_failures: run {last_run_id} -- no failures")
-        return 0
-
-    print(f"collect.report_failures: run {last_run_id} -- {len(failures)} failure(s):")
-    for _, row in failures.iterrows():
-        print(f"  - {row['connector_id']}: {row['availability_status']}: {row['status_detail']}")
-    return 0
+    return 1 if (any(a.red for a in alerts) or not delivered) else 0
 
 
 if __name__ == "__main__":

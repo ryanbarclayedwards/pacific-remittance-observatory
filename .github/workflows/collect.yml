@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # report_failures opens an issue on any failure (reports/07-site.md)
 
 concurrency:
   group: collect
@@ -35,14 +36,27 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      # Round 7: the tests run here, against the exact pinned environment collection uses.
+      # Tests passing locally on an older selectolax is what hid the 2026-10-03 outage. A
+      # failure does not stop collection (losing a day is worse), but turns the run red below.
+      - name: Tests
+        id: tests
+        run: python -m pytest -q
+        continue-on-error: true
+
+      - name: Snapshot store row counts
+        run: python -m collect.report_failures snapshot --out "$RUNNER_TEMP/store-before.json"
+
       # Never fails the job on a connector failure. A failed connector writes an
       # observation with availability_status = error and the run continues. Losing a
       # whole day because one provider changed its markup is the failure mode to avoid.
       - name: Collect
+        id: collect
         run: python -m collect.run --all
         continue-on-error: true
 
       - name: Validate
+        id: validate
         run: python -m normalise.validate --strict
 
       - name: Commit
@@ -51,18 +65,32 @@ jobs:
           git config user.email "noreply@devpolicy.org"
           git add archive/ store/
           if git diff --staged --quiet; then
-            echo "Nothing from collection to commit -- writing a heartbeat instead (CLAIMS.md G2)."
+            # Kept only for G2 (a daily commit keeps the schedule alive). Collection producing
+            # nothing is a failure, not a quiet day: the health gate below turns this run red
+            # and opens an issue whenever this branch is taken.
+            echo "COLLECTION PRODUCED NOTHING -- writing a heartbeat for G2 only; this run will fail below."
             mkdir -p .heartbeat
             date -u +%Y-%m-%dT%H:%M:%SZ > .heartbeat/last-run
             git add .heartbeat/last-run
-            git commit -m "heartbeat: $(date -u +%Y-%m-%d) (collection produced nothing to commit)"
+            git commit -m "heartbeat: $(date -u +%Y-%m-%d) (COLLECTION PRODUCED NOTHING -- see issue)"
           else
             git commit -m "collect: $(date -u +%Y-%m-%d)"
           fi
           git push
 
-      # Any connector that errored opens or updates an issue, which is the input to the
-      # repair loop in CLAUDE.md section 4.1.
-      - name: Report failures
+      # The health gate (collect/report_failures.py). Opens or comments on an issue for any
+      # connector error, a connector that wrote nothing, a run that collected zero rows, a
+      # connector with no observed row for more than 3 days, or a failed step -- and fails
+      # the job red for all but a single connector error. GitHub emails the owner on new
+      # issues; that email is the alert. The input to CLAUDE.md section 4.1's repair loop.
+      - name: Health gate
         if: always()
-        run: python -m collect.report_failures
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          python -m collect.report_failures check
+          --before "$RUNNER_TEMP/store-before.json"
+          --step "tests=${{ steps.tests.outcome }}"
+          --step "collect=${{ steps.collect.outcome }}"
+          --step "validate=${{ steps.validate.outcome }}"
+          --open-issues
