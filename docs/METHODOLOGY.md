@@ -1,9 +1,16 @@
-# METHODOLOGY v0.10 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
+# METHODOLOGY v0.11 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
 
 **Do not treat this as settled.** Sections marked OPEN are research decisions for the
 maintainer, not implementation details for an agent.
 
 **Version history:**
+- v0.11 (2026-12-11) **changes the definition of which benchmark rate a quote is compared
+  with** (§2.3, "Matching a quote to a benchmark"). It was the rate for the UTC date of
+  `collected_at`. It is now the most recent rate published at or before the quote's
+  `collected_at`, where a rate counts as published from its first sighting in the store,
+  capped at the end of its stated date in the publisher's own time zone. Date-only quotes (the
+  2023 audit) keep date matching, flagged. Recomputed: 0 of 1,191 cost figures change in value;
+  3 (BNZ) are now flagged as compared with the previous day's rate (`reports/09-fees-timing.md`).
 - v0.10 (2026-12-11) adds to §4 how a source that states only a date is stored in a
   date-time field: 00:00 in the source's own time zone, where the time of day carries no
   information. It also records that date-time fields are now enforced by the validator. First
@@ -145,6 +152,42 @@ consecutive non-business days actually elapsed — it does not paper over a genu
 outage in the source, it only bridges the calendar gap the source itself declares (a weekend, a
 holiday), and `benchmark_age_days` makes exactly how far it reached visible in the data, not
 buried in a script.
+
+**Matching a quote to a benchmark — change of definition, maintainer decision 2026-12-11
+(v0.11, `reports/09-fees-timing.md`).** Until v0.10 a quote was compared with the benchmark
+for the **UTC date** of its `collected_at`. In the Pacific that is wrong: Tonga is UTC+13, so a
+quote collected at 12:02 UTC on 10 December, already 01:02 on 11 December in Tonga, was
+treated as a same-day comparison. The rule is now:
+
+1. A quote is compared with **the most recent benchmark rate published at or before its
+   `collected_at`**, using the benchmark's own publication time where the source states one.
+2. No benchmark source used so far states a time, only a date. For a date-only rate, the
+   publication counts as available from **its first sighting in our store** (the earliest
+   `collected_at` of any row holding that rate for that stated date), **capped at the end
+   of its stated date in the publisher's own time zone** (`Pacific/Tongatapu` for NRBT,
+   `Pacific/Fiji` for RBF). The cap is the earliest moment we can show the rate existed,
+   never earlier. A rate seen only years later in a backfill is available from 24:00 local
+   time on its own date. The date is the one the publisher states, read as written and never
+   converted from UTC, not the date we happened to collect it.
+3. `benchmark_is_carried_forward` / `benchmark_age_days` now compare the matched rate's stated
+   date with the **quote's own date in the publisher's time zone**. A quote made before the
+   day's rate is published (or on a weekend or holiday) is compared with an earlier day's rate
+   and is flagged as such. The 10-day limit is unchanged.
+4. **Quotes recorded only as a date keep date matching** (the 2023 manual audit, whose
+   `collected_at` is always 00:00 UTC standing in for a date). Their result is flagged
+   `benchmark_match_basis = date`, against `time` for every other quote. Date-only status is
+   declared per connector, never inferred from a midnight timestamp.
+5. If the store holds **two different rates for one stated date** and currency, a quote that
+   resolves to that date gets no benchmark, with the reason. Neither rate is picked
+   (CLAIMS H6).
+
+This changes derived figures only. No stored observation is rewritten. The old rule remains
+available as `python -m normalise.reference.cost --match utc-date`, for comparison and to keep
+Round 4's published figures pinned. On the store as of 2026-12-11, **0 of 1,191 computed cost
+figures change in value**: the 1,188 audit rows are on date matching, and BNZ's 3 rows match the
+same NRBT rate as before but are now flagged as one day old. Had the audit's midnight-UTC dates
+been read as instants, 768 of 1,188 would have moved (mean 0.36 pp, maximum 1.09 pp), which is
+why they are not.
 
 **Benchmark choice materially shifts cost *levels*, not *rankings* — a quantified property, not
 just an expectation.** Round 4's Task C compared `cost_pct` computed from the NRBT benchmark

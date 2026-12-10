@@ -103,7 +103,8 @@ def test_no_benchmark_is_not_computed():
     row = {"observation_id": "x", "availability_status": "observed", "amount_received": "280",
            "fee": "0", "amount_sent": "200", "collected_at": "2001-01-01T00:00:00+00:00",
            "origin_currency": "NZD"}
-    r = cost.compute_for_observation(row, load_published_rates_from_store())
+    r = cost.compute_for_observation(row, load_published_rates_from_store(),
+                                     publications=load_published_rates_from_store(basis="time"))
     assert r.cost_pct is None and r.cost_status == "no_benchmark"
 
 

@@ -150,9 +150,10 @@ html`<details><summary>Table view of the plotted provider quotes</summary>${Inpu
 Total cost as a percentage of what the benchmark rate would have delivered (Methodology §2.2),
 computed by the project's
 [reference implementation](https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/normalise/reference/cost.py).
-It is shown only where it can be closed: the fee must be known. Hollow marks are days with no
-benchmark published (weekends and holidays), where the bank's last business-day rate was
-carried forward.
+It is shown only where it can be closed: the fee must be known. Each quote is compared with
+the latest benchmark rate published at or before the moment it was collected. Hollow marks
+are quotes compared with an earlier day's rate, because the bank had not yet published one
+for the quote's own day (including weekends and holidays).
 
 ```{ojs}
 costNote = {

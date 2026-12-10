@@ -37,10 +37,21 @@ What this module adds around the unchanged arithmetic, and nothing else:
    `benchmark_age_days` travel with every result, so no output can show a carried-forward
    figure without its flag.
 
+3. **Matching by time** (Round 9; METHODOLOGY §2.3 v0.11). By default (`match="time"`) a
+   quote is matched to the most recent benchmark publication available at or before its
+   `collected_at` (collect.benchmark_lookup: available from its first sighting in the store,
+   capped at the end of its stated date in the publisher's zone). Quotes recorded only as a
+   date -- the 2023 manual audit, whose `collected_at` is always 00:00 UTC standing in for a
+   date -- keep date matching (DATE_ONLY_CONNECTORS). Every result says which:
+   `benchmark_match_basis` is "time" or "date", and `benchmark_available_from` gives the
+   instant the matched rate counts as published (time basis only). `match="utc-date"` is the
+   pre-Round 9 rule (UTC date of `collected_at` for every row), kept so Round 4's figures stay
+   pinned and old and new can be compared; it is not the definition.
+
 Derived figures are never written to store/ (schema policy). The CLI writes them to a file the
 caller names -- the website build writes `site/_data/cost.csv`.
 
-    python -m normalise.reference.cost --out site/_data/cost.csv [--no-carry-forward]
+    python -m normalise.reference.cost --out site/_data/cost.csv [--no-carry-forward] [--match utc-date]
 
 Stata counterpart: none yet. CLAUDE.md §2.2 requires a .do tested against this module on a
 committed fixture before Stata relies on cost_pct; the fixture below is the natural one.
@@ -56,6 +67,7 @@ import pandas as pd
 
 from collect.benchmark_lookup import (
     MAX_CARRY_FORWARD_DAYS,
+    PUBLISHER_TZ,
     load_published_rates_from_store,
     resolve_benchmark_rate,
 )
@@ -71,6 +83,12 @@ BENCHMARK_BY_DESTINATION = {
     "FJD": ("rbf", "Reserve Bank of Fiji"),
 }
 BENCHMARK_NAMES = dict(BENCHMARK_BY_DESTINATION.values())
+
+# Connectors whose collected_at is a date written as 00:00 UTC, not an instant. They are matched
+# by date (maintainer decision 2026-12-11). Name them here; never infer "date-only" from a
+# midnight timestamp.
+DATE_ONLY_CONNECTORS = {"manual_audit.2023_import"}
+MATCH_RULES = ("time", "utc-date")
 
 REASONS = {
     "computed": "Computed against the NRBT benchmark (METHODOLOGY §2.2).",
@@ -104,6 +122,8 @@ class CostResult:
     benchmark_source_date: str | None = None
     benchmark_is_carried_forward: bool | None = None
     benchmark_age_days: int | None = None
+    benchmark_match_basis: str | None = None      # "time" | "date" (Round 9)
+    benchmark_available_from: str | None = None   # time basis: when the matched rate counts as published
 
 
 def _blank(v) -> bool:
@@ -112,9 +132,13 @@ def _blank(v) -> bool:
 
 def compute_for_observation(
     row: dict, published_rates: dict, *, carry_forward: bool = True, benchmark_source: str = BENCHMARK_SOURCE,
+    match: str = "time", publications: dict | None = None,
 ) -> CostResult:
-    """published_rates is the lookup for `benchmark_source` only (the row's own corridor's
-    benchmark); compute_for_store() chooses it by destination currency."""
+    """published_rates is the date-basis lookup and `publications` the time-basis lookup, both
+    for `benchmark_source` only (the row's own corridor's benchmark); compute_for_store()
+    chooses them by destination currency. A time-basis row needs `publications`."""
+    if match not in MATCH_RULES:
+        raise ValueError(f"match must be one of {MATCH_RULES}, got {match!r}")
     oid = row.get("observation_id", "")
     bname = BENCHMARK_NAMES.get(benchmark_source, benchmark_source)
 
@@ -131,8 +155,15 @@ def compute_for_observation(
     if _blank(row.get("fee")):
         return no("fee_unknown")
 
-    target = datetime.fromisoformat(str(row["collected_at"]).replace("Z", "+00:00")).date()
-    res = resolve_benchmark_rate(target, row["origin_currency"], published_rates)
+    collected = datetime.fromisoformat(str(row["collected_at"]).replace("Z", "+00:00"))
+    basis = "date" if (match == "utc-date" or row.get("connector_id") in DATE_ONLY_CONNECTORS) else "time"
+    if basis == "date":
+        res = resolve_benchmark_rate(collected.date(), row["origin_currency"], published_rates)
+    else:
+        if publications is None:
+            raise ValueError("time-basis matching needs the publications lookup")
+        res = resolve_benchmark_rate(collected, row["origin_currency"], publications,
+                                     publisher_tz=PUBLISHER_TZ[benchmark_source])
     if res is None or (res.is_carried_forward and not carry_forward):
         return no("no_benchmark")
 
@@ -147,14 +178,18 @@ def compute_for_observation(
         benchmark_source_date=res.source_date.isoformat(),
         benchmark_is_carried_forward=res.is_carried_forward,
         benchmark_age_days=res.age_days,
+        benchmark_match_basis=basis,
+        benchmark_available_from=res.available_from.isoformat() if res.available_from else None,
     )
 
 
-def compute_for_store(store_dir: Path = STORE_DIR, *, carry_forward: bool = True) -> pd.DataFrame:
+def compute_for_store(store_dir: Path = STORE_DIR, *, carry_forward: bool = True, match: str = "time") -> pd.DataFrame:
     """One result per provider observation in the store (benchmark rows are excluded: a
     benchmark has no cost against itself)."""
     lookups = {bid: load_published_rates_from_store(provider_id=bid, store_dir=store_dir)
                for bid, _ in BENCHMARK_BY_DESTINATION.values()}
+    pubs = {bid: load_published_rates_from_store(provider_id=bid, store_dir=store_dir, basis="time")
+            for bid in lookups}
     frames = [pd.read_csv(p, dtype=str, keep_default_na=False, na_values=[""])
               for p in sorted(store_dir.glob("*.csv"))]
     df = pd.concat(frames, ignore_index=True)
@@ -164,14 +199,14 @@ def compute_for_store(store_dir: Path = STORE_DIR, *, carry_forward: bool = True
     for r in providers.to_dict("records"):
         dest = r.get("destination_currency")
         if dest not in BENCHMARK_BY_DESTINATION:
-            res = compute_for_observation(r, {}, carry_forward=carry_forward)
+            res = compute_for_observation(r, {}, carry_forward=carry_forward, match=match, publications={})
             if res.cost_status == "no_benchmark":
                 res.cost_reason = f"No benchmark is defined for destination currency {dest!r}."
             rows.append(asdict(res))
             continue
         bid = BENCHMARK_BY_DESTINATION[dest][0]
         rows.append(asdict(compute_for_observation(r, lookups[bid], carry_forward=carry_forward,
-                                                   benchmark_source=bid)))
+                                                   benchmark_source=bid, match=match, publications=pubs[bid])))
     return pd.DataFrame(rows, columns=list(CostResult.__dataclass_fields__))
 
 
@@ -181,8 +216,11 @@ def main(argv=None) -> int:
     ap.add_argument("--store-dir", default=str(STORE_DIR))
     ap.add_argument("--no-carry-forward", action="store_true",
                     help=f"same-date benchmark only (Round 4's join); default carries forward up to {MAX_CARRY_FORWARD_DAYS} days, flagged")
+    ap.add_argument("--match", choices=MATCH_RULES, default="time",
+                    help="time (default, METHODOLOGY v0.11): latest benchmark published at or before the quote; "
+                         "utc-date: the pre-Round 9 rule, for comparison only")
     args = ap.parse_args(argv)
-    out = compute_for_store(Path(args.store_dir), carry_forward=not args.no_carry_forward)
+    out = compute_for_store(Path(args.store_dir), carry_forward=not args.no_carry_forward, match=args.match)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(args.out, index=False)
     print(f"normalise.reference.cost: {len(out)} rows -> {args.out}; "

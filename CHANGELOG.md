@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **`docs/METHODOLOGY.md` v0.10 → v0.11: change of definition (§2.3).** A quote is compared
+  with the most recent benchmark rate published at or before its `collected_at`, no longer
+  the rate for the UTC date of `collected_at`. A date-only rate counts as published from its
+  first sighting in the store, capped at the end of its stated date in the publisher's zone.
+  The 2023 audit (dates, not instants) keeps date matching, flagged. Two different rates for
+  one date give no benchmark (CLAIMS H6). `collect.benchmark_lookup.resolve_benchmark_rate`
+  is extended (a timezone-aware `datetime` takes the time path; a `date` takes the unchanged
+  date path), and `load_published_rates_from_store(basis="time")` builds the lookup from each
+  rate's *stated* date. Before this, live NRBT rates were filed under the UTC date we
+  collected them, which differed from NRBT's own date in 14 of 56 live rows.
+  `normalise.reference.cost` adds `benchmark_match_basis` and `benchmark_available_from` to its
+  output and keeps the old rule as `--match utc-date`. **Migration:** derived figures only; no
+  stored row changes. Recomputed on 2026-12-11: 0 of 1,191 cost figures change in value; BNZ's
+  3 are now flagged as one day old (`reports/09-fees-timing.md`).
 - **`normalise.validate` enforces date-time, and refuses to run if it cannot** (Round 9). The
   schema's four `"format": "date-time"` fields were never checked: jsonschema checks formats
   only with a format checker and, for date-time, the optional `rfc3339-validator` package, and

@@ -41,9 +41,12 @@ md`Built from commit [\`${shortCommit}\`](${REPO}/tree/${manifest.commit}) on ${
   recorded nothing. These are gaps in collection, not periods without prices, and must not be
   interpolated (Methodology §4).
 - [**`cost.csv`**](_data/cost.csv): a **derived** file, not part of the dataset. It holds
-  total cost (`cost_pct`) per provider observation, computed by the reference implementation
-  with the benchmark carried forward on non-business days, plus the flag and reason for every
-  row where cost could not be computed. Recompute it yourself with
+  total cost (`cost_pct`) per provider observation, computed by the reference implementation.
+  Each quote is compared with the most recent benchmark rate published at or before the moment
+  it was collected (`benchmark_match_basis = time`); quotes recorded only as a date, from the
+  2023 audit, are compared with that date's rate (`date`). A rate from an earlier day than the
+  quote's own day in the benchmark's country is flagged as carried forward, with its age. The
+  file also gives the flag and reason for every row where cost could not be computed. Recompute it yourself with
   `python -m normalise.reference.cost --out cost.csv`.
 - [**`observation.schema.json`**](_data/observation.schema.json): the schema every
   observation is validated against.
