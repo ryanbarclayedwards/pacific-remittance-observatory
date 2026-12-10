@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- **`normalise.validate` enforces date-time, and refuses to run if it cannot** (Round 9). The
+  schema's four `"format": "date-time"` fields were never checked: jsonschema checks formats
+  only with a format checker and, for date-time, the optional `rfc3339-validator` package, and
+  neither was in place. "10 December 2026" passed. The validator now builds its schema
+  validator with a format checker, and self-tests every format the schema uses before reading
+  any row: a known-good value must pass and known-bad values must fail. If any check cannot run, it
+  prints "VALIDATOR CANNOT RUN" and exits 2. `rfc3339-validator==0.1.4` (and its dependency
+  `six==1.17.0`) are pinned. Connector tests now validate with the same checker. 54 stored
+  values fail the format: they are kept and exempted by exact ID and value
+  (`normalise/format_exemptions.csv`, CLAIMS H5). **Migration:** none; no stored value changes.
+- `benchmarks.nrbt` 0.1.0 → 0.2.0: `source_last_updated` is ISO 8601 (00:00 Tonga time on the
+  stated date) instead of the page's text, which moves to `status_detail`. An unparseable
+  date is null with the reason. `docs/METHODOLOGY.md` v0.9 → v0.10 (§4) documents the
+  convention. **Migration:** earlier NRBT rows keep the text form; a reader must accept both
+  for rows with `connector_version` 0.1.0.
 - OrbitRemit connectors: the hoisted-row pattern accepts hexadecimal chunk ids (React numbers
   its chunks in hex). `orbitremit.nzd_top`'s first run dropped its NZ$10,000 row because of
   this (CLAIMS H4). Versions: `orbitremit` 0.2.0 → 0.2.1, `orbitremit.aud_fjd` and

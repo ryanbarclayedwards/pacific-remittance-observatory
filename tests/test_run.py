@@ -74,15 +74,14 @@ def test_run_time_exception_becomes_error_row(sandbox, monkeypatch):
 
 
 def test_error_row_is_schema_valid(sandbox, monkeypatch):
-    import jsonschema
-    from normalise.validate import load_schema
+    from normalise.validate import build_validator, load_schema
 
     def boom(name):
         raise ImportError("nope")
 
     monkeypatch.setattr(run_mod.importlib, "import_module", boom)
     for row in run_mod.run_all():
-        jsonschema.validate(row, load_schema())
+        build_validator(load_schema()).validate(row)
 
 
 def test_main_exits_nonzero_when_nothing_written(monkeypatch):

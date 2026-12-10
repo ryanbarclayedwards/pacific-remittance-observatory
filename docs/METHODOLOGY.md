@@ -1,9 +1,13 @@
-# METHODOLOGY v0.9 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
+# METHODOLOGY v0.10 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
 
 **Do not treat this as settled.** Sections marked OPEN are research decisions for the
 maintainer, not implementation details for an agent.
 
 **Version history:**
+- v0.10 (2026-12-11) adds to §4 how a source that states only a date is stored in a
+  date-time field: 00:00 in the source's own time zone, where the time of day carries no
+  information. It also records that date-time fields are now enforced by the validator. First
+  use: NRBT's "Last Updated" (CLAIMS H5, `reports/09-fees-timing.md`).
 - v0.9 (2026-12-10) fills in §8's takedown contact: open an issue on the GitHub repository.
   No email address is published.
 - v0.8 (2026-12-10) adds collection outages to §4: a period when the collector did not run is
@@ -203,6 +207,18 @@ quote_validity            how long it holds, if disclosed
 ```
 
 Never collapse these. Unknown is `null`, never the collection time.
+
+**A source that states only a date — decided, 2026-12-11.** All four fields are ISO 8601
+date-times with a UTC offset, and `normalise.validate` enforces this (it refuses to run if it
+cannot). When a source states a date but no time (NRBT's "Last Updated: 10 December 2026"),
+the value is stored as **00:00 on that date in the source's own time zone**
+(`2026-12-10T00:00:00+13:00` for Tonga). The source's own words are kept verbatim in
+`status_detail`. **That midnight is a storage convention, not an observed time.** It
+carries no information about when in the day the source published, and nothing downstream
+may use it as a publication time (§2.3 uses the date only). If the stated date cannot be
+parsed, the field is `null` with the reason, never a guessed date and never the fetch date.
+Rows stored before this rule as page text (54 live NRBT rows, 2026-09-09 to 2026-12-10) are
+kept as stored and listed one by one in `normalise/format_exemptions.csv` (CLAIMS H5).
 
 **Collection cadence drifts — decided, 2026-09-11.** The daily collector runs on GitHub
 Actions' scheduled (`cron`) trigger, which GitHub documents as best-effort. The first

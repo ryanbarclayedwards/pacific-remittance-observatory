@@ -5,7 +5,6 @@ Offline, against raw pages committed as fixtures -- never the network.
 from datetime import datetime, timezone
 from pathlib import Path
 
-import jsonschema
 import pytest
 
 import collect.archive as archive_mod
@@ -14,7 +13,7 @@ from collect.orbitremit import connector as aud_top_connector
 from collect.orbitremit.corridor import (
     ParseError, build_observations, parse_comparison_table, parse_promotion,
 )
-from normalise.validate import load_schema
+from normalise.validate import build_validator, load_schema
 
 FX = Path(__file__).parent / "fixtures" / "orbitremit"
 AUD_FJD = FX / "aud-to-fjd-2026-12-10.html"
@@ -64,7 +63,7 @@ def test_rows_are_schema_valid_and_carry_no_invented_fee(tmp_path, monkeypatch):
     schema = load_schema()
     assert len(rows) == 8
     for r in rows:
-        jsonschema.validate(r, schema)
+        build_validator(schema).validate(r)
         assert r["fee"] is None and r["destination_currency"] == "FJD"
         assert r["destination_country_iso3"] == "FJI"
         assert r["provider_fx_rate"] == pytest.approx(r["amount_received"] / r["amount_sent"])
@@ -111,7 +110,7 @@ def test_nzd_top_rows_are_nzd_origin_tonga_destination(tmp_path, monkeypatch):
     )
     assert len(rows) == 9
     for r in rows:
-        jsonschema.validate(r, load_schema())
+        build_validator(load_schema()).validate(r)
         assert (r["origin_country_iso3"], r["origin_currency"]) == ("NZL", "NZD")
         assert (r["destination_country_iso3"], r["destination_currency"]) == ("TON", "TOP")
         assert r["connector_id"] == "orbitremit.nzd_top" and r["fee"] is None

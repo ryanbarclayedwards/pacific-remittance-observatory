@@ -123,6 +123,6 @@ html`${Array.from(new Set(benchRows.map(d => d.destination_currency))).flatMap(c
 html`<table class="obs-table table table-sm">
 <thead><tr><th>Bank</th><th>Rate</th><th>Value</th><th>Date the bank says it applies</th><th>Collected at</th></tr></thead>
 <tbody>${benchRows.map(d => html`<tr><td>${d.provider_name_raw}</td><td>1 ${d.origin_currency} in ${d.destination_currency}</td>
-  <td class="num">${fmtNum(num(d.provider_fx_rate), 4)}</td><td>${d.source_last_updated || (d.provider_quote_timestamp || "").slice(0, 10) || "—"}</td>
+  <td class="num">${fmtNum(num(d.provider_fx_rate), 4)}</td><td>${(/^\d{4}-\d{2}-\d{2}T/.test(d.source_last_updated || "") ? d.source_last_updated.slice(0, 10) : d.source_last_updated) || (d.provider_quote_timestamp || "").slice(0, 10) || "—"}</td>
   <td>${fmtTs(d.collected_at)}<br><span class="status-note">${ageDays(d.collected_at)} days old at build time</span></td></tr>`)}</tbody></table>`
 ```

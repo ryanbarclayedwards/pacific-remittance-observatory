@@ -2,11 +2,10 @@
 from datetime import datetime, timezone
 from pathlib import Path
 
-import jsonschema
 import pytest
 
 import collect.bnz.connector as bnz
-from normalise.validate import load_schema
+from normalise.validate import build_validator, load_schema
 
 FX = Path(__file__).parent / "fixtures" / "bnz"
 RATES = (FX / "exchange-rates-2026-12-10.html").read_text(encoding="utf-8")
@@ -66,7 +65,7 @@ def test_rows_reconstructed_valid_and_traced_to_both_pages(tmp_path, monkeypatch
     rows = _build(tmp_path, monkeypatch)
     assert [r["amount_sent"] for r in rows] == [200.0, 500.0, 1000.0]
     for r in rows:
-        jsonschema.validate(r, load_schema())
+        build_validator(load_schema()).validate(r)
         assert r["collection_method"] == "published_tariff" and "RECONSTRUCTED" in r["status_detail"]
         assert r["amount_received"] == pytest.approx(r["amount_sent"] * 1.2297)
         assert r["fee"] == 0.0 and r["fee_currency"] == "NZD" and r["fee_schedule_date"] is None
@@ -78,5 +77,5 @@ def test_rows_reconstructed_valid_and_traced_to_both_pages(tmp_path, monkeypatch
 def test_fee_page_failure_keeps_rate_but_fee_is_null(tmp_path, monkeypatch):
     rows = _build(tmp_path, monkeypatch, fee=None, fee_text=None, fee_problem="HTTP 503")
     for r in rows:
-        jsonschema.validate(r, load_schema())
+        build_validator(load_schema()).validate(r)
         assert r["fee"] is None and r["fee_currency"] is None and "HTTP 503" in r["status_detail"]

@@ -2,11 +2,10 @@
 from datetime import datetime, timezone
 from pathlib import Path
 
-import jsonschema
 import pytest
 
 import collect.benchmarks.rbf.connector as rbf
-from normalise.validate import load_schema
+from normalise.validate import build_validator, load_schema
 
 FIXTURE = Path(__file__).parent / "fixtures" / "rbf" / "homepage-2026-12-10.html"
 
@@ -33,7 +32,7 @@ def test_rows_invert_to_fjd_per_origin_and_carry_the_rate_date(tmp_path, monkeyp
     assert by["AUD"]["provider_fx_rate"] == pytest.approx(1 / 0.6551)
     assert by["NZD"]["provider_fx_rate"] == pytest.approx(1 / 0.7946)
     for r in rows:
-        jsonschema.validate(r, load_schema())
+        build_validator(load_schema()).validate(r)
         assert r["provider_quote_timestamp"] == "2026-12-10T00:00:00+00:00"
         assert r["destination_currency"] == "FJD" and r["fee"] is None
 

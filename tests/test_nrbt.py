@@ -13,6 +13,7 @@ from collect.archive import ARCHIVE_ROOT
 from collect.benchmarks.nrbt.connector import (
     ParseError,
     build_observation,
+    last_updated_iso,
     parse_last_updated,
     parse_rates,
 )
@@ -68,7 +69,9 @@ def test_build_observation_inverts_mid_rate_to_top_per_nzd():
     assert obs["collection_method"] == "published_tariff"
     assert obs["availability_status"] == "observed"
     assert obs["raw_payload_sha256"] == "a" * 64
-    assert obs["source_last_updated"] == "09 September 2026"
+    # Round 9 (connector 0.2.0): ISO 8601 at 00:00 Tonga time; the page's words stay in status_detail.
+    assert obs["source_last_updated"] == "2026-09-09T00:00:00+13:00"
+    assert 'The page states "Last Updated: 09 September 2026"' in obs["status_detail"]
     # Benchmark rows don't benchmark themselves.
     assert obs["benchmark_fx_rate"] is None
     assert obs["fee"] is None
@@ -108,3 +111,28 @@ def test_build_observation_inverts_mid_rate_to_top_per_aud():
     assert obs["origin_currency"] == "AUD"
     assert obs["origin_country_iso3"] == "AUS"
     assert obs["destination_currency"] == "TOP"
+
+
+def test_last_updated_iso_parses_the_page_date_in_tonga_time():
+    assert last_updated_iso("10 December 2026") == "2026-12-10T00:00:00+13:00"
+    assert last_updated_iso("09 September 2026") == "2026-09-09T00:00:00+13:00"
+
+
+def test_last_updated_iso_never_guesses():
+    assert last_updated_iso(None) is None
+    assert last_updated_iso("") is None
+    assert last_updated_iso("Tuesday") is None
+    assert last_updated_iso("31 February 2026") is None
+
+
+def test_build_observation_unparseable_date_is_null_with_reason():
+    obs = build_observation(
+        rates=parse_rates(_fixture_text()),
+        last_updated_text="sometime soon",
+        sha256="f" * 64,
+        archive_path=ARCHIVE_ROOT / "nrbt" / "2026" / "09" / "09" / ("f" * 64 + ".json.gz"),
+        collected_at=datetime(2026, 9, 9, 11, 0, 0, tzinfo=timezone.utc),
+        collection_run_id="run-test",
+    )
+    assert obs["source_last_updated"] is None
+    assert 'did not parse as a date' in obs["status_detail"]

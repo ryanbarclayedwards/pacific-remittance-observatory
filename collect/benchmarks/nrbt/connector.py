@@ -24,6 +24,7 @@ import re
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from selectolax.parser import HTMLParser
 
@@ -33,7 +34,7 @@ PROVIDER_ID = "nrbt"
 PROVIDER_NAME_RAW = "National Reserve Bank of Tonga"
 SOURCE_URL = "https://www.reservebank.to/index.php/financial-system/financial-markets/exchange-rates"
 CONNECTOR_ID = "benchmarks.nrbt"
-CONNECTOR_VERSION = "0.1.0"
+CONNECTOR_VERSION = "0.2.0"  # 0.2.0 (Round 9): source_last_updated is ISO 8601, not page text
 METHODOLOGY_VERSION = "0.2"
 
 # Only the currency names this project currently needs to recognise. An unrecognised row is
@@ -47,6 +48,11 @@ CURRENCY_NAME_TO_ISO = {
 }
 
 LAST_UPDATED_RE = re.compile(r"Last Updated:\s*([0-9]{1,2} \w+ \d{4})")
+# NRBT states a date, never a time. Round 9 stores it as an ISO 8601 date-time (the schema's
+# format) at 00:00 in Tonga's own zone: the time of day carries no information, and
+# METHODOLOGY section 4 says so. Nothing downstream may read that midnight as a publication
+# time (collect.benchmark_lookup uses the date only).
+NRBT_TZ = ZoneInfo("Pacific/Tongatapu")
 
 # Origin currencies this connector emits a benchmark observation for, and their ISO3 country.
 # Extend deliberately when a new corridor actually needs a new origin currency -- not
@@ -95,8 +101,21 @@ def parse_rates(html_text: str) -> dict[str, dict[str, float]]:
 
 
 def parse_last_updated(html_text: str) -> str | None:
+    """The page's own words, e.g. "10 December 2026" (kept verbatim in status_detail)."""
     m = LAST_UPDATED_RE.search(html_text)
     return m.group(1) if m else None
+
+
+def last_updated_iso(last_updated_text: str | None) -> str | None:
+    """"10 December 2026" -> "2026-12-10T00:00:00+13:00". None if absent or unparseable --
+    never a guessed date, never the fetch date."""
+    if not last_updated_text:
+        return None
+    try:
+        d = datetime.strptime(last_updated_text.strip(), "%d %B %Y")
+    except ValueError:
+        return None
+    return d.replace(tzinfo=NRBT_TZ).isoformat()
 
 
 def build_observation(
@@ -124,6 +143,15 @@ def build_observation(
 
     published_mid_per_top = row["mid"]
     top_per_origin = 1 / published_mid_per_top
+    last_updated = last_updated_iso(last_updated_text)
+    if last_updated_text is None:
+        last_updated_note = " The page's \"Last Updated:\" date was not found; source_last_updated is null."
+    elif last_updated is None:
+        last_updated_note = (f" The page states \"Last Updated: {last_updated_text}\", which did not parse as a "
+                             f"date; source_last_updated is null.")
+    else:
+        last_updated_note = (f" The page states \"Last Updated: {last_updated_text}\" (a date with no time; "
+                             f"stored as 00:00 Tonga time).")
 
     return {
         "observation_id": str(uuid.uuid4()),
@@ -132,7 +160,7 @@ def build_observation(
         "correction_reason": None,
         "collected_at": collected_at.isoformat(),
         "provider_quote_timestamp": None,
-        "source_last_updated": last_updated_text,
+        "source_last_updated": last_updated,
         "quote_validity_text": None,
         "collection_method": "published_tariff",
         "source_system": "collector",
@@ -173,6 +201,7 @@ def build_observation(
             f"METHODOLOGY.md section 2.4's quote-orientation convention. This is a benchmark "
             f"rate observation, not a transfer quote -- fee and amount_sent_includes_fee are "
             f"not applicable and are null, not zero."
+            f"{last_updated_note}"
         ),
         "raw_payload_sha256": sha256,
         "raw_payload_path": str(archive_path.relative_to(ARCHIVE_ROOT.parent)),
