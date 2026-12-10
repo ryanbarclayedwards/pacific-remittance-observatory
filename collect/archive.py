@@ -37,15 +37,21 @@ USER_AGENT = (
     "(+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
 )
 
-# Strong, structural phrases specific to known bot-challenge/interstitial products. Deliberately
+# Phrases from the *visible body* of known bot-challenge and interstitial pages. Deliberately
 # conservative: Round 2's sweep found several false-positive-prone strings in genuine pages
 # (Wise's own bundled "Captcha" error-message strings, Western Union's Akamai *hostname*,
-# Remitly's unrelated `this.blocked` JS variable) -- a marker here must be a phrase a real page
+# Remitly's unrelated `this.blocked` JS variable). A marker here must be a phrase a real page
 # would essentially never contain incidentally. Extend this list only from an actually-observed
 # challenge page, not from guessing.
+#
+# Round 8 (reports/08-expansion.md): "_Incapsula_Resource" was removed from this list. It is
+# the path of Imperva's bot-management *script*, which real pages load too: ANZ Australia's
+# genuine rates page includes it and was being flagged as blocked. Loading a bot-management
+# script is not a challenge. A challenge is judged by the page's body, its status, and the
+# absence of the content the connector expects -- never by the mere presence of such a script.
 CHALLENGE_MARKERS = (
     "Incapsula incident ID",
-    "_Incapsula_Resource",
+    "Request unsuccessful. Incapsula",
     "Pardon Our Interruption",
     "Attention Required! | Cloudflare",
     "Checking your browser before accessing",
@@ -55,14 +61,42 @@ CHALLENGE_MARKERS = (
     "Access to this page has been denied",
 )
 
+# References to bot-management scripts. On their own these prove nothing (real pages load
+# them). They count only together with a refusal status AND no expected content.
+BOT_MANAGEMENT_SCRIPT_REFS = (
+    "_Incapsula_Resource",
+    "/cdn-cgi/challenge-platform/",
+)
+REFUSAL_STATUSES = (403, 429)
 
-def detect_challenge(body_text: str) -> str | None:
-    """Returns the matched marker string if body_text looks like a bot-challenge or
-    interstitial page, else None. A hit means: record availability_status = "blocked" and
-    stop -- never attempt to parse the body as real content (CLAUDE.md section 1.5)."""
+
+def detect_challenge(
+    body_text: str,
+    *,
+    status_code: int | None = None,
+    expected: tuple[str, ...] | list[str] | None = None,
+) -> str | None:
+    """Returns a short reason if the response is a bot-challenge or interstitial page, else
+    None. A hit means: record availability_status = "blocked" and stop -- never attempt to
+    parse the body as real content (CLAUDE.md section 1.5).
+
+    Judged from the page itself, in this order:
+      1. If `expected` is given and any of those strings is present, the real content arrived:
+         not a challenge, whatever scripts the page also loads.
+      2. A visible challenge phrase (CHALLENGE_MARKERS) in the body: a challenge.
+      3. A refusal status (403/429) with a bot-management script reference and no expected
+         content: a challenge.
+    A bot-management script reference alone, on a 200 page, is never a challenge.
+    """
+    if expected and any(e in body_text for e in expected):
+        return None
     for marker in CHALLENGE_MARKERS:
         if marker in body_text:
             return marker
+    if status_code in REFUSAL_STATUSES:
+        for ref in BOT_MANAGEMENT_SCRIPT_REFS:
+            if ref in body_text:
+                return f"HTTP {status_code} with bot-management script {ref!r} and no expected content"
     return None
 
 
@@ -190,7 +224,12 @@ def read_archived_body(path: Path) -> str:
 
 
 def fetch_and_archive(
-    provider_slug: str, url: str, *, user_agent: str = USER_AGENT, timeout: float = 30.0
+    provider_slug: str,
+    url: str,
+    *,
+    user_agent: str = USER_AGENT,
+    timeout: float = 30.0,
+    expected: tuple[str, ...] | None = None,
 ) -> FetchResult:
     """The common fetch path every connector should use: fetch -> hash -> archive -> check for
     a challenge page, in one call. Always archives the response, even a challenge page -- a
@@ -202,6 +241,9 @@ def fetch_and_archive(
     fetch never got a response at all (DNS failure, connection refused, timeout); `.status_code`
     and `.body_text` carry no information in that case, and the archived artefact is a record
     of the failed attempt (archive_failure()), not a response.
+
+    `expected`: strings the connector's real content always contains. Passing them lets the
+    challenge check tell a real page that loads a bot-management script from a challenge.
     """
     fetched_at = datetime.now(timezone.utc)
     try:
@@ -224,7 +266,7 @@ def fetch_and_archive(
     )
     try:
         body_text = read_archived_body(path)
-        challenge = detect_challenge(body_text)
+        challenge = detect_challenge(body_text, status_code=resp.status_code, expected=expected)
     except ValueError:
         # Binary content (e.g. a PDF/xlsx fee schedule) -- not text, so not a text-based
         # challenge page either. The connector calling this is responsible for choosing

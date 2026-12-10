@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Challenge detector** (`collect/archive.py`): it no longer treats the mere presence of a
+  bot-management script (`/_Incapsula_Resource`) as a challenge, which had flagged ANZ
+  Australia's real rates page as blocked. A challenge is now judged from the response itself:
+  a visible challenge phrase, or a refusal status (403/429) with a bot-management script and
+  none of the content the connector expects. Connectors pass their expected content (NRBT:
+  "Last Updated:"; OrbitRemit: its streaming payload). The real ANZ page is a negative
+  fixture, and the Round 2 ANZ NZ Incapsula challenge is still a positive one. No stored row
+  is affected: no past run was ever flagged by that marker alone.
 - `schema/observation.schema.json` v0.3 → v0.4: `collection_method` gains `client_api`
   (already defined by METHODOLOGY v0.3 and CLAUDE.md §3, but missing from the enum, so any
   `client_api` connector would have failed validation; found by the site's data dictionary,

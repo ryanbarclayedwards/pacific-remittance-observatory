@@ -24,6 +24,10 @@ from collect.archive import (
 )
 
 FIXTURE = Path(__file__).parent / "fixtures" / "challenge-pages" / "incapsula-anz-nz.html"
+# Round 8: ANZ Australia's genuine rates page, fetched 2026-12-10 (HTTP 200). It loads
+# Imperva's bot-management script (/_Incapsula_Resource) but is a real page -- the old
+# detector flagged it as blocked.
+ANZ_AU_REAL = Path(__file__).parent / "fixtures" / "challenge-pages" / "anz-au-real-rates-page-2026-12-10.html"
 
 
 def test_detects_the_real_anz_nz_incapsula_challenge():
@@ -31,6 +35,34 @@ def test_detects_the_real_anz_nz_incapsula_challenge():
     marker = detect_challenge(body)
     assert marker is not None
     assert "Incapsula" in marker
+
+
+def test_round2_incapsula_challenge_still_detected_with_status_and_expected_content():
+    # The challenge page lacks the content a rates connector expects, so naming that content
+    # must not hide the challenge; and it must be caught at the status it was served with.
+    body = FIXTURE.read_text(encoding="utf-8")
+    for status in (200, 403):
+        assert detect_challenge(body, status_code=status, expected=("fxratestable",)) is not None
+
+
+def test_no_false_positive_on_anz_au_real_page_loading_bot_management_script():
+    body = ANZ_AU_REAL.read_text(encoding="utf-8")
+    assert "_Incapsula_Resource" in body  # the script reference that used to trigger it
+    assert detect_challenge(body) is None
+    assert detect_challenge(body, status_code=200) is None
+    assert detect_challenge(body, status_code=200, expected=("fxratestable",)) is None
+
+
+def test_refusal_status_with_script_and_no_expected_content_is_a_challenge():
+    body = '<html><head><script src="/_Incapsula_Resource?x=1"></script></head><body></body></html>'
+    assert detect_challenge(body, status_code=403, expected=("fxratestable",)) is not None
+    # The same body served 200 is not judged a challenge on the script alone.
+    assert detect_challenge(body, status_code=200, expected=("fxratestable",)) is None
+
+
+def test_expected_content_present_overrides_script_reference_even_on_403():
+    body = ANZ_AU_REAL.read_text(encoding="utf-8")
+    assert detect_challenge(body, status_code=403, expected=("fxratestable",)) is None
 
 
 def test_no_false_positive_on_wise_bundled_captcha_strings():

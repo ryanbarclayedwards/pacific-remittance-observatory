@@ -242,7 +242,7 @@ def run(collection_run_id: str) -> list[dict]:
     """Live entry point: fetch -> archive -> check for a challenge -> parse -> normalise.
     One network call, via the common fetch_and_archive() path (Round 3, section 1.5's
     challenge-detection requirement)."""
-    result = fetch_and_archive(PROVIDER_ID, SOURCE_URL)
+    result = fetch_and_archive(PROVIDER_ID, SOURCE_URL, expected=("Last Updated:",))
     collected_at = result.fetched_at
     sha256, archive_path = result.sha256, result.archive_path
 

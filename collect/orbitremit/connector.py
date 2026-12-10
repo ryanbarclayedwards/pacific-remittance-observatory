@@ -289,7 +289,7 @@ def error_observation(
 
 
 def run(collection_run_id: str) -> list[dict]:
-    result = fetch_and_archive(PROVIDER_ID, SOURCE_URL)
+    result = fetch_and_archive(PROVIDER_ID, SOURCE_URL, expected=("self.__next_f.push",))
     collected_at = result.fetched_at
 
     if result.connection_error is not None:
