@@ -100,6 +100,23 @@ CONNECTORS: dict[str, dict] = {
             "provider_name_raw": "OrbitRemit",
         },
     },
+    "bnz": {
+        "module": "collect.bnz.connector",
+        "provider_slug": "bnz",
+        "error_row": {
+            "source_url": "https://www.bnz.co.nz/personal-banking/international/exchange-rates",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.9",
+            "collection_method": "published_tariff",
+            "origin_country_iso3": "NZL",
+            "origin_currency": "NZD",
+            "destination_country_iso3": "TON",
+            "destination_currency": "TOP",
+            "amount_sent": 200.0,
+            "provider_id": "bnz",
+            "provider_name_raw": "BNZ",
+        },
+    },
 }
 
 
