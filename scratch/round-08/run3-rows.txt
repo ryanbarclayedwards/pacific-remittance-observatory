@@ -1,0 +1,24 @@
+NZD->TOP, 2026-12-10. Benchmark: NRBT NZD 1.344086 TOP per NZ$1 (collected 2026-12-10T12:03:38Z).
+'vs benchmark' = provider rate / benchmark - 1 (rate only; fee excluded). cost_pct only where the fee is known.
+
+connector           run                             ver      sent   received     rate  vs bmk   fee promo  cost_pct
+bnz                 run-20261210T120212Z-f47e6e67   0.1.0     200     245.90   1.2295  -8.53%   0.0 -      8.53%
+bnz                 run-20261210T120212Z-f47e6e67   0.1.0     500     614.75   1.2295  -8.53%   0.0 -      8.53%
+bnz                 run-20261210T120212Z-f47e6e67   0.1.0    1000    1229.50   1.2295  -8.53%   0.0 -      8.53%
+orbitremit.nzd_top  run-20261210T120531Z-073321ba   0.1.0       5       6.50   1.3000  -3.28%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120531Z-073321ba   0.1.0      10      13.00   1.3000  -3.28%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120531Z-073321ba   0.1.0      25      32.51   1.3004  -3.25%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120531Z-073321ba   0.1.0      50      65.01   1.3002  -3.27%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120531Z-073321ba   0.1.0     100     130.02   1.3002  -3.27%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120531Z-073321ba   0.1.0     500     650.12   1.3002  -3.26%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120531Z-073321ba   0.1.0    1000    1269.27   1.2693  -5.57%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120531Z-073321ba   0.1.0    5000    6222.51   1.2445  -7.41%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120748Z-87348a1c   0.1.1       5       6.50   1.3000  -3.28%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120748Z-87348a1c   0.1.1      10      13.00   1.3000  -3.28%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120748Z-87348a1c   0.1.1      25      32.51   1.3004  -3.25%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120748Z-87348a1c   0.1.1      50      65.01   1.3002  -3.27%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120748Z-87348a1c   0.1.1     100     130.02   1.3002  -3.27%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120748Z-87348a1c   0.1.1     500     650.12   1.3002  -3.26%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120748Z-87348a1c   0.1.1    1000    1269.27   1.2693  -5.57%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120748Z-87348a1c   0.1.1    5000    6222.51   1.2445  -7.41%  null true   - (fee_unknown)
+orbitremit.nzd_top  run-20261210T120748Z-87348a1c   0.1.1   10000   12414.06   1.2414  -7.64%  null true   - (fee_unknown)
