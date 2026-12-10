@@ -1,0 +1,70 @@
+name: site
+
+# Builds the Quarto site in site/ and deploys it to GitHub Pages (reports/07-site.md).
+#
+# Why a separate workflow on workflow_run, not a job inside collect.yml: the collector is the
+# one thing that must survive unattended. Kept apart, a Quarto install failure or a Pages outage
+# can never turn a collection run red, delay its commit, or trip its health gate, and
+# collect.yml stays exactly as it runs. Commits pushed with GITHUB_TOKEN (the collector's) do
+# not fire push-triggered workflows, so this listens for the collect workflow finishing instead.
+# It rebuilds whatever the collect run's conclusion: a run can commit data and still go red
+# (e.g. one connector stale), and the site must show that data and its staleness, not hide it.
+# Caveats: workflow_run only fires from this file's copy on the default branch, and stops if
+# the collect schedule is ever disabled (CLAIMS.md G2).
+# DEPLOYMENT IS SWITCHED OFF (maintainer decision, 2026-12-10, reports/08-expansion.md).
+# Manual trigger only: nothing builds or deploys automatically, and no failing deploy can
+# open alert issues. GitHub Pages is not enabled. To switch on automatic rebuilds later,
+# restore the triggers below, then set Settings -> Pages -> Source to "GitHub Actions":
+#
+#   workflow_run:
+#     workflows: [collect]
+#     types: [completed]
+#   push:
+#     branches: [main]
+#     paths: [site/**, docs/METHODOLOGY.md, docs/collection-outages.csv, PROVIDERS.md,
+#             normalise/reference/**, .github/workflows/site.yml]
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # the collector's newest commit, not the commit that triggered the run
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9   # the version previewed locally
+      - name: Prepare data (byte copy of store/ + reference cost_pct)
+        run: PYTHON=python ./site/prep.sh
+      - name: Render
+        run: quarto render site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
