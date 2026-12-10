@@ -81,3 +81,37 @@ def test_no_promotion_wording_means_unknown_not_false(tmp_path, monkeypatch):
     monkeypatch.setattr(corridor_mod, "ARCHIVE_ROOT", tmp_path / "archive")
     rows = _rows(tmp_path, promotion_stated=False, promo_cap=None)
     assert all(r["rate_is_promotional"] is None and r["promotion_detail"] is None for r in rows)
+
+
+# --- NZD -> TOP (Round 8, build 3) ---------------------------------------------------------
+
+NZD_TOP = FX / "nzd-to-top-2026-12-10.html"
+NZD_TOP_TABLE = {
+    5.0: 6.51, 10.0: 13.02, 25.0: 32.54, 50.0: 65.08, 100.0: 130.15, 500.0: 650.76,
+    1000.0: 1270.52, 5000.0: 6228.68, 10000.0: 12426.38,
+}
+
+
+def test_nzd_top_table_exact():
+    html = NZD_TOP.read_text(encoding="utf-8")
+    assert parse_comparison_table(html, "NZD", "TOP") == NZD_TOP_TABLE
+    assert parse_promotion(html) == (True, 500.0)
+
+
+def test_nzd_top_rows_are_nzd_origin_tonga_destination(tmp_path, monkeypatch):
+    import collect.orbitremit.corridor as corridor_mod
+    from collect.orbitremit import nzd_top
+    monkeypatch.setattr(corridor_mod, "ARCHIVE_ROOT", tmp_path / "archive")
+    path = tmp_path / "archive" / "orbitremit" / "n.json.gz"
+    path.parent.mkdir(parents=True)
+    rows = build_observations(
+        nzd_top.CORRIDOR, table=NZD_TOP_TABLE, promotion_stated=True, promo_cap=500.0,
+        sha256="f" * 64, archive_path=path, collected_at=datetime(2026, 12, 10, 19, tzinfo=timezone.utc),
+        collection_run_id="run-test",
+    )
+    assert len(rows) == 9
+    for r in rows:
+        jsonschema.validate(r, load_schema())
+        assert (r["origin_country_iso3"], r["origin_currency"]) == ("NZL", "NZD")
+        assert (r["destination_country_iso3"], r["destination_currency"]) == ("TON", "TOP")
+        assert r["connector_id"] == "orbitremit.nzd_top" and r["fee"] is None

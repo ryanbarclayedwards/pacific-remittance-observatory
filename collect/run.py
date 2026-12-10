@@ -100,6 +100,23 @@ CONNECTORS: dict[str, dict] = {
             "provider_name_raw": "OrbitRemit",
         },
     },
+    "orbitremit.nzd_top": {
+        "module": "collect.orbitremit.nzd_top",
+        "provider_slug": "orbitremit",
+        "error_row": {
+            "source_url": "https://www.orbitremit.com/currency-converter/nzd-to-top",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.9",
+            "collection_method": "public_quote",
+            "origin_country_iso3": "NZL",
+            "origin_currency": "NZD",
+            "destination_country_iso3": "TON",
+            "destination_currency": "TOP",
+            "amount_sent": 500.0,
+            "provider_id": "orbitremit",
+            "provider_name_raw": "OrbitRemit",
+        },
+    },
     "bnz": {
         "module": "collect.bnz.connector",
         "provider_slug": "bnz",
