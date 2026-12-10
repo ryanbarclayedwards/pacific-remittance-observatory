@@ -1,0 +1,71 @@
+origin_currency  amount_sent
+AUD              200.0          594
+NZD              200.0          594
+dtype: int64
+source_url
+https://sendmoneypacific.org/    600
+https://saverpacific.com/        588
+Name: count, dtype: int64
+provider_id
+imex                    34
+kiwibank                37
+anz-new-zealand         41
+asb                     43
+nab                     43
+ofx                     47
+ria-money-transfer      56
+westpac-new-zealand     71
+anz-australia           86
+western-union          112
+wantok-money           127
+ave-paanga-pau         140
+moneygram              169
+klickex                182
+dtype: int64
+orbit in audit: False ['ANZ', 'ASB', 'ASB (Bank)', 'Ave Paanga Pau', 'Kiwi Bank', 'KlickEX', 'Moneygram', 'Moneygram (Cash)', 'Moneygram (Online)', 'NAB', 'OFX', 'Ria', 'Wantok', 'Western Union (Cash)', 'Western Union (Online)', 'Westpac', 'iMEX']
+cheapest counts by provider (groups):
+origin_currency  provider_id        
+AUD              ria-money-transfer     56
+NZD              klickex                48
+                 ave-paanga-pau         28
+AUD              anz-australia          17
+NZD              westpac-new-zealand     9
+AUD              moneygram               6
+                 klickex                 6
+dtype: int64
+median cost by provider
+provider_id
+ria-money-transfer      0.552659
+anz-australia           2.685683
+imex                    3.820000
+moneygram               3.999262
+ave-paanga-pau          4.305195
+klickex                 4.490525
+anz-new-zealand         4.567358
+wantok-money            4.694158
+westpac-new-zealand     4.771846
+western-union           6.595223
+kiwibank               15.423430
+ofx                    16.421848
+asb                    20.520405
+nab                    22.184329
+Name: cost_pct, dtype: float64
+             provider_id       provider_name_raw        provider_type         option_name_raw
+0          anz-australia                     ANZ                 bank                     ANZ
+1              moneygram               Moneygram           global_mto               Moneygram
+3         ave-paanga-pau          Ave Paanga Pau  corridor_specialist          Ave Paanga Pau
+4                klickex                 KlickEX  corridor_specialist                 KlickEX
+5                    nab                     NAB                 bank                     NAB
+6     ria-money-transfer                     Ria           global_mto                     Ria
+11                   ofx                     OFX           global_mto                     OFX
+12   westpac-new-zealand                 Westpac                 bank                 Westpac
+15          wantok-money                  Wantok  corridor_specialist                  Wantok
+17                   asb              ASB (Bank)                 bank              ASB (Bank)
+19                  imex                    iMEX  corridor_specialist                    iMEX
+23              kiwibank               Kiwi Bank                 bank               Kiwi Bank
+387      anz-new-zealand                     ANZ                 bank                     ANZ
+685            moneygram      Moneygram (Online)           global_mto      Moneygram (Online)
+689            moneygram        Moneygram (Cash)           global_mto        Moneygram (Cash)
+690        western-union  Western Union (Online)           global_mto  Western Union (Online)
+691        western-union    Western Union (Cash)           global_mto    Western Union (Cash)
+710                  asb                     ASB                 bank                     ASB

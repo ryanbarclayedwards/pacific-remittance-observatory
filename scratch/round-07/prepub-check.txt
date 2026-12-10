@@ -1,0 +1,105 @@
+## 1 inventory by top dir
+   1 .gitattributes
+   3 .github
+   1 .gitignore
+   1 .heartbeat
+  57 archive
+   1 CHANGELOG.md
+   1 CITATION.cff
+   1 CLAIMS.md
+   1 CLAUDE.md
+  13 collect
+   4 docs
+   4 normalise
+   1 PROVIDERS.md
+   1 README.md
+   7 reports
+   1 requirements.txt
+   1 schema
+ 102 scratch
+  11 site
+   1 SPRINT-01.md
+ 118 store
+  17 tests
+## 1b files added since 53b8e86 (outside archive/store)
+.github/workflows/alert-selftest.yml
+.github/workflows/tests.yml
+.heartbeat/last-run
+CITATION.cff
+docs/collection-outages.csv
+normalise/reference/__init__.py
+normalise/reference/cost.py
+reports/07-site.md
+scratch/round-07/commit-log.txt
+scratch/round-07/connector-status.txt
+scratch/round-07/evidence/github-api/SHA256SUMS
+scratch/round-07/evidence/github-api/events.json
+scratch/round-07/evidence/github-api/issues.json
+scratch/round-07/evidence/github-api/jobs_37074501725.json
+scratch/round-07/evidence/github-api/jobs_37156925646.json
+scratch/round-07/evidence/github-api/jobs_48225094786.json
+scratch/round-07/evidence/github-api/rate_limit_after.json
+scratch/round-07/evidence/github-api/rate_limit_before.json
+scratch/round-07/evidence/github-api/runs_p1.json
+scratch/round-07/evidence/github-api/runs_p2.json
+scratch/round-07/evidence/github-api/workflows.headers
+scratch/round-07/evidence/github-api/workflows.json
+scratch/round-07/evidence/pypi/SHA256SUMS
+scratch/round-07/evidence/pypi/selectolax-1.0.0-parser.py.txt
+scratch/round-07/evidence/pypi/selectolax-1.0.2-parser.py.txt
+scratch/round-07/evidence/pypi/selectolax.json
+scratch/round-07/import-repro.txt
+scratch/round-07/orbitremit-archive-comparison.txt
+scratch/round-07/orbitremit-promo.txt
+scratch/round-07/pip-freeze-py312.txt
+scratch/round-07/runs-analysis.txt
+site/.gitignore
+site/_common.qmd
+site/_quarto.yml
+site/coverage.qmd
+site/data.qmd
+site/index.qmd
+site/latest.qmd
+site/methodology.qmd
+site/over-time.qmd
+site/prep.sh
+site/styles.css
+tests/fixtures/alert-selftest/2026-12.csv
+tests/golden/round04_task_c_cost_pct.csv
+tests/test_reference_cost.py
+tests/test_report_failures.py
+tests/test_run.py
+## 2 named individuals
+docs/PRE-PUBLICATION-CHECK.md:29:git ls-files | grep '\.md$' | xargs grep -in 'Dear \|Hi [A-Z][a-z]\+,\|regards\|Cheers,'
+## 3 strategy
+CHANGELOG.md
+CLAIMS.md
+CLAUDE.md
+docs/PRE-PUBLICATION-CHECK.md
+reports/06-live.md
+## 4 credentials (non-archive/scratch hits)
+.github/workflows/alert-selftest.yml
+.github/workflows/collect.yml
+collect/report_failures.py
+docs/PRE-PUBLICATION-CHECK.md
+reports/06-live.md
+tests/fixtures/anz-nz/fees.raw.html
+## 4b token-shaped strings
+## 5 absolute paths
+docs/PRE-PUBLICATION-CHECK.md
+reports/04-historical.md
+reports/06-live.md
+scratch/round-01/remitly.md
+scratch/round-02/anz-nz-exchange-rate-graphs.html
+scratch/round-02/verify/anz-au.body.html
+scratch/round-02/verify/commonwealth-bank.body.html
+scratch/round-02/verify/remitly.body.html
+scratch/round-02/verify/st-george.body.html
+tests/fixtures/anz-nz/fees.raw.html
+tests/fixtures/nrbt/exchange-rates-2026-09-09.html
+## 6 unrelated data
+## site output
+(eval):10: no matches found: --include=*.html
+## 8 remote
+origin	https://github.com/ryanbarclayedwards/pacific-remittance-observatory.git (fetch)
+origin	https://github.com/ryanbarclayedwards/pacific-remittance-observatory.git (push)

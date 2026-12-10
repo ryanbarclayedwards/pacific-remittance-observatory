@@ -12,8 +12,10 @@ task); enabling Pages or pushing the deploy workflow before the maintainer has p
 site locally and approved it.
 
 This report follows `docs/REPORTING.md` and assumes no memory of this session. It is being
-written as the round proceeds: **Task A is complete as of this version; Task B sections are
-marked "pending" and will be filled in when that work is done.** One deliberate deviation from
+written as the round proceeds. **This version covers Task A, the maintainer's mid-round
+second brief (restart collection, then make silent failure impossible, then record the
+outage), cost_pct, and the site up to local preview.** Deploying the site waits for the
+maintainer's approval of the local preview. One deliberate deviation from
 REPORTING.md's structure: a §0 holding the approved plan, at the maintainer's request, so the
 plan sits next to its outcome rather than in a session scratch directory that will not survive.
 
@@ -151,8 +153,47 @@ Preview with `cd site && ./prep.sh && quarto preview`.
     (`scratch/round-07/orbitremit-archive-comparison.txt`, `orbitremit-promo.txt`).
 12. Counted store rows by connector, status and day from 2026-09-10 onwards
     (`scratch/round-07/connector-status.txt`).
-13. Updated `CLAIMS.md` (G2, G7; new G8 for the selectolax release) and wrote this report.
-    **No connector, workflow or requirements file was changed** (per the brief).
+13. Updated `CLAIMS.md` (G2, G7; new G8 for the selectolax release) and wrote this report's
+    Task A sections (commit `7e0d53b`). **During Task A, no connector, workflow or
+    requirements file was changed** (per the brief). The maintainer pushed it with the new
+    token after a stale Keychain credential was cleared (§6).
+
+*Second brief (maintainer, after Task A): "pin everything, then make silence impossible, then
+record the outage, then cost_pct, then the site."*
+
+14. **Pinned every requirement** (`278c816`). The CI run logs need authentication, so the
+    versions the 2 October run installed are not recoverable. I did not extract the Keychain
+    token to read them: it was given to git, not to this session. Instead I pinned the newest
+    versions verified together in a clean Python 3.12 venv with `selectolax<1.0`
+    (`httpx==0.29.0`, `jsonschema==4.26.0`, `openpyxl==3.1.5`, `pandas==3.1.2`,
+    `pyarrow==26.0.1`, `pyreadstat==1.3.8`, `pytest==9.2.0`, `selectolax==0.4.13`). The test
+    suite passed 50/50 and `collect.run` imported. The full transitive freeze is in
+    `scratch/round-07/pip-freeze-py312.txt`. Pushed from this session's shell: the Keychain
+    supplied the new token without a prompt.
+15. **Connector imports isolated** (`29daaee`). `collect/run.py` imports each connector inside
+    its own guard. An import or run-time failure archives the traceback as an artefact and
+    writes an `error` row that traces to it. A run that writes zero rows exits 1.
+16. **Health gate** (`6925b41`). `collect/report_failures.py` was rewritten, `collect.yml` was
+    updated, and pytest now runs in the collect job. Details in §3.6.
+17. **pytest on every push** (`tests.yml`) and **an alert self-test** (`alert-selftest.yml`),
+    both in `cb182fb`. Pushing them ran both on GitHub: the self-test went green and opened
+    issues #1 and #2 as `github-actions[bot]`; the test runs passed (§3.6).
+18. **Outage and defect recorded** (`098c523`). METHODOLOGY v0.7 → v0.8 ("Collection
+    outages", §4), new `docs/collection-outages.csv`, CLAIMS H1 (the outage) and H2 (the
+    `promotion_detail` defect), and CHANGELOG notes.
+19. **cost_pct** (`310b713`). Found Round 4's code, re-ran it, confirmed it reproduces every
+    published number, and promoted its arithmetic unchanged into
+    `normalise/reference/cost.py`, with the committed Round 4 output as the regression
+    fixture (§3.7).
+20. **Coverage claim checked before use**: CLAIMS C5 (`fd95ed3`). **CITATION.cff**
+    (`259e75e`).
+21. **The site** (`d3fd534`, committed locally, **not pushed**). Rendered locally with Quarto
+    1.11.9. The Chrome extension was not connected, so I checked every page by running Chrome
+    headless against a local static server: screenshots, and the rendered DOM scanned for
+    OJS errors (none). I fixed what the screenshots showed: clipped chart labels, a too-tall
+    cost column, and the Home outage text cut to one sentence (§3.8).
+22. Wrote `.github/workflows/site.yml`. It is **not committed and not pushed** (§3.8, §5.4).
+23. Ran `docs/PRE-PUBLICATION-CHECK.md` over the tracked tree and the rendered site (§3.9).
 
 ---
 
@@ -311,6 +352,168 @@ issue. CLAUDE.md §4.1's repair loop never received a failure. **The local test 
 not have caught it:** the local Python 3.8 environment has selectolax 0.3.29, and `pytest` does
 not run in `collect.yml` at all.
 
+### 3.6 Silence made impossible: what now happens on each failure
+
+| Failure | Before (2026-10-03 to 2026-12-10) | Now |
+|---|---|---|
+| A connector cannot import | Whole collector dead; nothing written | That connector: archived traceback + `error` row; others run normally |
+| A connector raises at run time | Logged to stderr; nothing written | Archived traceback + `error` row |
+| A connector writes an error/blocked row | Printed only if it was in the *last stored* run | Issue opened or commented; run not red |
+| A registered connector writes no row | Invisible | Issue + **red** |
+| The run writes zero rows | Heartbeat commit; green | Heartbeat (G2 only, message says "COLLECTION PRODUCED NOTHING") + issue + **red**; `collect.run` also exits 1 |
+| No observed row for a connector in more than 3 days | Invisible | Issue + **red** |
+| Tests, Collect or Validate step fails | Collect masked by `continue-on-error` | Issue + **red** (collection still runs) |
+| Issue delivery itself fails | n/a | **Red** |
+
+"This run's rows" is computed against a snapshot of per-file row counts taken before Collect.
+The store is append-only, so new rows are always at the end of a file. Issues are deduplicated
+by title: an open issue with the same title gets a comment. They are opened with the
+workflow's own `GITHUB_TOKEN` (`issues: write`), with no other credential.
+
+**Verified on GitHub, not only locally:** `alert-selftest.yml` ran on push (run `48491436685`,
+`success`). It used a fixture store (`tests/fixtures/alert-selftest/`), never `store/`: no fake
+row entered the append-only data, so there was nothing to revert. It forced (1) a connector
+error, which opened issue #1 "[collector self-test] orbitremit: error" with the run not red,
+and (2) a zero-observation run, which opened issue #2 "[collector self-test] run collected
+zero observations" with exit code 1, as asserted. `tests.yml` passed on GitHub's Python 3.12 for
+`cb182fb`, `098c523` and `310b713`. New tests: `tests/test_run.py` (import isolation, schema
+validity of failure rows, registry metadata vs connector constants) and
+`tests/test_report_failures.py` (every condition above). The suite went from 50 to 73 tests,
+all passing.
+
+**Not yet verified:** a real collect run with all of this in place. No collect run has started
+since the pins were pushed: the 2026-12-09 slot had not fired by about 07:10 UTC on 12-10, and
+the next slot is 19:00 UTC on 2026-12-10. See §10.
+
+### 3.7 cost_pct: Round 4's code found, reproduced exactly, promoted unchanged
+
+Round 4's code was `scratch/round-04/task_c_comparison.py`, with its committed row-level output
+`scratch/round-04/task_c_full_comparison.csv`. Run unchanged against today's store (a copy
+writing to the session scratchpad, since the original overwrites its committed output):
+
+| Round 4 reported | Re-run 2026-12-10 |
+|---|---|
+| 780 of 1,188 rows matched a same-day NRBT rate | 780 / 1,188 |
+| Pearson vs the audit's own Cost_PP: 0.988 | 0.9878 |
+| Both positive: 97.7% | 0.9769 |
+| Mean difference −0.44 pp (median −0.47, std 0.85) | −0.4439 (median −0.4683, std 0.8489) |
+| Same cheapest provider in 110/110 date×corridor groups | 110 / 110 |
+| Mean within-day Spearman 0.998 | 0.9979 (needs `scipy`, not a project dependency; installed in the scratch venv only) |
+| Row-level `cost_pct_nrbt` | identical for all 1,188 rows (same nulls; max absolute difference 0.0) |
+
+`normalise/reference/cost.py`: `cost_pct_value()` is `compute_row`'s arithmetic verbatim.
+Around it are only (a) closure gates returning `None` plus a status and plain-English reason
+(`not_observed`, `amount_received_missing`, `fee_unknown`, `no_benchmark`), and (b) the
+benchmark join through Round 6's resolver. With carry-forward off, the join is exactly Round
+4's. With it on (the default), the 408 weekend and holiday audit rows resolve, every one
+flagged `benchmark_is_carried_forward = true` with `benchmark_age_days` ≥ 1. Today's store
+gives 1,188 computed (780 same-day + 408 carried forward) and 226 `fee_unknown` (every
+OrbitRemit row). Derived values are written to a file the caller names (the site writes
+`site/_data/cost.csv`), never to `store/`. Regression fixture:
+`tests/golden/round04_task_c_cost_pct.csv`, extracted unchanged from Round 4's committed CSV.
+`tests/test_reference_cost.py` (8 tests) pins the module to it row by row and to the headline
+statistics.
+
+The `fee_unknown` gate was not in Round 4's code (every audit row has a fee), so it changes no
+validated figure. The maintainer's brief required it.
+
+### 3.8 The site
+
+Six pages, in `site/`. The site displays data and never creates it:
+
+- `site/prep.sh` byte-copies `store/observations/*.csv`, `schema/observation.schema.json` and
+  `docs/collection-outages.csv` into a gitignored `site/_data/`. It then runs
+  `python -m normalise.reference.cost` to produce `cost.csv`, and writes a manifest (file
+  names, the commit hash and the build time). That is all it does.
+- The Observable JS cells read, filter, sort, group and join. The only computations are on
+  dates (days old, which segment of consecutive days a point belongs to) and counts (days a
+  provider delivered the most). Nothing is computed on a price.
+- Methodology and the provider register are `{{< include >}}`d from `docs/METHODOLOGY.md` and
+  `PROVIDERS.md` at build time.
+
+Page by page:
+- **Home:** what it is and is not; last updated (newest `collected_at` and newest observed
+  row); build commit; the outage in one sentence. The sentence changes automatically once
+  `docs/collection-outages.csv` gets an end date.
+- **Latest prices:** collection status per provider (last attempt, result, age of the newest
+  price; "68 days old" today). Then the newest observed row per provider × corridor × amount
+  × option × method. Columns: amount received (bold, the headline); fee ("Not stated by
+  source" when null); cost_pct ("Not computed: fee not stated", with the full reason on hover
+  and in a note; the carried-forward flag when it applies); collection method in words;
+  collected_at with age; promotional yes / no / not recorded. `promotion_detail`'s numbers are
+  deliberately not shown (H2). The NRBT benchmark is in its own table. 2023 audit rows are
+  excluded from "latest" and point to Over time.
+- **Over time:** quoted exchange rate. 2023 audit as blue hollow circles; 2026 OrbitRemit as
+  orange filled circles and lines, at an amount the user chooses; the NRBT benchmark as a grey
+  line. There is a dashed "Methodological break" rule and a grey outage band. Lines are drawn
+  only between consecutive days, so nothing bridges the outage or the 2023 wave gap. Also a
+  cost_pct panel (2023 audit only; carried-forward days as hollow diamonds) and table views
+  for both charts.
+- **Coverage:** plain-language tiers; the C5 finding, with its table computed live from the
+  store (who delivered the most on how many audit days) and each provider's current status;
+  what that implies (the figures shown probably overstate what a well-informed sender pays;
+  hence no market average); then `PROVIDERS.md` in full.
+- **Data:** links to every monthly CSV (site copy, and the same file at the build commit on
+  GitHub), the outage register, `cost.csv` (labelled derived), and the schema. "Releases:
+  none yet." "Licence: none chosen yet." A dictionary generated from the schema. A citation
+  carrying the build commit.
+- **Methodology:** METHODOLOGY v0.8, included.
+
+Chart colours use the reference palette's slots 1 and 2 (blue and orange). Those slots are
+documented as passing all-pairs colour-vision checks in light and dark mode. The palette
+validator script could not be run because Node is not installed. Light-mode orange is below
+3:1 contrast, which is why every chart has a table view and a legend.
+
+**Rebuild trigger chosen: a separate `site.yml` on `workflow_run` of `collect`**, plus
+`workflow_dispatch` and `push` to `main` on the site's own inputs. It is not a job in
+`collect.yml`: the collector must survive unattended, so a Quarto or Pages failure must never
+turn a collection run red, delay its commit or trip its health gate. It rebuilds on any
+collect conclusion, not only success. Since Round 7, a collect run can commit data *and* go red
+(for example one connector stale), and the site must then show that data with its age. The
+workflow checks out `main` rather than the triggering SHA, so it gets the collector's own new
+commit. It pins Quarto 1.11.9, the previewed version. Trade-offs, also noted in the file:
+`workflow_run` only fires from the default branch's copy, and it stops if the schedule is
+disabled.
+
+### 3.9 Pre-publication check (`docs/PRE-PUBLICATION-CHECK.md`), run 2026-12-10 before any site publication
+
+Full output: `scratch/round-07/prepub-check.txt`.
+
+| Check | Result |
+|---|---|
+| Inventory: new tracked files since `53b8e86` outside archive/store | Only this round's files (report, evidence, collector hardening, workflows, tests and fixtures, reference module, docs, CITATION.cff, site source) |
+| Named individuals / correspondence markers | None (one hit is the checklist's own command) |
+| Internal strategy language | Only previously-reviewed hits (the Round 6 removal note in CHANGELOG; the EMPR review's "no exit strategy" finding, B12) |
+| Credentials | None. New hits are references to the workflow's own `secrets.GITHUB_TOKEN` and an `Authorization: Bearer {token}` header template in `report_failures.py`; no token value anywhere. No token-shaped string (`ghp_…`, `github_pat_…`) in any tracked file |
+| Absolute paths | No new `/Users/` path. `reports/07-site.md` and `scratch/round-07/import-repro.txt` contain a `/private/tmp/...` session-scratch path in a quoted traceback: reveals nothing, and left as a verbatim record |
+| Unrelated data | None (no `hm-ds/`, `.dta`, `.do`) |
+| Rendered site (`site/_site/`) | No tokens or local paths. The only email addresses are copyright notices of open-source authors inside Quarto's bundled OJS runtime, which licences require to stay |
+| Personal email in evidence | `scratch/round-07/evidence/github-api/runs_p1.json` includes the maintainer's address as the author of the 2026-09-11 README commit. It is already public in this repository's commit metadata (G6), so this is not a new disclosure |
+| Push target | `https://github.com/ryanbarclayedwards/pacific-remittance-observatory.git` |
+
+### 3.10 Further findings made while building (recorded, not fixed)
+
+1. **Unexplained jumps in the NRBT NZD historical series.** Day-to-day changes above 3%, all
+   parsed from one archived backfill file
+   (`archive/nrbt/2026/09/09/0bca3100….json.gz`), for example: 2023-11-27 1.4999 (next day
+   1.4265); 2024-02-02 1.5117; 2025-03-14 1.4533; **2025-05-19 to 2025-06-05 at about 1.551**
+   (then 1.4212); 2026-09-07 1.5473 (next day 1.3897). Not investigated. They could be NRBT's
+   own publication errors or a backfill parsing problem. None falls in the 2023 audit
+   windows, so §3.7's validation is unaffected. The site shows them as stored, with a note.
+2. **The schema's `collection_method` enum lacks `client_api`** (`published_tariff`,
+   `public_quote`, `manual_audit` only), though METHODOLOGY v0.3 and CLAUDE.md §3 define it.
+   Any future `client_api` connector would fail validation. Surfaced by the site's dictionary.
+3. **Only 2 of the schema's 48 fields carry a written description.** There is no data
+   dictionary beyond types. The site says so plainly rather than inventing definitions.
+4. **The benchmark loader keys live NRBT rows by the UTC date of `collected_at`**
+   (`load_published_rates_from_store`, Round 6). The live connector re-observes Friday's rate
+   on weekends, and runs land around 21:00–06:00 UTC (the next morning in Tonga). So a live
+   weekend row is treated as "published that day", not as a carry-forward. No displayed
+   cost_pct is affected today (every 2026 provider row is `fee_unknown`), but it will matter
+   once a 2026 provider has a stated fee. Keying by `source_last_updated` would be the
+   natural fix (§5.7).
+5. **No licence file.** The data and code are public but unlicensed.
+
 ---
 
 ## 4. Decisions I made
@@ -331,6 +534,29 @@ not run in `collect.yml` at all.
    archived and appended to the store, which is collection, not a health check.
 5. **Counted the OrbitRemit promotion's 5.00% premium and cap from the archive for this
    report only.** *Reversible.* No such figure was written to `store/`.
+6. **Pinned the newest verified versions rather than the 2 October versions**, because the
+   latter are only in authenticated logs. *Reversible.* Pinning top-level packages only;
+   transitive dependencies (`httpcore`, `numpy` and others) still float (§5.5).
+7. **Health gate thresholds:** a single connector `error`/`blocked` row alerts but does not
+   turn the run red; everything that means silence or staleness does. *Reversible.* An honest
+   error row is the system working, and a red X every time NRBT times out would train
+   everyone to ignore red. Three days of errors trips staleness, which is red.
+8. **Proved alert delivery with a fixture-store self-test instead of "force a failure, then
+   revert".** *Reversible.* It is a deviation from the brief's wording, not its intent. A
+   forced failure in a real run would have written a deliberate error row into the
+   append-only store permanently. The self-test exercises the same issue-opening code with the
+   same token and permissions, can be re-run any time, and leaves nothing to revert.
+9. **The heartbeat still commits when nothing was collected** (it keeps G2's keepalive), but
+   now says so in the commit message, and the run fails red.
+10. **cost_pct's default is carry-forward on**, per CLAUDE.md §1.1's benchmark exception, with
+    the flag carried on every result. Round 4's same-day join is one flag away
+    (`--no-carry-forward`). *Reversible.*
+11. **The site loads the store in the visitor's browser**: all monthly files for Over time
+    from 2023, and 2026-09 onwards for Latest. That is a few MB, with no server.
+    *Reversible.*
+12. **Committed the site locally but did not push it or `site.yml`.** That keeps everything
+    site-related going out together after the maintainer's preview approval. The urgent
+    collector fixes were pushed immediately.
 
 ---
 
@@ -389,9 +615,43 @@ qualitative description and the boolean; (c) in either case, issue correction ro
 unobserved estimate. Correction rows are a maintainer call. Meanwhile the site will show
 `rate_is_promotional` and **not** reproduce `promotion_detail`'s numbers (§9).
 
-### 5.4–5.x Task B decisions
+### 5.4 Approve the site, then deploy
 
-*Pending.*
+After previewing locally (instructions in the chat reply), the maintainer either approves or
+asks for changes. On approval: push `d3fd534` and `site.yml` (the push will need the
+`workflow` scope, which the new token has), then set Settings → Pages → Source to "GitHub
+Actions". The first deploy can then be started from Actions → site → Run workflow.
+**Recommendation:** approve once the outage wording and the Coverage page read as intended.
+Those are the two places where the site makes a statement rather than showing a row.
+
+### 5.5 Pin transitive dependencies too?
+
+Today only the eight top-level packages are pinned. A breaking release of a transitive
+dependency (`httpcore`, `numpy`, `anyio`…) could still break collection. The health gate would
+now catch it within a day, though. Options: (a) leave as is; (b) commit the full freeze
+(`scratch/round-07/pip-freeze-py312.txt`) as a `constraints.txt` used by CI.
+**Recommendation: (b)**, in its own commit.
+
+### 5.6 NZD benchmark jumps (§3.10.1)
+
+Options: (a) check the archived backfill table by hand for those dates; (b) compare against
+another public source for NZD/TOP on those dates (a check, not a substitution: CLAUDE.md §6.5);
+(c) leave them as published. **Recommendation: (a) first.** If the parse is wrong, it is a
+backfill bug to repair with new rows; if NRBT published those numbers, record it as a source
+finding.
+
+### 5.7 Benchmark date keying (§3.10.4) and the `client_api` enum (§3.10.2)
+
+Both are small changes with contract implications: the first changes which rows count as
+carried forward; the second is a schema change needing a version bump and a CHANGELOG
+migration note (§1.6). **Recommendation:** do both before the next connector is built, each
+as its own commit.
+
+### 5.8 A data dictionary and a licence
+
+The site cannot do better than "type only" for 46 of 48 fields until definitions are written.
+Writing them is a schema/docs change (§1.6). The licence is an institutional decision (ANU) the
+maintainer should make before the site is promoted.
 
 ---
 
@@ -449,10 +709,33 @@ certificate issue, not a PyPI problem. I re-fetched with `curl`.
 | `scratch/round-07/evidence/github-api/*` | Created | Raw API responses + `SHA256SUMS` |
 | `scratch/round-07/evidence/pypi/*` | Created | selectolax PyPI metadata, 1.0.0/1.0.2 `parser.py` stubs + `SHA256SUMS` |
 
-Nothing under `archive/`, `store/` or `release/` was touched. No code, workflow or
-requirements file was changed.
+Task A: nothing under `archive/`, `store/` or `release/` was touched, and no code, workflow
+or requirements file was changed. After the second brief:
 
-*Task B changes: pending.*
+| File | Change | Why |
+|---|---|---|
+| `requirements.txt` | Exact pins | §2.14, G8 |
+| `scratch/round-07/pip-freeze-py312.txt` | Created | Full transitive freeze of the verified environment |
+| `collect/run.py` | Rewritten | Per-connector import isolation; failure → archived traceback + error row; exit 1 on zero rows |
+| `collect/report_failures.py` | Rewritten | Health gate (§3.6) |
+| `.github/workflows/collect.yml` | Edited | pytest step; store snapshot; health gate with `--open-issues`; `issues: write`; heartbeat message |
+| `.github/workflows/tests.yml` | Created | pytest + store validation on every push/PR |
+| `.github/workflows/alert-selftest.yml` | Created | Proves alert delivery against a fixture store |
+| `tests/test_run.py`, `tests/test_report_failures.py` | Created | 15 tests for the above |
+| `tests/fixtures/alert-selftest/2026-12.csv` | Created | Self-test fixture, clearly marked, outside `store/` |
+| `docs/METHODOLOGY.md` | v0.7 → v0.8 | §4 "Collection outages" |
+| `docs/collection-outages.csv` | Created | Machine-readable outage register (O1, open) |
+| `CHANGELOG.md` | Edited | Migration notes |
+| `CLAIMS.md` | Edited | C5; section H (H1, H2) |
+| `normalise/reference/__init__.py`, `normalise/reference/cost.py` | Created | Canonical cost_pct (§3.7) |
+| `tests/test_reference_cost.py`, `tests/golden/round04_task_c_cost_pct.csv` | Created | Regression against Round 4 |
+| `CITATION.cff` | Created | Maintainer's citation; GitHub "Cite this repository" |
+| `site/*` | Created (committed, not pushed) | The website (§3.8) |
+| `.gitignore` | Edited | `site/_data/`, `site/_site/`, `site/.quarto/` |
+| `.github/workflows/site.yml` | Written, **not committed** | Held for approval |
+| `scratch/round-07/*` | Created | Evidence: API responses after the push, site data recon, pre-publication check output |
+
+Still untouched: `archive/`, `store/`, `release/`. No stored row was modified.
 
 ---
 
@@ -463,6 +746,9 @@ requirements file was changed.
 | G2 | Threshold VERIFIED; whether the workflow's own commits count as activity UNCHECKED | **RESOLVED (empirically)**: schedule still `active` about 89 days after the last human activity, with only bot `PushEvent`s in between (§3.2) |
 | G7 | REFUTED on one data point (2h26m) | REFUTED on 89 data points: drift 1.08–20.47 h, median rising from 2.91 h (Sept) to 6.58 h (Dec) (§3.1) |
 | G8 | (new) | VERIFIED: selectolax 1.0.0 (PyPI, 2026-10-03T15:23:41Z) replaced `selectolax.parser` with a module that raises `ImportError`, and 1.0.1/1.0.2 keep it (§3.5) |
+| C5 | (new) | VERIFIED WITH A CORRECTION: every 2023 cheapest provider is unobservable now; on AU→Tonga it was mostly Ria (a global MTO), not a corridor specialist (§3.8) |
+| H1 | (new) | OPEN: outage O1 from the 2026-10-03 slot until collection resumes |
+| H2 | (new) | OPEN known defect: OrbitRemit `promotion_detail` quotes frozen 2026-09-10 figures; fix forward only |
 
 ---
 
@@ -484,10 +770,38 @@ requirements file was changed.
   unaffected. I did not diff the payloads' HTML beyond that.
 - **The promotional premium "exactly 5.00%"** is to two decimals of a ratio of rounded table
   values. It is an observation about the table, not a claim about OrbitRemit's pricing policy.
+- **The fix is unverified in a real collect run.** Pins, isolation and the health gate are
+  tested locally (73/73) and on GitHub (tests.yml, the self-test), but no scheduled or manual
+  collect run has executed them yet.
+- **The site was checked headlessly, not in an interactive browser.** Screenshots and DOM
+  showed no OJS errors, but hover tooltips, the radio/select inputs and dark mode were not
+  exercised interactively. Plot marks use fixed light-mode hex colours, so dark mode shows the
+  light palette on a dark surface. That is legible, but not the palette's dark steps.
+- **Coverage page provider statuses are hand-transcribed** from `PROVIDERS.md` (checked
+  2026-09-09) into the page's status map. They will drift if `PROVIDERS.md` changes without
+  the page being updated; the counts beside them are computed live.
+- **The palette validator was not run** (no Node). The two slots used are the documented
+  passing pair.
+- **The NZD benchmark jumps' cause is unknown** (§3.10.1).
 
 ---
 
 ## 10. Recommended next round
 
-*Pending: written at the end of Task B.* Already clear from Task A: restart collection (§5.2)
-before anything else, because every day costs unrecoverable data.
+1. **Confirm collection has resumed**: the first collect run after `278c816`. Either wait for
+   19:00 UTC on 2026-12-10, or run Actions → collect → Run workflow now. Expect a green run,
+   new `archive/` files and observed rows for both connectors, and no `[collector]` issue. One
+   exception to expect: if NRBT times out on that run, it will raise an NRBT error issue *and*
+   a red staleness issue, because its newest observed row would still be 2026-10-02.
+   Then record O1's end in `docs/collection-outages.csv` and CLAIMS H1 from that run's
+   `collected_at`.
+2. **Deploy the site** on approval (§5.4).
+3. **Repair-loop round:** move the NRBT connector to `selectolax.lexbor` (with golden tests
+   against historical fixtures), then lift the `<1.0` pin. Fix H2 forward.
+4. Constraints file for transitive pins (§5.5); the NZD jump investigation (§5.6); benchmark
+   keying and the `client_api` enum (§5.7).
+5. Maintainer decisions: a data dictionary and a licence (§5.8).
+
+**Deliberately left undone:** no connector repaired (NRBT still on the old selectolax
+backend, pinned), no stored row corrected (H2 is fix-forward only), no backfill of NRBT for the
+outage, no Stata `.do` for cost_pct, the site not deployed and Pages not enabled.
