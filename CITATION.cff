@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: >-
+  If you use this dataset, please cite it as below, giving the access date and the commit
+  hash (or release tag, once releases exist) of the version you used, so the exact data can
+  be recovered from the repository's history.
+type: dataset
+title: "Pacific Remittance Observatory"
+authors:
+  - family-names: Edwards
+    given-names: Ryan Barclay
+    affiliation: >-
+      Development Policy Centre, Crawford School of Public Policy, Australian National
+      University
+repository-code: "https://github.com/ryanbarclayedwards/pacific-remittance-observatory"
+url: "https://github.com/ryanbarclayedwards/pacific-remittance-observatory"
+abstract: >-
+  An open, append-only database of remittance prices for Australia and New Zealand to Pacific
+  corridors, collected automatically from public sources, with every observation traceable to
+  an archived raw response.
+keywords:
+  - remittances
+  - Pacific
+  - Tonga
+  - prices
+date-released: "2026-12-10"
