@@ -1,0 +1,7 @@
+benchmarks.nrbt NZD->TOP rate 1.344086 (NRBT 'Last Updated: 10 December 2026'), collected 2026-12-10T12:03:38Z, sha 25f7ff5e7848
+benchmarks.nrbt AUD->TOP rate 1.615248 (NRBT 'Last Updated: 10 December 2026'), collected 2026-12-10T12:03:38Z, sha 25f7ff5e7848
+
+connector corridor    sent   received  TT sell  fee source_last_updated        fee_sched_date rate sha     fee sha      cost_pct
+bnz      NZD->TOP    200     245.90   1.2295  0.0 2026-12-11T00:57:00+13:00  null           d94949116a33 c5ab5e1b34c7 8.53% (computed vs nrbt 1.344086 dated 2026-12-10, carried forward: False)
+bnz      NZD->TOP    500     614.75   1.2295  0.0 2026-12-11T00:57:00+13:00  null           d94949116a33 c5ab5e1b34c7 8.53% (computed vs nrbt 1.344086 dated 2026-12-10, carried forward: False)
+bnz      NZD->TOP   1000    1229.50   1.2295  0.0 2026-12-11T00:57:00+13:00  null           d94949116a33 c5ab5e1b34c7 8.53% (computed vs nrbt 1.344086 dated 2026-12-10, carried forward: False)

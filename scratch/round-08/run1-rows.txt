@@ -1,0 +1,11 @@
+connector            corridor     sent   received      rate  fee promo  quote_date   collected_at (UTC)        sha256[:12]
+benchmarks.rbf       AUD->FJD       1     1.5265   1.52648 null -      2026-12-10  2026-12-10T11:57:13  c0228283da95
+benchmarks.rbf       NZD->FJD       1     1.2585   1.25849 null -      2026-12-10  2026-12-10T11:57:13  c0228283da95
+orbitremit.aud_fjd   AUD->FJD       5     7.6000   1.52000 null true   -           2026-12-10T11:57:16  ef5e7902dc3d
+orbitremit.aud_fjd   AUD->FJD      10    15.2100   1.52100 null true   -           2026-12-10T11:57:16  ef5e7902dc3d
+orbitremit.aud_fjd   AUD->FJD      25    38.0200   1.52080 null true   -           2026-12-10T11:57:16  ef5e7902dc3d
+orbitremit.aud_fjd   AUD->FJD      50    76.0500   1.52100 null true   -           2026-12-10T11:57:16  ef5e7902dc3d
+orbitremit.aud_fjd   AUD->FJD     100   152.1000   1.52100 null true   -           2026-12-10T11:57:16  ef5e7902dc3d
+orbitremit.aud_fjd   AUD->FJD     500   760.5000   1.52100 null true   -           2026-12-10T11:57:16  ef5e7902dc3d
+orbitremit.aud_fjd   AUD->FJD    1000  1504.3000   1.50430 null true   -           2026-12-10T11:57:16  ef5e7902dc3d
+orbitremit.aud_fjd   AUD->FJD    5000  7454.7400   1.49095 null true   -           2026-12-10T11:57:16  ef5e7902dc3d
