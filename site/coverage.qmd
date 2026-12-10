@@ -1,0 +1,76 @@
+---
+title: "Coverage"
+toc: true
+---
+
+{{< include _common.qmd >}}
+
+## What can and cannot be observed
+
+This project collects a price only if it can be read from a public page **without an account,
+without logging in, and without getting past anything built to stop automated access**. A
+provider that cannot be observed that way is recorded as unobservable, with the reason. That
+is a finding, and the project does not try to work around it. Every provider is classified
+into one of three tiers (Methodology §3 and the register below):
+
+- **Tier 1:** the price can be reconstructed from a public rate table and fee schedule.
+- **Tier 2:** a public calculator returns a quote without an account.
+- **Tier 3:** unobservable: no public price, a login required, or automated access blocked.
+
+As of the latest register check (9 September 2026), **one** provider is actually being
+collected (OrbitRemit, Australia → Tonga), alongside the National Reserve Bank of Tonga's
+published rates as a benchmark. Most candidate providers are Tier 3.
+
+## The cheapest providers in 2023 cannot be observed now
+
+In the 2023 manual audit, **every provider that delivered the most money on any day, on
+either corridor, is one this observatory cannot currently observe.** On New Zealand → Tonga
+these were mostly the corridor specialists KlickEx and 'Ave Pa'anga Pau. On Australia → Tonga
+it was mostly Ria, a global money transfer operator. Computed live from the store:
+
+```{ojs}
+//| output: false
+audit = loadStore(f => f.startsWith("2023-")).then(r => r.filter(d => d.collection_method === "manual_audit" && d.availability_status === "observed"))
+winners = Array.from(d3.rollup(audit, v => d3.greatest(v, d => num(d.amount_received)), d => d.collected_at.slice(0, 10), d => d.origin_currency, d => d.source_url))
+  .flatMap(([, a]) => Array.from(a).flatMap(([, b]) => Array.from(b.values())))
+// Status as recorded in PROVIDERS.md (checked 2026-09-09); see CLAIMS.md C5.
+STATUS = ({
+  "klickex": "Tier 3: homepage blocks automated access (HTTP 403)",
+  "ave-paanga-pau": "Tier 3: live quotes require an account",
+  "westpac-new-zealand": "Tier 3: automated access blocked (403)",
+  "ria-money-transfer": "Tier 3 (provisional): \"login to see actual send rates\"",
+  "anz-australia": "Tier 2 in the register, but no collector built yet",
+  "moneygram": "Unresolved: robots.txt disallows automated collection",
+})
+```
+
+```{ojs}
+counts = d3.rollups(winners, v => v.length, d => d.origin_currency, d => d.provider_id)
+  .flatMap(([cur, ps]) => ps.map(([pid, n]) => ({cur, pid, n, name: winners.find(w => w.provider_id === pid).provider_name_raw, type: winners.find(w => w.provider_id === pid).provider_type})))
+  .sort((a, b) => d3.ascending(a.cur, b.cur) || d3.descending(a.n, b.n))
+html`<table class="obs-table table table-sm">
+<thead><tr><th>Corridor</th><th>Provider</th><th>Type</th><th>Days it delivered the most (of ${d3.rollups(winners, v => v.length, d => d.origin_currency).map(([c, n]) => `${n} ${c}`).join(", ")})</th><th>Can it be observed now?</th></tr></thead>
+<tbody>${counts.map(d => html`<tr><td>${d.cur} → TOP</td><td>${d.name}</td><td>${d.type.replace("_", " ")}</td><td class="num">${d.n}</td><td>${STATUS[d.pid] ?? "See register below"}</td></tr>`)}</tbody></table>`
+```
+
+::: {.status-note}
+"Days" counts each audit day and comparison website separately: the audit read two websites
+each day, for a fixed A$200 or NZ$200. Ranking by amount received needs no benchmark rate.
+:::
+
+### What this implies for the figures on this site
+
+The prices shown here are **not** the cheapest way to send money to Tonga, and should not be
+read as typical of the market. They come from the providers that publish prices openly, which
+in 2023 were not the ones offering the best deals. An average or ranking built from the
+observable providers alone would probably **overstate** what a well-informed sender pays.
+This is why the site shows individual observations with their provider and method, and no
+market-wide average.
+
+## The full provider register
+
+Rendered directly from the project's
+[`PROVIDERS.md`](https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/PROVIDERS.md)
+each time the site is built.
+
+{{< include ../PROVIDERS.md >}}

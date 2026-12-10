@@ -1,0 +1,51 @@
+# Pacific Remittance Observatory -- public website (reports/07-site.md).
+# The site displays data; it never creates it. Every number comes from store/ (copied
+# byte-for-byte into _data/ by prep.sh) or from normalise/reference/ (cost.csv). Run
+# ./prep.sh before `quarto preview` or `quarto render`.
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - latest.qmd
+    - over-time.qmd
+    - coverage.qmd
+    - data.qmd
+    - methodology.qmd
+  resources:
+    - _data/**
+
+website:
+  title: "Pacific Remittance Observatory"
+  site-url: "https://ryanbarclayedwards.github.io/pacific-remittance-observatory/"
+  repo-url: "https://github.com/ryanbarclayedwards/pacific-remittance-observatory"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: latest.qmd
+        text: Latest prices
+      - href: over-time.qmd
+        text: Over time
+      - href: coverage.qmd
+        text: Coverage
+      - href: data.qmd
+        text: Data
+      - href: methodology.qmd
+        text: Methodology
+  page-footer:
+    center: >-
+      Development Policy Centre, Crawford School of Public Policy, Australian National
+      University. Not a remittance service.
+
+execute:
+  echo: false
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    lang: en-AU

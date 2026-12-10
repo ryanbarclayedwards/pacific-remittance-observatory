@@ -1,0 +1,102 @@
+---
+title: "Latest prices"
+toc: false
+page-layout: full
+---
+
+{{< include _common.qmd >}}
+
+The most recent price the collector recorded for each provider and amount. **Amount received**
+is the headline: it is what the recipient actually gets for the amount sent. Prices from the
+2023 manual audit are not "latest" and appear on [Over time](over-time.qmd) instead.
+
+```{ojs}
+//| output: false
+rows = loadStore(f => f.slice(0, 7) >= AUTOMATED_START)
+providerRows = rows.filter(d => d.provider_id !== "nrbt" && !d.connector_id.startsWith("benchmarks.")
+                                && d.collection_method !== "manual_audit")
+builtAt = new Date(manifest.built_at)
+ageDays = ts => Math.floor((builtAt - new Date(ts)) / 86400000)
+METHOD = ({
+  public_quote: "Public quote: read from the provider's own public page",
+  published_tariff: "Reconstructed from a published rate table and fee schedule; not a live quote",
+  client_api: "Read from the public data feed behind the provider's own page",
+  manual_audit: "2023 manual audit",
+})
+promo = d => d.rate_is_promotional === "" ? "Not recorded"
+  : /^true$/i.test(d.rate_is_promotional) ? "Yes: promotional rate" : "No"
+groupKey = d => [d.provider_id, d.origin_currency, d.destination_currency, d.amount_sent,
+                 d.option_id || d.option_name_raw || "", d.collection_method].join("|")
+latestObserved = Array.from(
+  d3.rollup(providerRows.filter(d => d.availability_status === "observed"), v => d3.greatest(v, d => d.collected_at), groupKey).values()
+).sort((a, b) => d3.ascending(a.provider_name_raw, b.provider_name_raw) || d3.ascending(num(a.amount_sent), num(b.amount_sent)))
+latestAttempt = Array.from(d3.rollup(providerRows, v => d3.greatest(v, d => d.collected_at), d => d.provider_id).values())
+SHORT = ({fee_unknown: "fee not stated", no_benchmark: "no benchmark for this date", amount_received_missing: "amount received missing", not_observed: "not a price observation"})
+costCell = d => {
+  const c = costById.get(d.observation_id)
+  if (!c) return html`<span class="status-note">Not computed: no result from the reference implementation</span>`
+  if (c.cost_status !== "computed") return html`<span class="status-note" title="${c.cost_reason}">Not computed: ${SHORT[c.cost_status] ?? c.cost_status}</span>`
+  const cf = /^true$/i.test(c.benchmark_is_carried_forward)
+  return html`${fmtNum(num(c.cost_pct))}%${cf ? html`<br><span class="status-note">benchmark carried forward ${c.benchmark_age_days} day(s), from ${c.benchmark_source_date}</span>` : ""}`
+}
+```
+
+```{ojs}
+html`<h2>Collection status by provider</h2>
+<table class="obs-table table table-sm">
+<thead><tr><th>Provider</th><th>Last collection attempt</th><th>Result</th><th>Newest price</th></tr></thead>
+<tbody>${latestAttempt.map(d => {
+  const newest = d3.max(providerRows.filter(r => r.provider_id === d.provider_id && r.availability_status === "observed"), r => r.collected_at)
+  const age = newest ? ageDays(newest) : null
+  return html`<tr><td>${d.provider_name_raw}</td><td>${fmtTs(d.collected_at)}</td>
+    <td>${d.availability_status}${d.availability_status !== "observed" ? html`<br><span class="status-note">${d.status_detail}</span>` : ""}</td>
+    <td>${fmtTs(newest)}${age != null && age > 3 ? html`<br><strong>${age} days old at build time</strong>${openOutage ? " (collection outage, see Home)" : ""}` : ""}</td></tr>`
+})}</tbody></table>`
+```
+
+## Prices
+
+```{ojs}
+html`<table class="obs-table table table-sm">
+<thead><tr>
+  <th>Provider</th><th>Corridor</th><th>Amount sent</th>
+  <th class="headline">Amount received</th><th>Fee</th><th>Total cost (cost_pct)</th>
+  <th>Collection method</th><th>Collected at</th><th>Promotional?</th>
+</tr></thead>
+<tbody>${latestObserved.map(d => html`<tr>
+  <td>${d.provider_name_raw}${d.option_name_raw ? html`<br><span class="status-note">${d.option_name_raw}</span>` : ""}</td>
+  <td>${d.origin_currency} → ${d.destination_currency}</td>
+  <td class="num">${fmtNum(num(d.amount_sent))} ${d.origin_currency}</td>
+  <td class="num headline">${fmtNum(num(d.amount_received))} ${d.destination_currency}</td>
+  <td>${d.fee === "" ? html`<span class="status-note">Not stated by source</span>` : `${fmtNum(num(d.fee))} ${d.fee_currency}`}</td>
+  <td>${costCell(d)}</td>
+  <td>${METHOD[d.collection_method] ?? d.collection_method}</td>
+  <td>${fmtTs(d.collected_at)}<br><span class="status-note">${ageDays(d.collected_at)} days old at build time</span></td>
+  <td>${promo(d)}</td>
+</tr>`)}</tbody></table>`
+```
+
+::: {.status-note}
+**Reading this table.** A fee shown as "Not stated by source" is unknown, not zero, and total
+cost is not computed for that row: the cost formula (Methodology §2.2) only includes a fee if
+it was taken out before the amount received, so with the fee unknown it could understate the
+cost. OrbitRemit's rates include a promotional rate for new customers on the first A$500 of a
+transfer, so its larger amounts get a blend of the promotional and standard rates. The
+promotion's own description stored in the data quotes figures that were never updated after
+10 September 2026 (a known defect, `CLAIMS.md` H2), so it is not reproduced here.
+:::
+
+## Benchmark: National Reserve Bank of Tonga
+
+A reference rate, not a provider. Cost figures compare what a provider delivers with what
+this rate would deliver (Methodology §2.3).
+
+```{ojs}
+benchRows = Array.from(d3.rollup(rows.filter(d => d.provider_id === "nrbt" && d.availability_status === "observed"),
+  v => d3.greatest(v, d => d.collected_at), d => d.origin_currency).values())
+html`<table class="obs-table table table-sm">
+<thead><tr><th>Rate</th><th>Value</th><th>Date the bank says it applies</th><th>Collected at</th></tr></thead>
+<tbody>${benchRows.map(d => html`<tr><td>1 ${d.origin_currency} in ${d.destination_currency}</td>
+  <td class="num">${fmtNum(num(d.provider_fx_rate), 4)}</td><td>${d.source_last_updated || "—"}</td>
+  <td>${fmtTs(d.collected_at)}<br><span class="status-note">${ageDays(d.collected_at)} days old at build time</span></td></tr>`)}</tbody></table>`
+```

@@ -1,0 +1,58 @@
+---
+title: "Pacific Remittance Observatory"
+toc: false
+---
+
+{{< include _common.qmd >}}
+
+```{ojs}
+//| output: false
+recent = loadStore(f => f.slice(0, 7) >= AUTOMATED_START)
+lastCollected = d3.max(recent, d => d.collected_at)
+lastObserved = d3.max(recent.filter(d => d.availability_status === "observed"), d => d.collected_at)
+```
+
+The Pacific Remittance Observatory records what it costs to send money from Australia and New
+Zealand to Pacific countries. A collector runs once a day. It reads prices from providers'
+own public web pages, keeps an exact copy of every page it reads, and adds what it found to an
+open, append-only dataset. Every number on this site can be traced back to the page it came
+from.
+
+```{ojs}
+md`**Last updated:** newest record in the data ${fmtTs(lastCollected)}; newest actual price observation ${fmtTs(lastObserved)}. Site built ${fmtTs(manifest.built_at.replace("Z",""))} from commit \`${(manifest.commit || "unknown").slice(0, 7)}\`.`
+```
+
+```{ojs}
+html`<div class="outage-banner">${openOutage
+  ? "Collection outage: from 3 October 2026 the collector ran every day but recorded no prices, because a software update broke it, and it has not resumed as of the newest data here; this site shows that period as a gap and never fills it in."
+  : `Collection outage: from 3 October 2026 to ${outages[0].last_missed_slot_utc.slice(0, 10)} the collector ran every day but recorded no prices, because a software update broke it; this site shows that period as a gap and never fills it in.`
+}</div>`
+```
+
+## What this is not
+
+- **It is not a remittance service.** You cannot send money here, and nothing on this site is
+  an offer or a recommendation.
+- **It is not comprehensive.** It covers only the providers whose prices can be read from a
+  public page without an account, a login or getting past a block. At the moment that is very
+  few: one money transfer operator on one corridor (Australia → Tonga), plus the National
+  Reserve Bank of Tonga's published exchange rates as a reference point. The providers that
+  were cheapest in our 2023 audit cannot currently be observed at all. See
+  [Coverage](coverage.qmd) for what that means for the figures shown.
+- **It is not real-time.** Prices are read once a day, at a time that varies (see
+  [Methodology](methodology.qmd) §4), and every figure shows when it was collected.
+
+## What you can find here
+
+- [**Latest prices**](latest.qmd): the most recent price recorded for each provider and
+  amount, with how old it is.
+- [**Over time**](over-time.qmd): the 2023 manual audit and the automated series since
+  September 2026, shown separately because they were collected in different ways.
+- [**Coverage**](coverage.qmd): which providers can and cannot be observed, and why.
+- [**Data**](data.qmd): download everything, the data dictionary, and how to cite it.
+- [**Methodology**](methodology.qmd): definitions, rendered from the project's own
+  methodology document.
+
+The project is run from the Development Policy Centre at the Australian National University.
+Its code, data and complete archive of raw source pages are public on
+[GitHub](https://github.com/ryanbarclayedwards/pacific-remittance-observatory).

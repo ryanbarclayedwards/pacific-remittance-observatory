@@ -1,0 +1,83 @@
+---
+title: "Data"
+toc: true
+---
+
+{{< include _common.qmd >}}
+
+```{ojs}
+//| output: false
+schema = FileAttachment("_data/observation.schema.json").json()
+REPO = "https://github.com/ryanbarclayedwards/pacific-remittance-observatory"
+shortCommit = (manifest.commit || "unknown").slice(0, 7)
+```
+
+## Download
+
+Everything on this site comes from these files. They are copied unchanged from the repository
+at the commit this site was built from:
+
+```{ojs}
+md`Built from commit [\`${shortCommit}\`](${REPO}/tree/${manifest.commit}) on ${fmtTs(manifest.built_at.replace("Z", ""))}.`
+```
+
+- **Observations**: one CSV per calendar month of `collected_at`, append-only. Corrections
+  are added as new rows that point to the row they correct (`supersedes`); stored rows are
+  never edited.
+- **Raw source pages**: every observation's `raw_payload_path` points to the exact archived
+  page it was read from, in the repository's
+  [`archive/`](https://github.com/ryanbarclayedwards/pacific-remittance-observatory/tree/main/archive)
+  folder (Methodology §8).
+- [**`collection-outages.csv`**](_data/collection-outages.csv): periods when the collector
+  recorded nothing. These are gaps in collection, not periods without prices, and must not be
+  interpolated (Methodology §4).
+- [**`cost.csv`**](_data/cost.csv): a **derived** file, not part of the dataset. It holds
+  total cost (`cost_pct`) per provider observation, computed by the reference implementation
+  with the benchmark carried forward on non-business days, plus the flag and reason for every
+  row where cost could not be computed. Recompute it yourself with
+  `python -m normalise.reference.cost --out cost.csv`.
+- [**`observation.schema.json`**](_data/observation.schema.json): the schema every
+  observation is validated against.
+
+**Releases:** none yet. No versioned release (with Stata, CSV and Parquet files) has been made.
+Until one exists, cite a commit (below).
+
+**Licence:** no licence has been chosen for the data or code yet.
+
+```{ojs}
+html`<details><summary>All ${manifest.store_files.length} monthly observation files</summary><ul>${manifest.store_files.map(f =>
+  html`<li><a href="_data/store/${f}">${f}</a> (<a href="${REPO}/blob/${manifest.commit}/store/observations/${f}">in the repository</a>)</li>`)}</ul></details>`
+```
+
+## Data dictionary
+
+Generated from the schema at build time. The schema defines each field's type, whether it can
+be empty and, for some fields, its allowed values. **Written definitions exist for only a few
+fields so far**; the full meaning of most fields is set out in the
+[Methodology](methodology.qmd). An empty value always means "not known or not stated", never
+zero.
+
+```{ojs}
+dict = Object.entries(schema.properties).map(([name, p]) => {
+  const types = [].concat(p.type || [])
+  return {Field: name, Type: types.filter(t => t !== "null").join(", "),
+    Required: (schema.required || []).includes(name) ? "yes" : "",
+    "Can be empty": types.includes("null") ? "yes" : "",
+    "Allowed values": p.enum ? p.enum.filter(v => v != null).join(", ") : "",
+    Definition: p.description || ""}
+})
+Inputs.table(dict, {rows: 50, layout: "auto"})
+```
+
+## How to cite
+
+```{ojs}
+md`> Edwards, Ryan Barclay (2026). *Pacific Remittance Observatory* [dataset]. Development
+> Policy Centre, Crawford School of Public Policy, Australian National University.
+> ${REPO}. Commit \`${shortCommit}\`. Accessed [date].
+
+Give the commit hash of the version you used (shown above for the data on this site) alongside
+the access date, so the exact data can be recovered from the repository's history. Once
+releases exist, cite the release tag instead. The repository's "Cite this repository" button
+gives the same citation from \`CITATION.cff\`.`
+```
