@@ -1,0 +1,16 @@
+Decomposition of the change in OrbitRemit new-customer cost (fee 0), local run 2026-12-10 21:31 UTC -> scheduled run 2026-12-11 09:35 UTC
+cost = 100*(1 - received/(sent*benchmark)); NRBT MID, TOP per unit of sending currency
+
+AUD->TOP  NRBT 10 Dec 1.615248  11 Dec 1.601281  change -0.865%
+ amount  local(b10)  sched(b11)  total  | sched@b10  benchmark-day  provider
+    500      3.276      2.082  -1.193 |    2.929        -0.847    -0.347
+   1000      5.579      4.413  -1.165 |    5.240        -0.827    -0.339
+   5000      7.421      6.279  -1.142 |    7.089        -0.810    -0.332
+  10000      7.651      6.512  -1.139 |    7.320        -0.808    -0.331
+
+NZD->TOP  NRBT 10 Dec 1.344086  11 Dec 1.334757  change -0.694%
+ amount  local(b10)  sched(b11)  total  | sched@b10  benchmark-day  provider
+    500      4.295      2.922  -1.373 |    3.595        -0.674    -0.699
+   1000      6.573      5.233  -1.340 |    5.891        -0.658    -0.682
+   5000      8.396      7.083  -1.313 |    7.727        -0.645    -0.669
+  10000      8.624      7.314  -1.310 |    7.957        -0.643    -0.667

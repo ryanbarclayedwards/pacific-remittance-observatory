@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **`docs/METHODOLOGY.md` v0.12 → v0.13 (§2.3): the benchmark day as a driver of cost
+  changes.** Records that between consecutive NRBT days (10 and 11 December 2026) the
+  benchmark alone moved OrbitRemit's new-customer cost to Tonga by 0.64–0.85 percentage points,
+  more than Round 4's 0.44-point gap between benchmark sources, and that a day-to-day change in
+  cost can come from the benchmark, not the provider (CLAIMS I9). The Over time page says the
+  same beside its total-cost chart. **Migration:** none. Documentation only; no definition,
+  derived figure or stored row changes.
 - **OrbitRemit fee statement, recorded and not applied** (maintainer decision 2026-12-11,
   option A). `schema/observation.schema.json` v0.5 → v0.6 appends `fee_statement`,
   `fee_statement_source_url`, `fee_statement_raw_payload_sha256` and

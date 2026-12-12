@@ -1,9 +1,15 @@
-# METHODOLOGY v0.12 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
+# METHODOLOGY v0.13 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
 
 **Do not treat this as settled.** Sections marked OPEN are research decisions for the
 maintainer, not implementation details for an agent.
 
 **Version history:**
+- v0.13 (2026-12-12) records in §2.3 that **which day's benchmark a quote is matched with can
+  move its cost by more than the choice of benchmark source does**: 0.64–0.85 percentage
+  points between consecutive NRBT days on 10–11 December 2026, against Round 4's 0.44-point
+  source gap. A day-to-day change in cost can therefore come from the benchmark, not the
+  provider (CLAIMS I9, `reports/09-fees-timing.md` §3.4). Documentation only; no definition,
+  figure or stored row changes.
 - v0.12 (2026-12-11) adds to §2.5 a fee statement that is recorded but not applied, and
   labelled scenarios. First uses: OrbitRemit's country-page fee wording, and the
   "new customer, first transfer" scenario (`reports/09-fees-timing.md`).
@@ -204,6 +210,30 @@ moves who looks cheapest on a given day, but it does move the absolute cost perc
 report for any one provider by a small, consistent, non-trivial amount. Cite this finding, with
 these numbers, before treating a headline cost percentage as benchmark-independent — it isn't,
 even though the ranking mostly is.
+
+**The benchmark *day* can move a cost by more than the benchmark *source* does — a quantified
+observation, 2026-12-12 (v0.13).** Between Round 9's local run (2026-12-10 21:31 UTC) and the
+first scheduled run (2026-12-11 09:35 UTC), OrbitRemit's new-customer first-transfer cost to
+Tonga (fee 0, §2.5) fell by 1.14–1.37 percentage points across A$/NZ$500–10,000. The earlier
+quote was matched with NRBT's 10 December rate, the later with its 11 December rate (time
+matching above), and NRBT's MID moved −0.87% (TOP per AUD) and −0.69% (TOP per NZD) between
+the two days. Re-pricing the later quotes against the 10 December rate splits the change:
+
+| Corridor | Total change | From the benchmark day | From OrbitRemit's own rate |
+|---|---|---|---|
+| AUD→TOP | −1.14 to −1.19 pp | −0.81 to −0.85 pp | −0.33 to −0.35 pp |
+| NZD→TOP | −1.31 to −1.37 pp | −0.64 to −0.67 pp | −0.67 to −0.70 pp |
+
+So one day's movement in the benchmark moved the cost by **0.64–0.85 pp, more than the 0.44 pp
+mean gap between benchmark sources** above. The two are different quantities: Round 4's figure
+is an average across 780 audit rows; this is a single day pair in two corridors. Even so, the
+consequence is general. **A change in cost from one day to the next can be driven by the
+benchmark rather than the provider**, and under first-sighting matching which day's rate a quote
+gets also depends on when our collector ran (CLAIMS G7). Before reading a day-to-day change in
+`cost_pct` as a change in a provider's price, compare the provider's own `amount_received` for
+the same amount, and the benchmark rate and date the cost was computed against
+(`benchmark_source_date`). Evidence: `scratch/round-09/benchmark-day-decomposition.txt`,
+computed from the stored rows of the two runs (CLAIMS I9).
 
 ### 2.4 FX margin
 
