@@ -1,0 +1,83 @@
+## archive/orbitremit/2026/12/10/7a6384511ad51bbaab2a29b8bc372bea3c5b2b49981c63995b3267eda56ab4ae.json.gz
+ANZ BSP Digicel Pacific Send NZD to other countries in Oceania Australia Fiji Samoa Vanuatu Convert New Zealand dollar to Tongan pa’anga NZD New Zealand dollar TOP Tongan pa’anga 5 NZD 6.50 TOP 10 NZD 13.00 TOP 25 NZD 32.51 TOP 50 NZD 65.01 TOP 100 NZD 130.02 TOP 500 NZD 650.12 TOP 1,000 NZD 1,269.27 TOP 5,000 NZD 6,222.51 TOP 10,000 NZD 12,414.06 TOP The promotional rates displayed above apply to new customers only.
+The promotional rate is only applied to the first $500.00.
+children":["The promotional rates displayed above apply to new customers only.
+children\":[\"The promotional rates displayed above apply to new customers only.
+
+## archive/orbitremit/2026/12/10/c50e7a75e3857071f231042f0094ec9b301b53c98772568746f4b15c8d21d3da.json.gz
+ANZ BSP Digicel Pacific Send AUD to other countries in Oceania Fiji New Zealand Samoa Vanuatu Convert Australian dollar to Tongan pa’anga AUD Australian dollar TOP Tongan pa’anga 5 AUD 7.90 TOP 10 AUD 15.80 TOP 25 AUD 39.49 TOP 50 AUD 78.99 TOP 100 AUD 157.97 TOP 500 AUD 789.87 TOP 1,000 AUD 1,542.11 TOP 5,000 AUD 7,560.11 TOP 10,000 AUD 15,082.61 TOP The promotional rates displayed above apply to new customers only.
+The promotional rate is only applied to the first $500.00.
+children":["The promotional rates displayed above apply to new customers only.
+children\":[\"The promotional rates displayed above apply to new customers only.
+
+## archive/orbitremit/2026/12/10/ef5e7902dc3d6bfbc7d1dd70b283c77ed8d611f9e5b8da9abd8bf928e45b5f78.json.gz
+ANZ Bank of Baroda BSP M-PAiSA MyCash Sole Westpac View all Send AUD to other countries in Oceania New Zealand Samoa Tonga Vanuatu Convert Australian dollar to Fijian dollar AUD Australian dollar FJD Fijian dollar 5 AUD 7.60 FJD 10 AUD 15.21 FJD 25 AUD 38.02 FJD 50 AUD 76.05 FJD 100 AUD 152.10 FJD 500 AUD 760.50 FJD 1,000 AUD 1,504.30 FJD 5,000 AUD 7,454.74 FJD The promotional rates displayed above apply to new customers only.
+The promotional rate is only applied to the first $500.00.
+children":["The promotional rates displayed above apply to new customers only.
+children\":[\"The promotional rates displayed above apply to new customers only.
+
+## scratch/round-09/triage/orbitremit/07-0100d5b1145f.body
+Amounts sent in excess of the Promo Rate Cap will be sent at the FX Rate applicable to the service selected by you at the time of your transaction.
+Any Qualifying Transfer will be honored if initiated prior to the Promotion's cancellation.
+Any amount above the Promo Rate Cap will be converted at OrbitRemit's standard exchange rate.
+Any attempt by a customer to abuse this Promotion by using multiple/different identities, registrations, logins, and/or any other methods, will void and disqualify the customer from receiving the Promotion at OrbitRemit's sole discretion.
+Existing customers are not eligible for this promotion.
+For any Qualifying Transfer that exceeds the Promo Rate Cap of $500 AUD/NZD, the portion above $500 AUD/NZD will be converted at OrbitRemit's standard exchange rate applicable at the time of your transaction.
+If the transaction is not Successfully Completed, the Promo FX Rate available at the time of initiation will not be applied to any future transfers.
+Insufficient funding of your transfer will render you ineligible for the Promotion.
+OrbitRemit Home / Legal / Specific Campaign Terms of Use / Promo Rates Promo Rates Promo Rates: Terms and conditions To be eligible for the Promo FX Rate + Free Transaction promotion ("Promotion") you must sign up for OrbitRemit via OrbitRemit's special Promo FX rate-branded landing page and successfully complete your first transfer.
+OrbitRemit reserves the right to cancel the Promotion at any time, with or without prior notice.
+OrbitRemit reserves the right to limit the number of individuals per household eligible for this Promotion.
+OrbitRemit reserves the right to void the Promotion, or individual transfers, if transfers appear to be fraudulent or are not compliant with OrbitRemit's Terms Of Use OrbitRemit reserves the right to disqualify transfers that, in its opinion, are intended to circumvent Promotion rules, or are deemed to be abusive.
+OrbitRemit will collect, disclose and otherwise handle personal information (PI) in conducting the Promotion in accordance with its Privacy Policy, available at OrbitRemit Privacy Policy In addition, OrbitRemit may also use PI for promotional, marketing, publicity, research and profiling purposes, including sending electronic messages or telephoning customers.
+OrbitRemit's server is the official clock for the Promotion.
+Promo FX Rate Conditions.
+The Effective Rate will be the average rate of the Promo Rate and the Standard Rate at the time of the transfer.
+The Effective Rate will be the blended average of the Promo Rate (applied to the first $500 AUD/NZD) and the Standard Rate (applied to the remaining amount) at the time of the transfer.
+The Promo FX Rate is valid for Qualifying Transfers submitted during the Promotion Period.
+The Promo FX Rate will be applied by OrbitRemit directly to your Qualifying Transfer up to the Promo Rate Cap and cannot be used on subsequent transfers.
+The Promotion is available for first time customers only and is limited to one (1) per customer.
+The Promotion will be valid for qualifying transfers submitted during the Promotion Period.
+The Promotion will not be valid for any otherwise qualifying transaction that is cancelled either by you or by OrbitRemit.
+The Qualifying Transfer must be Successfully Completed to be eligible for the Promo FX Rate.
+The free transfer will be directly applied to your first successfully completed transaction during the Promotion Period.
+The “Promotion Period” begins on May 22nd 2024 at 12:00 AM New Zealand Standard Time (ST) and continues until terminated by OrbitRemit at its sole discretion.
+This Promotion is not valid with any other offer.
+Transfers submitted outside of the Promotion Period will not be eligible for a free transfer.
+We will display an Effective Rate for transfers above the Promo Rate Cap.
+You may not participate in the Promotion where doing so would be prohibited by any applicable law, statute, or regulations.
+Your election to participate in the Promotion is final.
+Your election to participate in the Promotion will render you ineligible for participation in other promotions that OrbitRemit may run and that you may otherwise have been eligible for.
+children":"Promo Rates
+children\":\"Promo Rates
+href":"/legal/campaigns/promo-rates
+href\":\"/legal/campaigns/promo-rates
+name":"Promo Rates
+name\":\"Promo Rates
+null,{"children":"Amounts sent in excess of the Promo Rate Cap will be sent at the FX Rate applicable to the service selected by you at the time of your transaction.
+null,{"children":"For any Qualifying Transfer that exceeds the Promo Rate Cap of $500 AUD/NZD, the portion above $500 AUD/NZD will be converted at OrbitRemit's standard exchange rate applicable at the time of your transaction.
+null,{"children":"Insufficient funding of your transfer will render you ineligible for the Promotion.
+null,{"children":"OrbitRemit reserves the right to limit the number of individuals per household eligible for this Promotion.
+null,{"children":"Promo Rates: Terms and conditions
+null,{"children":"The Promotion is available for first time customers only and is limited to one (1) per customer.
+null,{"children":"The Promotion will be valid for qualifying transfers submitted during the Promotion Period.
+null,{"children":"To be eligible for the Promo FX Rate + Free Transaction promotion (\"Promotion\") you must sign up for OrbitRemit via OrbitRemit's special Promo FX rate-branded landing page and successfully complete your first transfer.
+null,{"children":"You may not participate in the Promotion where doing so would be prohibited by any applicable law, statute, or regulations.
+null,{"children":"Your election to participate in the Promotion will render you ineligible for participation in other promotions that OrbitRemit may run and that you may otherwise have been eligible for.
+null,{"children":["Promo FX Rate Conditions.
+null,{"title":"Promo Rates
+null,{\"children\":[\"Promo FX Rate Conditions.
+null,{\"children\":\"Amounts sent in excess of the Promo Rate Cap will be sent at the FX Rate applicable to the service selected by you at the time of your transaction.
+null,{\"children\":\"For any Qualifying Transfer that exceeds the Promo Rate Cap of $500 AUD/NZD, the portion above $500 AUD/NZD will be converted at OrbitRemit's standard exchange rate applicable at the time of your transaction.
+null,{\"children\":\"Insufficient funding of your transfer will render you ineligible for the Promotion.
+null,{\"children\":\"OrbitRemit reserves the right to limit the number of individuals per household eligible for this Promotion.
+null,{\"children\":\"Promo Rates: Terms and conditions
+null,{\"children\":\"The Promotion is available for first time customers only and is limited to one (1) per customer.
+null,{\"children\":\"The Promotion will be valid for qualifying transfers submitted during the Promotion Period.
+null,{\"children\":\"To be eligible for the Promo FX Rate + Free Transaction promotion (\\\"Promotion\\\") you must sign up for OrbitRemit via OrbitRemit's special Promo FX rate-branded landing page and successfully complete your first transfer.
+null,{\"children\":\"You may not participate in the Promotion where doing so would be prohibited by any applicable law, statute, or regulations.
+null,{\"children\":\"Your election to participate in the Promotion will render you ineligible for participation in other promotions that OrbitRemit may run and that you may otherwise have been eligible for.
+null,{\"title\":\"Promo Rates
+promo-rates
+s":"promo-rates
+s\":\"promo-rates

@@ -1,0 +1,155 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# OAI-SearchBot
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# ChatGPT-User
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# PerplexityBot
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# Perplexity-User
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# Claude-SearchBot
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# Claude-User
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# GPTBot
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# ClaudeBot
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# Google-Extended
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# Applebot-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# CCBot
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# Bytespider
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# Meta-ExternalAgent
+User-agent: Meta-ExternalAgent
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# DeepSeekBot
+User-agent: DeepSeekBot
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# cohere-ai
+User-agent: cohere-ai
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# AI2Bot
+User-agent: AI2Bot
+Allow: /
+Disallow: /api/
+Disallow: /amplifier
+Disallow: /30_off_first
+Disallow: /20_off_first
+Disallow: /15_off_first
+
+# Sitemaps
+Sitemap: https://www.orbitremit.com/sitemap.xml

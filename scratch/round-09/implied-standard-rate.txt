@@ -1,0 +1,13 @@
+Implied standard rate S, if the terms' blend rule holds: S = (received(A) - received(500)) / (A - 500).
+Evidence only; NOT used anywhere (maintainer decision pending).
+orbitremit promo rate (500 row): 1.56234
+   A=1000  S=1.487940
+   A=5000  S=1.487940
+   A=10000  S=1.487940
+orbitremit.nzd_top promo rate (500 row): 1.28636
+   A=1000  S=1.225120
+   A=5000  S=1.225111
+   A=10000  S=1.225111
+orbitremit.aud_fjd promo rate (500 row): 1.5129
+   A=1000  S=1.479680
+   A=5000  S=1.479689

@@ -1,0 +1,42 @@
+run run-20261210T213106Z-eb8be98a rows 30
+          connector_id connector_version origin_currency destination_currency amount_sent     amount_received    provider_fx_rate fee        source_last_updated   provider_quote_timestamp availability_status
+42     benchmarks.nrbt             0.2.0             NZD                  TOP         1.0  1.3440860215053763  1.3440860215053763      2026-12-10T00:00:00+13:00                                       observed
+43     benchmarks.nrbt             0.2.0             AUD                  TOP         1.0  1.6152479405588758  1.6152479405588758      2026-12-10T00:00:00+13:00                                       observed
+44      benchmarks.rbf             0.1.0             AUD                  FJD         1.0   1.519756838905775   1.519756838905775                                 2026-12-11T00:00:00+00:00            observed
+45      benchmarks.rbf             0.1.0             NZD                  FJD         1.0  1.2512512512512513  1.2512512512512513                                 2026-12-11T00:00:00+00:00            observed
+46          orbitremit             0.3.0             AUD                  TOP         5.0                7.81  1.5619999999999998                                                                      observed
+47          orbitremit             0.3.0             AUD                  TOP        10.0               15.62  1.5619999999999998                                                                      observed
+48          orbitremit             0.3.0             AUD                  TOP        25.0               39.06              1.5624                                                                      observed
+49          orbitremit             0.3.0             AUD                  TOP        50.0               78.12              1.5624                                                                      observed
+50          orbitremit             0.3.0             AUD                  TOP       100.0              156.23  1.5622999999999998                                                                      observed
+51          orbitremit             0.3.0             AUD                  TOP       500.0              781.17  1.5623399999999998                                                                      observed
+52          orbitremit             0.3.0             AUD                  TOP      1000.0             1525.14  1.5251400000000002                                                                      observed
+53          orbitremit             0.3.0             AUD                  TOP      5000.0              7476.9             1.49538                                                                      observed
+54          orbitremit             0.3.0             AUD                  TOP     10000.0             14916.6             1.49166                                                                      observed
+55  orbitremit.nzd_top             0.2.0             NZD                  TOP         5.0                6.43               1.286                                                                      observed
+56  orbitremit.nzd_top             0.2.0             NZD                  TOP        10.0               12.86               1.286                                                                      observed
+57  orbitremit.nzd_top             0.2.0             NZD                  TOP        25.0               32.16  1.2863999999999998                                                                      observed
+58  orbitremit.nzd_top             0.2.0             NZD                  TOP        50.0               64.32  1.2863999999999998                                                                      observed
+59  orbitremit.nzd_top             0.2.0             NZD                  TOP       100.0              128.64  1.2863999999999998                                                                      observed
+60  orbitremit.nzd_top             0.2.0             NZD                  TOP       500.0              643.18             1.28636                                                                      observed
+61  orbitremit.nzd_top             0.2.0             NZD                  TOP      1000.0             1255.74             1.25574                                                                      observed
+62  orbitremit.nzd_top             0.2.0             NZD                  TOP      5000.0             6156.18            1.231236                                                                      observed
+63  orbitremit.nzd_top             0.2.0             NZD                  TOP     10000.0            12281.73            1.228173                                                                      observed
+64  orbitremit.aud_fjd             0.2.0             AUD                  FJD         5.0                7.56               1.512                                                                      observed
+65  orbitremit.aud_fjd             0.2.0             AUD                  FJD        10.0               15.13  1.5130000000000001                                                                      observed
+66  orbitremit.aud_fjd             0.2.0             AUD                  FJD        25.0               37.82              1.5128                                                                      observed
+67  orbitremit.aud_fjd             0.2.0             AUD                  FJD        50.0               75.64              1.5128                                                                      observed
+68  orbitremit.aud_fjd             0.2.0             AUD                  FJD       100.0              151.29              1.5129                                                                      observed
+69  orbitremit.aud_fjd             0.2.0             AUD                  FJD       500.0              756.45  1.5129000000000001                                                                      observed
+70  orbitremit.aud_fjd             0.2.0             AUD                  FJD      1000.0             1496.29             1.49629                                                                      observed
+71  orbitremit.aud_fjd             0.2.0             AUD                  FJD      5000.0             7415.05             1.48301                                                                      observed
+
+ benchmarks.nrbt | fee_statement:  | src:  | sha: 
+
+ benchmarks.rbf | fee_statement:  | src:  | sha: 
+
+ orbitremit | fee_statement: Sending TOP from Australia or New Zealand with OrbitRemit costs just $4 per transaction, and transfers over $10,000 are fee-free. All fees and the exchange rate are shown upfront before you confirm, so there are no surprises. | First transfer is fee-free: The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID. | src: https://www.orbitremit.com/tonga | sha: d37e06ab1a17
+
+ orbitremit.nzd_top | fee_statement: Sending TOP from Australia or New Zealand with OrbitRemit costs just $4 per transaction, and transfers over $10,000 are fee-free. All fees and the exchange rate are shown upfront before you confirm, so there are no surprises. | First transfer is fee-free: The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID. | src: https://www.orbitremit.com/tonga | sha: d37e06ab1a17
+
+ orbitremit.aud_fjd | fee_statement: Sending FJD from Australia or New Zealand with OrbitRemit costs just $1 per transaction, and transfers over $10,000 are fee-free. All fees and the exchange rate are shown upfront before you confirm, so there are no surprises. | First transfer is fee-free: The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID. | src: https://www.orbitremit.com/fiji | sha: de971833cdcc

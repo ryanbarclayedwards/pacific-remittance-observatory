@@ -1,0 +1,23 @@
+rows: 1476
+status old: {'computed': 1191, 'fee_unknown': 285}
+status new: {'computed': 1191, 'fee_unknown': 285}
+basis new: {'date': 1188, nan: 285, 'time': 3}
+status changed: 0
+computed under both: 1191; cost_pct changed: 0
+benchmark date or carry-forward flag changed (computed under both): 3
+
+time-basis (non-audit) computed rows:
+                                     cost_status_old cost_status_new  cost_pct_old  cost_pct_new benchmark_source_date_old benchmark_source_date_new  benchmark_age_days_old  benchmark_age_days_new      benchmark_available_from_new
+observation_id                                                                                                                                                                                                                        
+49d69bd9-74ad-4414-971c-73daf4632df3        computed        computed        8.5252        8.5252                2026-12-10                2026-12-10                       0                       1  2026-12-10T08:04:25.567807+00:00
+f59b2dd4-9bd7-4391-ac61-72ac8e7b5c05        computed        computed        8.5252        8.5252                2026-12-10                2026-12-10                       0                       1  2026-12-10T08:04:25.567807+00:00
+2ed60c30-ce7a-4eb7-9f09-662e48deca32        computed        computed        8.5252        8.5252                2026-12-10                2026-12-10                       0                       1  2026-12-10T08:04:25.567807+00:00
+
+rows that changed:
+                                     cost_status_old cost_status_new  cost_pct_old  cost_pct_new benchmark_source_date_old benchmark_source_date_new  benchmark_age_days_old  benchmark_age_days_new      benchmark_available_from_new
+observation_id                                                                                                                                                                                                                        
+49d69bd9-74ad-4414-971c-73daf4632df3        computed        computed        8.5252        8.5252                2026-12-10                2026-12-10                       0                       1  2026-12-10T08:04:25.567807+00:00
+f59b2dd4-9bd7-4391-ac61-72ac8e7b5c05        computed        computed        8.5252        8.5252                2026-12-10                2026-12-10                       0                       1  2026-12-10T08:04:25.567807+00:00
+2ed60c30-ce7a-4eb7-9f09-662e48deca32        computed        computed        8.5252        8.5252                2026-12-10                2026-12-10                       0                       1  2026-12-10T08:04:25.567807+00:00
+
+SENSITIVITY (audit midnight-UTC read as an instant; NOT the rule): audit rows 1188; status changed 0; computed under both 1188; cost_pct changed 768; mean |change| 0.3584 pp, max |change| 1.0881 pp

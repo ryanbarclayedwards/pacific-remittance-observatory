@@ -1,0 +1,760 @@
+## https://www.orbitremit.com/sitemap.xml -> https://www.orbitremit.com/sitemap.xml HTTP 200 sha256 62bd3c0053a9a69b921d2b7ed853404c1b732547a61da5f5bfaeb4477befa962
+
+## https://www.orbitremit.com/fees -> https://www.orbitremit.com/fees HTTP 404 sha256 8ed68406f121fb0ca80dd2599d52cd092f9d438b77a9a98bf93427cabf2f63d2
+ 19:I[123296,["$4
+ 1a:I[726713,["$4
+ 1b:I[18839,["$4
+ 1c:I[648963,["$4
+ 1d:I[538771,["$4
+ 1e:I[911895,["$4
+ 1f:I[21012,["$4
+ 20:"/_next/static/chunks/07aotp7u8lhfi.js" 21:"/_next/static/chunks/27or0ttz8qm30.js" 22:"/_next/static/chunks/3bmwhk8sv_tws.js" 23:"/_next/static/chunks/1xis4t0-zv0g4.js" 24:"/_next/static/chunks/3m6mawoke-281.js" 25:I[7827,["$4
+ 26:I[747067,["$4
+ 27:I[588457,["$4
+ 28:I[74091,["$4
+ 29:I[37400,["$4
+ 2a:I[94713,["$4
+ 2b:I[947154,["$4
+ 33:"ViewportBoundary" 34:I[586375,["$4
+ 36:"MetadataBoundary" 37:I[586375,["$4
+ 38:"$Sreact.suspense" 3a:I[849704,["$4
+ 3c:I[586375,["$4
+ 3e:I[263150,["$4
+ 3f:I[37190,["$4
+ 40:I[486366,["$4
+ 41:I[669238,["$4
+ 44:"TrustpilotProvider" 45:I[581171,["$4
+) 1:"$Sreact.fragment" 4:"/_next/static/chunks/3wl4d4obcln6p.js" 5:"/_next/static/chunks/0qbbx3caljrdv.js" 6:"/_next/static/chunks/1ytcn7dfav5jj.js" 7:"/_next/static/chunks/270mbjv7a8x_u.js" 8:"/_next/static/chunks/29epegjv1u2gm.js" 9:"/_next/static/chunks/35jt13pcmyr40.js" a:I[83573,["$4
+) self.__next_f.push([1,"3c:I[586375,[\"$4\
+) self.__next_f.push([1,"3e:I[263150,[\"$4\
+) self.__next_f.push([1,"3f:I[37190,[\"$4\
+\"p\":false,\"v\":\"$30\
+\n19:I[123296,[\"$4\
+\n1a:I[726713,[\"$4\
+\n1b:I[18839,[\"$4\
+\n1c:I[648963,[\"$4\
+\n1d:I[538771,[\"$4\
+\n1e:I[911895,[\"$4\
+\n1f:I[21012,[\"$4\
+\n20:\"/_next/static/chunks/07aotp7u8lhfi.js\"\n21:\"/_next/static/chunks/27or0ttz8qm30.js\"\n22:\"/_next/static/chunks/3bmwhk8sv_tws.js\"\n23:\"/_next/static/chunks/1xis4t0-zv0g4.js\"\n24:\"/_next/static/chunks/3m6mawoke-281.js\"\n25:I[7827,[\"$4\
+\n26:I[747067,[\"$4\
+\n27:I[588457,[\"$4\
+\n28:I[74091,[\"$4\
+\n29:I[37400,[\"$4\
+\n2a:I[94713,[\"$4\
+\n2b:I[947154,[\"$4\
+\n33:\"ViewportBoundary\"\n34:I[586375,[\"$4\
+\n36:\"MetadataBoundary\"\n37:I[586375,[\"$4\
+\n38:\"$Sreact.suspense\"\n3a:I[849704,[\"$4\
+\n40:I[486366,[\"$4\
+\n41:I[669238,[\"$4\
+\n44:\"TrustpilotProvider\"\n45:I[581171,[\"$4\
+null,{"links":"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links
+null,{"theme":"$19
+null,{\"links\":\"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links\
+null,{\"theme\":\"$19\
+p":false,"v":"$30
+
+## https://www.orbitremit.com/pricing -> https://www.orbitremit.com/ HTTP 200 sha256 acbd78df3a6284d3ab475572e5086e909941f55b5b7dfdfa46ce5df6fa9d851a
+ 1d:I[911895,["$4
+ 1e:I[21012,["$4
+ 1f:"/_next/static/chunks/07aotp7u8lhfi.js" 20:"/_next/static/chunks/27or0ttz8qm30.js" 21:"/_next/static/chunks/3bmwhk8sv_tws.js" 22:"/_next/static/chunks/1xis4t0-zv0g4.js" 23:"/_next/static/chunks/3m6mawoke-281.js" 24:I[7827,["$4
+ 25:I[747067,["$4
+ 26:I[588457,["$4
+ 27:I[74091,["$4
+ 28:I[37400,["$4
+ 29:I[94713,["$4
+ 2a:I[947154,["$4
+ 42:"ViewportBoundary" 43:I[586375,["$4
+ 45:"MetadataBoundary" 46:I[586375,["$4
+ 47:"$Sreact.suspense" 49:I[849704,["$4
+ 4d:I[272303,["$4
+ 4e:I[152005,["$4
+ 4f:I[764216,["$4
+ 60:I[503789,["$4
+ 61:I[586375,["$4
+ 63:I[918926,["$4
+ 64:I[971879,["$4
+ 65:I[392836,["$4
+ 66:I[529611,["$4
+ 67:I[157017,["$4
+ 68:I[759976,["$4
+ 69:I[437948,["$4
+ 6a:I[222663,["$4
+ 6b:I[803707,["$4
+ 6c:I[424473,["$4
+ 6d:I[37190,["$4
+ 6e:I[486366,["$4
+ 6f:I[669238,["$4
+ 72:"TrustpilotProvider" 73:I[581171,["$4
+ 74:I[263150,["$4
+ b:I[869515,["$4
+ c:I[123296,["$4
+ d:I[726713,["$4
+ f:I[648963,["$4
+) 1:"$Sreact.fragment" 4:"/_next/static/chunks/3wl4d4obcln6p.js" 5:"/_next/static/chunks/0qbbx3caljrdv.js" 6:"/_next/static/chunks/1ytcn7dfav5jj.js" 7:"/_next/static/chunks/270mbjv7a8x_u.js" 8:"/_next/static/chunks/29epegjv1u2gm.js" 9:"/_next/static/chunks/35jt13pcmyr40.js" a:I[83573,["$4
+) self.__next_f.push([1,"4d:I[272303,[\"$4\
+) self.__next_f.push([1,"63:I[918926,[\"$4\
+) self.__next_f.push([1,"6d:I[37190,[\"$4\
+2 Promo rate for new customers : Promo rate applies to the first $500 of your first transfer.
+2 You send AUD Recipient gets PHP How to receive Bank Promo rate Send now Promo rate applies to first transfer up to $500.
+2025 & 2026 Winner Best for Value WeMoney · International Money Transfers 2026 Winner Outstanding Customer Service WeMoney · International Money Transfers 2025 Winner Excellent Rates & Fees WeMoney · International Money Transfers 2025 & 2026 Winner Top Rated Money Transfer Services ProductReview.com.au How to send money home fast and easy.
+3 First transfer is fee-free.
+After that, fees start from $0 depending on the destination and payment method.
+All applicable fees are shown in the calculator before you confirm.
+All applicable fees are shown in the calculator before you confirm.\
+Download the OrbitRemit app What are the fees?
+Fast, secure transfers from Australia and New Zealand with no hidden fees.
+First transfer fee-free.
+Promo rate applies to first transfer up to $500.
+Promo rate applies to the first $500 of your first transfer.
+Review the guaranteed exchange rate and fees shown, then tap 'Make Transfer' to confirm.
+See our supported languages More money for your family No hidden fees.
+See the exchange rate and fee before confirming each transfer.
+See the exchange rate and fee before confirming each transfer.\
+See the live exchange rate and exact fee instantly.
+Send money See today's rates Download the OrbitRemit app today Download the OrbitRemit app today 1 First transfer is fee-free : The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+Subsequent transfers may attract a fee depending on destination, payment method and transfer amount.
+Subsequent transfers start from $0 depending on destination and payment method.
+The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+You see the exchange rate and fee before you confirm.
+Your first transfer is fee-free, and up to 75% cheaper than the banks .
+Your first transfer is fee-free.
+\"Promo rate applies to first transfer up to $500.
+\"Promo rate applies to the first $500 of your first transfer.
+\"The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+\"alt\":\"WeMoney Excellent Rates and Fees 2025\
+\"children\":\"Excellent Rates \u0026 Fees\
+\"dangerouslySetInnerHTML\":{\"__html\":\"$4a\
+\"dangerouslySetInnerHTML\":{\"__html\":\"$4b\
+\"dangerouslySetInnerHTML\":{\"__html\":\"$4c\
+\"feesAndCommissionsSpecification\":\"First transfer is fee-free.
+\"name\":\"What are the fees?\
+\"text\":\"Your first transfer is fee-free.
+\n1d:I[911895,[\"$4\
+\n1e:I[21012,[\"$4\
+\n1f:\"/_next/static/chunks/07aotp7u8lhfi.js\"\n20:\"/_next/static/chunks/27or0ttz8qm30.js\"\n21:\"/_next/static/chunks/3bmwhk8sv_tws.js\"\n22:\"/_next/static/chunks/1xis4t0-zv0g4.js\"\n23:\"/_next/static/chunks/3m6mawoke-281.js\"\n24:I[7827,[\"$4\
+\n25:I[747067,[\"$4\
+\n26:I[588457,[\"$4\
+\n27:I[74091,[\"$4\
+\n28:I[37400,[\"$4\
+\n29:I[94713,[\"$4\
+\n2a:I[947154,[\"$4\
+\n42:\"ViewportBoundary\"\n43:I[586375,[\"$4\
+\n45:\"MetadataBoundary\"\n46:I[586375,[\"$4\
+\n47:\"$Sreact.suspense\"\n49:I[849704,[\"$4\
+\n4e:I[152005,[\"$4\
+\n4f:I[764216,[\"$4\
+\n60:I[503789,[\"$4\
+\n61:I[586375,[\"$4\
+\n64:I[971879,[\"$4\
+\n65:I[392836,[\"$4\
+\n66:I[529611,[\"$4\
+\n67:I[157017,[\"$4\
+\n68:I[759976,[\"$4\
+\n69:I[437948,[\"$4\
+\n6a:I[222663,[\"$4\
+\n6b:I[803707,[\"$4\
+\n6c:I[424473,[\"$4\
+\n6e:I[486366,[\"$4\
+\n6f:I[669238,[\"$4\
+\n72:\"TrustpilotProvider\"\n73:I[581171,[\"$4\
+\n74:I[263150,[\"$4\
+\nb:I[869515,[\"$4\
+\nc:I[123296,[\"$4\
+\nd:I[726713,[\"$4\
+\ne:I[18839,[\"$4\
+\nf:I[648963,[\"$4\
+alt":"WeMoney Excellent Rates and Fees 2025
+children":"Excellent Rates & Fees
+dangerouslySetInnerHTML":{"__html":"$4a
+dangerouslySetInnerHTML":{"__html":"$4b
+dangerouslySetInnerHTML":{"__html":"$4c
+feesAndCommissionsSpecification":"First transfer is fee-free.
+name":"What are the fees?
+null,{"links":"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links
+null,{\"links\":\"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links\
+text":"Your first transfer is fee-free.
+
+## https://www.orbitremit.com/tonga -> https://www.orbitremit.com/tonga HTTP 200 sha256 d37e06ab1a17b47d6c75fdfd67c3b87027dcb32b1741dd337a6252a434e11212
+ 19:I[123296,["$4
+ 1a:I[726713,["$4
+ 1b:I[18839,["$4
+ 1c:I[648963,["$4
+ 1d:I[538771,["$4
+ 1e:I[911895,["$4
+ 1f:I[21012,["$4
+ 20:"/_next/static/chunks/07aotp7u8lhfi.js" 21:"/_next/static/chunks/27or0ttz8qm30.js" 22:"/_next/static/chunks/3bmwhk8sv_tws.js" 23:"/_next/static/chunks/1xis4t0-zv0g4.js" 24:"/_next/static/chunks/3m6mawoke-281.js" 25:I[7827,["$4
+ 26:I[747067,["$4
+ 27:I[588457,["$4
+ 28:I[74091,["$4
+ 29:I[37400,["$4
+ 2a:I[94713,["$4
+ 2b:I[947154,["$4
+ 33:"ViewportBoundary" 34:I[586375,["$4
+ 36:"MetadataBoundary" 37:I[586375,["$4
+ 38:"$Sreact.suspense" 3a:I[849704,["$4
+ 3c:I[586375,["$4
+ 3d:null 3f:I[37190,["$4
+ 3e:I[263150,["$4
+ 40:I[486366,["$4
+ 41:I[669238,["$4
+ 44:"TrustpilotProvider" 45:I[581171,["$4
+ 4f:I[272303,["$4
+ 50:I[815811,["$4
+ 51:I[764216,["$4
+ 61:I[918926,["$4
+ 62:I[160118,["$4
+ 63:I[392836,["$4
+ 64:I[529611,["$4
+ 65:I[157017,["$4
+ 66:I[514304,["$4
+ 67:I[222663,["$4
+ 68:I[803707,["$4
+ 69:I[503789,["$4
+ 6a:I[424473,["$4
+) 1:"$Sreact.fragment" 4:"/_next/static/chunks/3wl4d4obcln6p.js" 5:"/_next/static/chunks/0qbbx3caljrdv.js" 6:"/_next/static/chunks/1ytcn7dfav5jj.js" 7:"/_next/static/chunks/270mbjv7a8x_u.js" 8:"/_next/static/chunks/29epegjv1u2gm.js" 9:"/_next/static/chunks/35jt13pcmyr40.js" a:I[83573,["$4
+) self.__next_f.push([1,"3c:I[586375,[\"$4\
+) self.__next_f.push([1,"3e:I[263150,[\"$4\
+) self.__next_f.push([1,"3f:I[37190,[\"$4\
+) self.__next_f.push([1,"4f:I[272303,[\"$4\
+) self.__next_f.push([1,"61:I[918926,[\"$4\
+2 Promo rate for new customers : Promo rate applies to the first $500 of your first transfer.
+2 You send AUD Recipient gets TOP How to receive Bank Promo rate Send to Tonga Promo rate applies to first transfer up to $500.
+2025 & 2026 Winner Best for Value WeMoney · International Money Transfers 2026 Winner Outstanding Customer Service WeMoney · International Money Transfers 2025 Winner Excellent Rates & Fees WeMoney · International Money Transfers 2025 & 2026 Winner Top Rated Money Transfer Services ProductReview.com.au How to send money to Tonga in 4 steps.
+3 First transfer is fee-free.
+All applicable fees are shown in the calculator before you confirm.
+All applicable fees are shown in the calculator before you confirm.\
+All fees and the exchange rate are shown upfront before you confirm, so there are no surprises.
+All fees and the exchange rate are shown upfront before you confirm, so there are no surprises.\
+All fees and the exchange rate are shown upfront before you pay, so there are no surprises.
+All fees and the exchange rate are shown upfront before you pay, so there are no surprises.\
+Delivery time depends on how they receive it, and you'll see the exchange rate and fee before you pay.
+Delivery time depends on how they receive it, and you'll see the exchange rate and fee before you pay.\
+Fast transfers, great exchange rates, low fees, and no hidden charges.
+Fast, secure transfers from Australia and New Zealand with no hidden fees.
+Fast, secure transfers, great rates, no hidden fees.
+Fast, secure transfers, great rates, no hidden fees.\
+Fast, secure transfers, great rates, no hidden fees.\\\
+Great rates and no hidden fees, from Australia or New Zealand.
+No, there are no receiving fees or deductions when you send money to Tonga with OrbitRemit.
+Promo rate applies to first transfer up to $500.
+Promo rate applies to the first $500 of your first transfer.
+Review the guaranteed exchange rate and fees shown, then tap 'Make Transfer' to confirm.
+See our supported languages More money for your family No hidden fees.
+See the exchange rate and fee before you pay.
+Send money See today's rates Download the OrbitRemit app today Download the OrbitRemit app today 1 First transfer is fee-free : The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+Sending TOP from Australia or New Zealand with OrbitRemit costs just $4 per transaction, and transfers over $10,000 are fee-free.
+Subsequent transfers may attract a fee depending on destination, payment method and transfer amount.
+The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+With great rates and low fees, more of your money will get to its destination.
+With great rates and low fees, more of your money will get to its destination.\
+With great rates and low fees, more of your money will get to its destination.\\\
+You can send up to $25,000 per transaction to Tonga with OrbitRemit.
+Your first transfer is fee-free, and up to 75% cheaper than the banks .
+Your first transfer is fee-free.
+\"Promo rate applies to first transfer up to $500.
+\"Promo rate applies to the first $500 of your first transfer.
+\"The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+\"alt\":\"WeMoney Excellent Rates and Fees 2025\
+\"answer\":\"No, there are no receiving fees or deductions when you send money to Tonga with OrbitRemit.
+\"answer\":\"Sending TOP from Australia or New Zealand with OrbitRemit costs just $4 per transaction, and transfers over $10,000 are fee-free.
+\"answer\":\"You can send up to $25,000 per transaction to Tonga with OrbitRemit.
+\"children\":\"Excellent Rates \u0026 Fees\
+\"dangerouslySetInnerHTML\":{\"__html\":\"$46\
+\"dangerouslySetInnerHTML\":{\"__html\":\"$4d\
+\"description\":\"OrbitRemit is a licensed international money transfer service sending funds from Australia and New Zealand to 50+ countries with low fixed fees and competitive exchange rates.
+\"description\":\"Send money to Tonga from Australia and New Zealand with great exchange rates and low fees.
+\"p\":false,\"v\":\"$30\
+\"text\":\"No, there are no receiving fees or deductions when you send money to Tonga with OrbitRemit.
+\"text\":\"Sending TOP from Australia or New Zealand with OrbitRemit costs just $4 per transaction, and transfers over $10,000 are fee-free.
+\"text\":\"You can send up to $25,000 per transaction to Tonga with OrbitRemit.
+\\\"description\\\":\\\"Send money to Tonga from Australia and New Zealand with great exchange rates and low fees.
+\n19:I[123296,[\"$4\
+\n1a:I[726713,[\"$4\
+\n1b:I[18839,[\"$4\
+\n1c:I[648963,[\"$4\
+\n1d:I[538771,[\"$4\
+\n1e:I[911895,[\"$4\
+\n1f:I[21012,[\"$4\
+\n20:\"/_next/static/chunks/07aotp7u8lhfi.js\"\n21:\"/_next/static/chunks/27or0ttz8qm30.js\"\n22:\"/_next/static/chunks/3bmwhk8sv_tws.js\"\n23:\"/_next/static/chunks/1xis4t0-zv0g4.js\"\n24:\"/_next/static/chunks/3m6mawoke-281.js\"\n25:I[7827,[\"$4\
+\n26:I[747067,[\"$4\
+\n27:I[588457,[\"$4\
+\n28:I[74091,[\"$4\
+\n29:I[37400,[\"$4\
+\n2a:I[94713,[\"$4\
+\n2b:I[947154,[\"$4\
+\n33:\"ViewportBoundary\"\n34:I[586375,[\"$4\
+\n36:\"MetadataBoundary\"\n37:I[586375,[\"$4\
+\n38:\"$Sreact.suspense\"\n3a:I[849704,[\"$4\
+\n40:I[486366,[\"$4\
+\n41:I[669238,[\"$4\
+\n44:\"TrustpilotProvider\"\n45:I[581171,[\"$4\
+\n50:I[815811,[\"$4\
+\n51:I[764216,[\"$4\
+\n62:I[160118,[\"$4\
+\n63:I[392836,[\"$4\
+\n64:I[529611,[\"$4\
+\n65:I[157017,[\"$4\
+\n66:I[514304,[\"$4\
+\n67:I[222663,[\"$4\
+\n68:I[803707,[\"$4\
+\n69:I[503789,[\"$4\
+\n6a:I[424473,[\"$4\
+alt":"WeMoney Excellent Rates and Fees 2025
+answer":"No, there are no receiving fees or deductions when you send money to Tonga with OrbitRemit.
+answer":"Sending TOP from Australia or New Zealand with OrbitRemit costs just $4 per transaction, and transfers over $10,000 are fee-free.
+answer":"You can send up to $25,000 per transaction to Tonga with OrbitRemit.
+children":"Excellent Rates & Fees
+dangerouslySetInnerHTML":{"__html":"$46
+dangerouslySetInnerHTML":{"__html":"$4d
+description":"OrbitRemit is a licensed international money transfer service sending funds from Australia and New Zealand to 50+ countries with low fixed fees and competitive exchange rates.
+description":"Send money to Tonga from Australia and New Zealand with great exchange rates and low fees.
+null,{"country":"$4c:props:children:0:props:children:1:props:children:1:props:children:props:children:0:props:children:props:country
+null,{"initialPayoutCurrency":"$4e:0:1
+null,{"links":"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links
+null,{"theme":"$19
+null,{\"country\":\"$4c:props:children:0:props:children:1:props:children:1:props:children:props:children:0:props:children:props:country\
+null,{\"initialPayoutCurrency\":\"$4e:0:1\
+null,{\"links\":\"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links\
+null,{\"theme\":\"$19\
+p":false,"v":"$30
+text":"No, there are no receiving fees or deductions when you send money to Tonga with OrbitRemit.
+text":"Sending TOP from Australia or New Zealand with OrbitRemit costs just $4 per transaction, and transfers over $10,000 are fee-free.
+text":"You can send up to $25,000 per transaction to Tonga with OrbitRemit.
+
+## https://www.orbitremit.com/fiji -> https://www.orbitremit.com/fiji HTTP 200 sha256 de971833cdccf6efe3a33839edc27305116c5da5354a4a4f5e9cbd4e204de0ac
+ 19:I[123296,["$4
+ 1a:I[726713,["$4
+ 1b:I[18839,["$4
+ 1c:I[648963,["$4
+ 1d:I[538771,["$4
+ 1e:I[911895,["$4
+ 1f:I[21012,["$4
+ 20:"/_next/static/chunks/07aotp7u8lhfi.js" 21:"/_next/static/chunks/27or0ttz8qm30.js" 22:"/_next/static/chunks/3bmwhk8sv_tws.js" 23:"/_next/static/chunks/1xis4t0-zv0g4.js" 24:"/_next/static/chunks/3m6mawoke-281.js" 25:I[7827,["$4
+ 26:I[747067,["$4
+ 27:I[588457,["$4
+ 28:I[74091,["$4
+ 29:I[37400,["$4
+ 2a:I[94713,["$4
+ 2b:I[947154,["$4
+ 33:"ViewportBoundary" 34:I[586375,["$4
+ 36:"MetadataBoundary" 37:I[586375,["$4
+ 38:"$Sreact.suspense" 3a:I[849704,["$4
+ 3c:I[586375,["$4
+ 3d:null 3f:I[37190,["$4
+ 3e:I[263150,["$4
+ 40:I[486366,["$4
+ 41:I[669238,["$4
+ 44:"TrustpilotProvider" 45:I[581171,["$4
+ 4f:I[272303,["$4
+ 50:I[815811,["$4
+ 51:I[764216,["$4
+ 61:I[918926,["$4
+ 62:I[160118,["$4
+ 63:I[392836,["$4
+ 64:I[529611,["$4
+ 65:I[157017,["$4
+ 66:I[514304,["$4
+ 67:I[222663,["$4
+ 68:I[803707,["$4
+ 69:I[503789,["$4
+ 6a:I[424473,["$4
+) 1:"$Sreact.fragment" 4:"/_next/static/chunks/3wl4d4obcln6p.js" 5:"/_next/static/chunks/0qbbx3caljrdv.js" 6:"/_next/static/chunks/1ytcn7dfav5jj.js" 7:"/_next/static/chunks/270mbjv7a8x_u.js" 8:"/_next/static/chunks/29epegjv1u2gm.js" 9:"/_next/static/chunks/35jt13pcmyr40.js" a:I[83573,["$4
+) self.__next_f.push([1,"3c:I[586375,[\"$4\
+) self.__next_f.push([1,"3e:I[263150,[\"$4\
+) self.__next_f.push([1,"3f:I[37190,[\"$4\
+) self.__next_f.push([1,"4f:I[272303,[\"$4\
+) self.__next_f.push([1,"61:I[918926,[\"$4\
+2 Promo rate for new customers : Promo rate applies to the first $500 of your first transfer.
+2 You send AUD Recipient gets FJD How to receive Bank Promo rate Send to Fiji Promo rate applies to first transfer up to $500.
+2025 & 2026 Winner Best for Value WeMoney · International Money Transfers 2026 Winner Outstanding Customer Service WeMoney · International Money Transfers 2025 Winner Excellent Rates & Fees WeMoney · International Money Transfers 2025 & 2026 Winner Top Rated Money Transfer Services ProductReview.com.au How to send money to Fiji in 4 steps.
+3 First transfer is fee-free.
+All applicable fees are shown in the calculator before you confirm.
+All applicable fees are shown in the calculator before you confirm.\
+All fees and the exchange rate are shown upfront before you confirm, so there are no surprises.
+All fees and the exchange rate are shown upfront before you confirm, so there are no surprises.\
+All fees and the exchange rate are shown upfront before you pay, so there are no surprises.
+All fees and the exchange rate are shown upfront before you pay, so there are no surprises.\
+Delivery time depends on how they receive it, and you'll see the exchange rate and fee before you pay.
+Delivery time depends on how they receive it, and you'll see the exchange rate and fee before you pay.\
+Fast transfers, great exchange rates, low fees, and no hidden charges.
+Fast, secure transfers from Australia and New Zealand with no hidden fees.
+Fast, secure transfers, great rates, no hidden fees.
+Fast, secure transfers, great rates, no hidden fees.\
+Fast, secure transfers, great rates, no hidden fees.\\\
+Great rates and no hidden fees, from Australia or New Zealand.
+No, there are no receiving fees or deductions when you send money to Fiji with OrbitRemit.
+Promo rate applies to first transfer up to $500.
+Promo rate applies to the first $500 of your first transfer.
+Review the guaranteed exchange rate and fees shown, then tap 'Make Transfer' to confirm.
+See our supported languages More money for your family No hidden fees.
+See the exchange rate and fee before you pay.
+Send money See today's rates Download the OrbitRemit app today Download the OrbitRemit app today 1 First transfer is fee-free : The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+Sending FJD from Australia or New Zealand with OrbitRemit costs just $1 per transaction, and transfers over $10,000 are fee-free.
+Subsequent transfers may attract a fee depending on destination, payment method and transfer amount.
+The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+With great rates and low fees, more of your money will get to its destination.
+With great rates and low fees, more of your money will get to its destination.\
+With great rates and low fees, more of your money will get to its destination.\\\
+Your first transfer is fee-free, and up to 75% cheaper than the banks .
+Your first transfer is fee-free.
+\"Promo rate applies to first transfer up to $500.
+\"Promo rate applies to the first $500 of your first transfer.
+\"The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+\"alt\":\"WeMoney Excellent Rates and Fees 2025\
+\"answer\":\"No, there are no receiving fees or deductions when you send money to Fiji with OrbitRemit.
+\"answer\":\"Sending FJD from Australia or New Zealand with OrbitRemit costs just $1 per transaction, and transfers over $10,000 are fee-free.
+\"children\":\"Excellent Rates \u0026 Fees\
+\"dangerouslySetInnerHTML\":{\"__html\":\"$46\
+\"dangerouslySetInnerHTML\":{\"__html\":\"$4d\
+\"description\":\"OrbitRemit is a licensed international money transfer service sending funds from Australia and New Zealand to 50+ countries with low fixed fees and competitive exchange rates.
+\"description\":\"Send money to Fiji from Australia and New Zealand with great exchange rates and low fees.
+\"p\":false,\"v\":\"$30\
+\"text\":\"No, there are no receiving fees or deductions when you send money to Fiji with OrbitRemit.
+\"text\":\"Sending FJD from Australia or New Zealand with OrbitRemit costs just $1 per transaction, and transfers over $10,000 are fee-free.
+\\\"description\\\":\\\"Send money to Fiji from Australia and New Zealand with great exchange rates and low fees.
+\n19:I[123296,[\"$4\
+\n1a:I[726713,[\"$4\
+\n1b:I[18839,[\"$4\
+\n1c:I[648963,[\"$4\
+\n1d:I[538771,[\"$4\
+\n1e:I[911895,[\"$4\
+\n1f:I[21012,[\"$4\
+\n20:\"/_next/static/chunks/07aotp7u8lhfi.js\"\n21:\"/_next/static/chunks/27or0ttz8qm30.js\"\n22:\"/_next/static/chunks/3bmwhk8sv_tws.js\"\n23:\"/_next/static/chunks/1xis4t0-zv0g4.js\"\n24:\"/_next/static/chunks/3m6mawoke-281.js\"\n25:I[7827,[\"$4\
+\n26:I[747067,[\"$4\
+\n27:I[588457,[\"$4\
+\n28:I[74091,[\"$4\
+\n29:I[37400,[\"$4\
+\n2a:I[94713,[\"$4\
+\n2b:I[947154,[\"$4\
+\n33:\"ViewportBoundary\"\n34:I[586375,[\"$4\
+\n36:\"MetadataBoundary\"\n37:I[586375,[\"$4\
+\n38:\"$Sreact.suspense\"\n3a:I[849704,[\"$4\
+\n40:I[486366,[\"$4\
+\n41:I[669238,[\"$4\
+\n44:\"TrustpilotProvider\"\n45:I[581171,[\"$4\
+\n50:I[815811,[\"$4\
+\n51:I[764216,[\"$4\
+\n62:I[160118,[\"$4\
+\n63:I[392836,[\"$4\
+\n64:I[529611,[\"$4\
+\n65:I[157017,[\"$4\
+\n66:I[514304,[\"$4\
+\n67:I[222663,[\"$4\
+\n68:I[803707,[\"$4\
+\n69:I[503789,[\"$4\
+\n6a:I[424473,[\"$4\
+alt":"WeMoney Excellent Rates and Fees 2025
+answer":"No, there are no receiving fees or deductions when you send money to Fiji with OrbitRemit.
+answer":"Sending FJD from Australia or New Zealand with OrbitRemit costs just $1 per transaction, and transfers over $10,000 are fee-free.
+children":"Excellent Rates & Fees
+dangerouslySetInnerHTML":{"__html":"$46
+dangerouslySetInnerHTML":{"__html":"$4d
+description":"OrbitRemit is a licensed international money transfer service sending funds from Australia and New Zealand to 50+ countries with low fixed fees and competitive exchange rates.
+description":"Send money to Fiji from Australia and New Zealand with great exchange rates and low fees.
+null,{"country":"$4c:props:children:0:props:children:1:props:children:1:props:children:props:children:0:props:children:props:country
+null,{"initialPayoutCurrency":"$4e:0:1
+null,{"links":"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links
+null,{"theme":"$19
+null,{\"country\":\"$4c:props:children:0:props:children:1:props:children:1:props:children:props:children:0:props:children:props:country\
+null,{\"initialPayoutCurrency\":\"$4e:0:1\
+null,{\"links\":\"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links\
+null,{\"theme\":\"$19\
+p":false,"v":"$30
+text":"No, there are no receiving fees or deductions when you send money to Fiji with OrbitRemit.
+text":"Sending FJD from Australia or New Zealand with OrbitRemit costs just $1 per transaction, and transfers over $10,000 are fee-free.
+
+## https://www.orbitremit.com/send-money -> https://www.orbitremit.com/send-money HTTP 200 sha256 3865539b081a6c7958ed757f0084de781aec352183336bc75aa428441b001442
+ 10:I[726713,["$4
+ 11:I[18839,["$4
+ 12:I[648963,["$4
+ 1e:I[911895,["$4
+ 1f:I[21012,["$4
+ 21:I[747067,["$4
+ 22:I[588457,["$4
+ 23:"/_next/static/chunks/07aotp7u8lhfi.js" 24:"/_next/static/chunks/27or0ttz8qm30.js" 25:"/_next/static/chunks/3bmwhk8sv_tws.js" 26:"/_next/static/chunks/1xis4t0-zv0g4.js" 27:"/_next/static/chunks/3m6mawoke-281.js" 28:I[74091,["$4
+ 29:I[37400,["$4
+ 2a:I[94713,["$4
+ 2b:I[947154,["$4
+ 31:"ViewportBoundary" 32:I[586375,["$4
+ 34:"MetadataBoundary" 35:I[586375,["$4
+ 36:"$Sreact.suspense" 38:I[849704,["$4
+ 53:I[272303,["$4
+ 54:I[302178,["$4
+ 55:I[764216,["$4
+ 57:I[918926,["$4
+ 58:I[971879,["$4
+ 59:I[392836,["$4
+ 5a:I[157017,["$4
+ 5b:I[759976,["$4
+ 5c:I[803707,["$4
+ 5d:I[503789,["$4
+ 5e:I[424473,["$4
+ 5f:I[586375,["$4
+ 60:null 62:I[37190,["$4
+ 61:I[263150,["$4
+ 63:I[486366,["$4
+ 64:I[669238,["$4
+ 67:"TrustpilotProvider" 68:I[581171,["$4
+ b:"/_next/static/chunks/09puu0l8mrs7h.js" c:"/_next/static/chunks/3ht51033gykot.js" d:"/_next/static/chunks/33x0b7t5q4hoe.js" e:I[869515,["$4
+ f:I[123296,["$4
+) 1:"$Sreact.fragment" 4:"/_next/static/chunks/3wl4d4obcln6p.js" 5:"/_next/static/chunks/0qbbx3caljrdv.js" 6:"/_next/static/chunks/1ytcn7dfav5jj.js" 7:"/_next/static/chunks/270mbjv7a8x_u.js" 8:"/_next/static/chunks/29epegjv1u2gm.js" 9:"/_next/static/chunks/35jt13pcmyr40.js" a:I[83573,["$4
+) self.__next_f.push([1,"53:I[272303,[\"$4\
+) self.__next_f.push([1,"61:I[263150,[\"$4\
+) self.__next_f.push([1,"62:I[37190,[\"$4\
+2 Promo rate for new customers : Promo rate applies to the first $500 of your first transfer.
+2 You send AUD Recipient gets PHP How to receive Bank Promo rate Send to the Philippines Promo rate applies to first transfer up to $500.
+2025 & 2026 Winner Best for Value WeMoney · International Money Transfers 2026 Winner Outstanding Customer Service WeMoney · International Money Transfers 2025 Winner Excellent Rates & Fees WeMoney · International Money Transfers 2025 & 2026 Winner Top Rated Money Transfer Services ProductReview.com.au How to send money home fast and easy.
+3 First transfer is fee-free.
+After that, fees start from $0 depending on the destination and payment method.
+All applicable fees are shown in the calculator before you confirm.
+All applicable fees are shown in the calculator before you confirm.\
+Download the OrbitRemit app What are the fees?
+Fast, secure transfers from Australia and New Zealand with no hidden fees.
+Fast, secure transfers with great rates and no hidden fees.
+Promo rate applies to first transfer up to $500.
+Promo rate applies to the first $500 of your first transfer.
+Review the guaranteed exchange rate and fees shown, then tap 'Make Transfer' to confirm.
+See our supported languages More money for your family No hidden fees.
+See the live exchange rate and exact fee instantly.
+Send money See today's rates Download the OrbitRemit app today Download the OrbitRemit app today 1 First transfer is fee-free : The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+Subsequent transfers may attract a fee depending on destination, payment method and transfer amount.
+The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+You see the exchange rate and fee before you confirm.
+Your first transfer is fee-free, and up to 75% cheaper than the banks .
+Your first transfer is fee-free.
+\"Promo rate applies to first transfer up to $500.
+\"Promo rate applies to the first $500 of your first transfer.
+\"The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.
+\"alt\":\"WeMoney Excellent Rates and Fees 2025\
+\"children\":\"Excellent Rates \u0026 Fees\
+\"dangerouslySetInnerHTML\":{\"__html\":\"$39\
+\"dangerouslySetInnerHTML\":{\"__html\":\"$3a\
+\"description\":\"Send money overseas from Australia or New Zealand with great rates and low fees.\
+\"name\":\"What are the fees?\
+\"text\":\"Your first transfer is fee-free.
+\\\"description\\\":\\\"Send money overseas from Australia or New Zealand with great rates and low fees.\\\
+\n10:I[726713,[\"$4\
+\n11:I[18839,[\"$4\
+\n12:I[648963,[\"$4\
+\n1e:I[911895,[\"$4\
+\n1f:I[21012,[\"$4\
+\n20:I[7827,[\"$4\
+\n21:I[747067,[\"$4\
+\n22:I[588457,[\"$4\
+\n23:\"/_next/static/chunks/07aotp7u8lhfi.js\"\n24:\"/_next/static/chunks/27or0ttz8qm30.js\"\n25:\"/_next/static/chunks/3bmwhk8sv_tws.js\"\n26:\"/_next/static/chunks/1xis4t0-zv0g4.js\"\n27:\"/_next/static/chunks/3m6mawoke-281.js\"\n28:I[74091,[\"$4\
+\n29:I[37400,[\"$4\
+\n2a:I[94713,[\"$4\
+\n2b:I[947154,[\"$4\
+\n31:\"ViewportBoundary\"\n32:I[586375,[\"$4\
+\n34:\"MetadataBoundary\"\n35:I[586375,[\"$4\
+\n36:\"$Sreact.suspense\"\n38:I[849704,[\"$4\
+\n54:I[302178,[\"$4\
+\n55:I[764216,[\"$4\
+\n57:I[918926,[\"$4\
+\n58:I[971879,[\"$4\
+\n59:I[392836,[\"$4\
+\n5a:I[157017,[\"$4\
+\n5b:I[759976,[\"$4\
+\n5c:I[803707,[\"$4\
+\n5d:I[503789,[\"$4\
+\n5e:I[424473,[\"$4\
+\n5f:I[586375,[\"$4\
+\n63:I[486366,[\"$4\
+\n64:I[669238,[\"$4\
+\n67:\"TrustpilotProvider\"\n68:I[581171,[\"$4\
+\nb:\"/_next/static/chunks/09puu0l8mrs7h.js\"\nc:\"/_next/static/chunks/3ht51033gykot.js\"\nd:\"/_next/static/chunks/33x0b7t5q4hoe.js\"\ne:I[869515,[\"$4\
+\nf:I[123296,[\"$4\
+alt":"WeMoney Excellent Rates and Fees 2025
+children":"Excellent Rates & Fees
+dangerouslySetInnerHTML":{"__html":"$39
+dangerouslySetInnerHTML":{"__html":"$3a
+description":"Send money overseas from Australia or New Zealand with great rates and low fees.
+name":"What are the fees?
+null,{"links":"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links
+null,{\"links\":\"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links\
+text":"Your first transfer is fee-free.
+
+## https://www.orbitremit.com/legal/terms-of-use -> https://www.orbitremit.com/legal/terms-of-use HTTP 200 sha256 58d182a24f5d0fc0398f1d0fd099db69460c2c32b9b108f67298bd7e0f325df3
+ 10:"/_next/static/chunks/07aotp7u8lhfi.js" 11:"/_next/static/chunks/2-quxhi2vhrbb.js" 12:"/_next/static/chunks/27or0ttz8qm30.js" 13:"/_next/static/chunks/2c0q1glbiq-tw.js" 14:"/_next/static/chunks/3bmwhk8sv_tws.js" 15:"/_next/static/chunks/1xis4t0-zv0g4.js" 16:"/_next/static/chunks/3m6mawoke-281.js" 17:I[538771,["$4
+ 18:I[911895,["$4
+ 19:I[21012,["$4
+ 1b:I[747067,["$4
+ 1c:"/_next/static/chunks/3e8raqws9-d3h.js" 1d:"/_next/static/chunks/33x0b7t5q4hoe.js" 1e:"/_next/static/chunks/0y3wisb7q3ls8.js" 1f:"/_next/static/chunks/3ht51033gykot.js" 20:I[588457,["$4
+ 21:I[74091,["$4
+ 22:I[37400,["$4
+ 23:I[94713,["$4
+ 24:I[947154,["$4
+ 2a:"ViewportBoundary" 2b:I[586375,["$4
+ 2d:"MetadataBoundary" 2e:I[586375,["$4
+ 2f:"$Sreact.suspense" 31:I[849704,["$4
+ 32:I[581897,["$4
+ 33:I[185548,["$4
+ 34:I[319783,["$4
+ 35:I[901216,["$4
+ 36:I[969570,["$4
+ 59:I[586375,["$4
+ 5a:null 5c:I[37190,["$4
+ 5b:I[263150,["$4
+ 5d:I[486366,["$4
+ 5e:I[669238,["$4
+ 61:"TrustpilotProvider" 62:I[581171,["$4
+ b:I[869515,["$4
+ c:I[123296,["$4
+ d:I[726713,["$4
+ f:I[648963,["$4
+$0 Transfer Fee: New customers are eligible for $0 transfer fees on their first transaction.
+$30 off Promotional T&Cs - New customer who successfully registers an Account with us as a new customer using an OrbitRemit ambassador or partner unique referral link and makes their first money Transfer of more than $100 in their Local Currency within 30 days of signing up.
+) 1:"$Sreact.fragment" 4:"/_next/static/chunks/3wl4d4obcln6p.js" 5:"/_next/static/chunks/0qbbx3caljrdv.js" 6:"/_next/static/chunks/1ytcn7dfav5jj.js" 7:"/_next/static/chunks/270mbjv7a8x_u.js" 8:"/_next/static/chunks/29epegjv1u2gm.js" 9:"/_next/static/chunks/35jt13pcmyr40.js" a:I[83573,["$4
+) self.__next_f.push([1,"32:I[581897,[\"$4\
+) self.__next_f.push([1,"59:I[586375,[\"$4\
+) self.__next_f.push([1,"5b:I[263150,[\"$4\
+) self.__next_f.push([1,"5c:I[37190,[\"$4\
+Fees and Exchange Rates The exchange rate that applies to your Transfer.
+Funds Must Cover Transfer: We will generally only process your Transfer once we have received funds to cover the Transfer (and any applicable fees).
+If a customer finds a better advertised rate from a competing money transfer provider, OrbitRemit™ will match that rate for eligible transfers, up to a maximum of AUD $1,000 per customer.
+If we make a mistake in processing your Transfer, you can request and will be entitled to a refund of the amount of the Transfer (if you have not recovered it) and fees, provided that tell us as soon as you reasonably can once you realise there was a mistake (and in any event within six months of the Transfer), and that you have complied with all these Terms.
+If, for any reason, the Transfer has not been cancelled and the Recipient does not collect the money within 13 months after the date it became available for collection, all rights of cancellation of the Transfer or refund of the money transferred or the Fees shall be deemed to be waived by you.
+It is possible that your bank or other payment provider may charge fees depending on your payment method.
+New customers are eligible for $0 transfer fees on their first transaction.
+Once you have set up a Transfer, you must immediately deposit funds to cover the full amount of the Transfer (including fees).
+OrbitRemit™ Price Match & Fixed Rate Transfer Offer – Terms and Conditions: Eligibility: This offer is available to new OrbitRemit™ customers only and is valid for first transfers up to a maximum value of AUD $1,000 sent from Australia to Vietnam, Australia to Nepal, Australia to India, and Australia to China.
+Our Mistakes If we make a mistake in processing your Transfer, you can request and will be entitled to a refund of the amount of the Transfer (if you have not recovered it) and fees, provided that tell us as soon as you reasonably can once you realise there was a mistake (and in any event within six months of the Transfer), and that you have complied with all these Terms.
+Our Service Guarantee If you are not satisfied with OrbitRemit's service for any reason on a specific transaction, we will refund your transfer fee for that transaction.
+Price Match: If a customer finds a better advertised rate from a competing money transfer provider, OrbitRemit™ will match that rate for eligible transfers, up to a maximum of AUD $1,000 per customer.
+Standard fees may apply on subsequent transfers.
+Standard fees may apply on subsequent transfers.\
+The exchange rate specified for a Transfer is only applicable if payment in full for the Transfer (including the Service Fee and all relevant charges) is made at the same time the Transfer is submitted.
+The fee you pay will be shown when you set up a Transfer (before you finalise the Transfer).
+The refund may be made by applying a free transfer to your account or refunding your transfer fee to your nominated bank account, at your option.
+The refund will not include the Fees paid for the Service, which we will retain.
+The refund will not include the Fees paid for the Service, which we will retain.\
+This offer is available to new OrbitRemit™ customers only and is valid for first transfers up to a maximum value of AUD $1,000 sent from Australia to Vietnam, Australia to Nepal, Australia to India, and Australia to China.
+We are not responsible (and may not be aware of ) third party fees.
+We are not responsible (and may not be aware of ) third party fees.\
+We charge a Transfer fee for each Transfer.
+We will generally only process your Transfer once we have received funds to cover the Transfer (and any applicable fees).
+You can see our current fees on our Pricing page on our website.
+You can set up a Transfer in two ways: you can specify the amount of money you want to transfer (the exchange rate and fees will determine how much your recipient gets); or you can specify the amount of money you want your recipient to receive (the exchange rate and fees will determine how much you have to transfer).
+\"If a customer finds a better advertised rate from a competing money transfer provider, OrbitRemit™ will match that rate for eligible transfers, up to a maximum of AUD $1,000 per customer.\
+\"If we make a mistake in processing your Transfer, you can request and will be entitled to a refund of the amount of the Transfer (if you have not recovered it) and fees, provided that tell us as soon as you reasonably can once you realise there was a mistake (and in any event within six months of the Transfer), and that you have complied with all these Terms.\
+\"If, for any reason, the Transfer has not been cancelled and the Recipient does not collect the money within 13 months after the date it became available for collection, all rights of cancellation of the Transfer or refund of the money transferred or the Fees shall be deemed to be waived by you.\
+\"New customers are eligible for $0 transfer fees on their first transaction.
+\"Once you have set up a Transfer, you must immediately deposit funds to cover the full amount of the Transfer (including fees).
+\"This offer is available to new OrbitRemit™ customers only and is valid for first transfers up to a maximum value of AUD $1,000 sent from Australia to Vietnam, Australia to Nepal, Australia to India, and Australia to China.\
+\"We charge a Transfer fee for each Transfer.
+\"We will generally only process your Transfer once we have received funds to cover the Transfer (and any applicable fees).
+\"children\":[\"If you are not satisfied with OrbitRemit's service for any reason on a specific transaction, we will refund your transfer fee for that transaction.
+\n10:\"/_next/static/chunks/07aotp7u8lhfi.js\"\n11:\"/_next/static/chunks/2-quxhi2vhrbb.js\"\n12:\"/_next/static/chunks/27or0ttz8qm30.js\"\n13:\"/_next/static/chunks/2c0q1glbiq-tw.js\"\n14:\"/_next/static/chunks/3bmwhk8sv_tws.js\"\n15:\"/_next/static/chunks/1xis4t0-zv0g4.js\"\n16:\"/_next/static/chunks/3m6mawoke-281.js\"\n17:I[538771,[\"$4\
+\n18:I[911895,[\"$4\
+\n19:I[21012,[\"$4\
+\n1a:I[7827,[\"$4\
+\n1b:I[747067,[\"$4\
+\n1c:\"/_next/static/chunks/3e8raqws9-d3h.js\"\n1d:\"/_next/static/chunks/33x0b7t5q4hoe.js\"\n1e:\"/_next/static/chunks/0y3wisb7q3ls8.js\"\n1f:\"/_next/static/chunks/3ht51033gykot.js\"\n20:I[588457,[\"$4\
+\n21:I[74091,[\"$4\
+\n22:I[37400,[\"$4\
+\n23:I[94713,[\"$4\
+\n24:I[947154,[\"$4\
+\n2a:\"ViewportBoundary\"\n2b:I[586375,[\"$4\
+\n2d:\"MetadataBoundary\"\n2e:I[586375,[\"$4\
+\n2f:\"$Sreact.suspense\"\n31:I[849704,[\"$4\
+\n33:I[185548,[\"$4\
+\n34:I[319783,[\"$4\
+\n35:I[901216,[\"$4\
+\n36:I[969570,[\"$4\
+\n5d:I[486366,[\"$4\
+\n5e:I[669238,[\"$4\
+\n61:\"TrustpilotProvider\"\n62:I[581171,[\"$4\
+\nb:I[869515,[\"$4\
+\nc:I[123296,[\"$4\
+\nd:I[726713,[\"$4\
+\ne:I[18839,[\"$4\
+\nf:I[648963,[\"$4\
+children":["If you are not satisfied with OrbitRemit's service for any reason on a specific transaction, we will refund your transfer fee for that transaction.
+null,{"children":"$$0 Transfer Fee:
+null,{"children":"$$30 off Promotional T&Cs - New customer who successfully registers an Account with us as a new customer using an OrbitRemit ambassador or partner unique referral link and makes their first money Transfer of more than $100 in their Local Currency within 30 days of signing up.
+null,{"children":"Fees and Exchange Rates
+null,{"children":"Transfer fees.
+null,{"children":"we reserve the right to retain the Fees charged for the Service (and we may charge you with those Fees if they have not yet been paid) unless the Transfer is cancelled because it was erroneously processed, not processed or delayed.
+null,{"children":"you can specify the amount of money you want to transfer (the exchange rate and fees will determine how much your recipient gets); or
+null,{"children":"you can specify the amount of money you want your recipient to receive (the exchange rate and fees will determine how much you have to transfer).
+null,{"links":"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links
+null,{\"children\":\"$$0 Transfer Fee: \
+null,{\"children\":\"$$30 off Promotional T\u0026Cs - New customer who successfully registers an Account with us as a new customer using an OrbitRemit ambassador or partner unique referral link and makes their first money Transfer of more than $100 in their Local Currency within 30 days of signing up.
+null,{\"children\":\"Fees and Exchange Rates\
+null,{\"children\":\"Transfer fees.
+null,{\"children\":\"we reserve the right to retain the Fees charged for the Service (and we may charge you with those Fees if they have not yet been paid) unless the Transfer is cancelled because it was erroneously processed, not processed or delayed.\
+null,{\"children\":\"you can specify the amount of money you want to transfer (the exchange rate and fees will determine how much your recipient gets); or\
+null,{\"children\":\"you can specify the amount of money you want your recipient to receive (the exchange rate and fees will determine how much you have to transfer).\
+null,{\"links\":\"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links\
+
+## https://www.orbitremit.com/legal/campaigns/promo-rates -> https://www.orbitremit.com/legal/campaigns/promo-rates HTTP 200 sha256 0100d5b1145ff722198a35deb1cc125cdb4c37abd5ff62a34f3f7582532bd970
+ 10:"/_next/static/chunks/07aotp7u8lhfi.js" 11:"/_next/static/chunks/2-quxhi2vhrbb.js" 12:"/_next/static/chunks/27or0ttz8qm30.js" 13:"/_next/static/chunks/2c0q1glbiq-tw.js" 14:"/_next/static/chunks/3bmwhk8sv_tws.js" 15:"/_next/static/chunks/1xis4t0-zv0g4.js" 16:"/_next/static/chunks/3m6mawoke-281.js" 17:I[538771,["$4
+ 18:I[911895,["$4
+ 19:I[21012,["$4
+ 1b:I[747067,["$4
+ 1c:I[588457,["$4
+ 1d:I[74091,["$4
+ 1e:I[37400,["$4
+ 1f:I[94713,["$4
+ 20:I[947154,["$4
+ 29:"ViewportBoundary" 2a:I[586375,["$4
+ 2c:"MetadataBoundary" 2d:I[586375,["$4
+ 2e:"$Sreact.suspense" 30:I[849704,["$4
+ 31:"/_next/static/chunks/3e8raqws9-d3h.js" 32:"/_next/static/chunks/33x0b7t5q4hoe.js" 33:"/_next/static/chunks/0y3wisb7q3ls8.js" 34:"/_next/static/chunks/3ht51033gykot.js" 35:I[581897,["$4
+ 36:I[185548,["$4
+ 37:I[969570,["$4
+ 38:I[319783,["$4
+ 39:I[901216,["$4
+ 44:I[586375,["$4
+ 45:null 47:I[37190,["$4
+ 46:I[263150,["$4
+ 48:I[486366,["$4
+ 49:I[669238,["$4
+ 4c:"TrustpilotProvider" 4d:I[581171,["$4
+ b:I[869515,["$4
+ c:I[123296,["$4
+ d:I[726713,["$4
+ f:I[648963,["$4
+) 1:"$Sreact.fragment" 4:"/_next/static/chunks/3wl4d4obcln6p.js" 5:"/_next/static/chunks/0qbbx3caljrdv.js" 6:"/_next/static/chunks/1ytcn7dfav5jj.js" 7:"/_next/static/chunks/270mbjv7a8x_u.js" 8:"/_next/static/chunks/29epegjv1u2gm.js" 9:"/_next/static/chunks/35jt13pcmyr40.js" a:I[83573,["$4
+) self.__next_f.push([1,"31:\"/_next/static/chunks/3e8raqws9-d3h.js\"\n32:\"/_next/static/chunks/33x0b7t5q4hoe.js\"\n33:\"/_next/static/chunks/0y3wisb7q3ls8.js\"\n34:\"/_next/static/chunks/3ht51033gykot.js\"\n35:I[581897,[\"$4\
+) self.__next_f.push([1,"44:I[586375,[\"$4\
+) self.__next_f.push([1,"46:I[263150,[\"$4\
+) self.__next_f.push([1,"47:I[37190,[\"$4\
+For any Qualifying Transfer that exceeds the Promo Rate Cap of $500 AUD/NZD, the portion above $500 AUD/NZD will be converted at OrbitRemit's standard exchange rate applicable at the time of your transaction.
+The Effective Rate will be the blended average of the Promo Rate (applied to the first $500 AUD/NZD) and the Standard Rate (applied to the remaining amount) at the time of the transfer.
+The Effective Rate will be the blended average of the Promo Rate (applied to the first $500 AUD/NZD) and the Standard Rate (applied to the remaining amount) at the time of the transfer.\
+\"p\":false,\"v\":\"$26\
+\n10:\"/_next/static/chunks/07aotp7u8lhfi.js\"\n11:\"/_next/static/chunks/2-quxhi2vhrbb.js\"\n12:\"/_next/static/chunks/27or0ttz8qm30.js\"\n13:\"/_next/static/chunks/2c0q1glbiq-tw.js\"\n14:\"/_next/static/chunks/3bmwhk8sv_tws.js\"\n15:\"/_next/static/chunks/1xis4t0-zv0g4.js\"\n16:\"/_next/static/chunks/3m6mawoke-281.js\"\n17:I[538771,[\"$4\
+\n18:I[911895,[\"$4\
+\n19:I[21012,[\"$4\
+\n1a:I[7827,[\"$4\
+\n1b:I[747067,[\"$4\
+\n1c:I[588457,[\"$4\
+\n1d:I[74091,[\"$4\
+\n1e:I[37400,[\"$4\
+\n1f:I[94713,[\"$4\
+\n20:I[947154,[\"$4\
+\n29:\"ViewportBoundary\"\n2a:I[586375,[\"$4\
+\n2c:\"MetadataBoundary\"\n2d:I[586375,[\"$4\
+\n2e:\"$Sreact.suspense\"\n30:I[849704,[\"$4\
+\n36:I[185548,[\"$4\
+\n37:I[969570,[\"$4\
+\n38:I[319783,[\"$4\
+\n39:I[901216,[\"$4\
+\n48:I[486366,[\"$4\
+\n49:I[669238,[\"$4\
+\n4c:\"TrustpilotProvider\"\n4d:I[581171,[\"$4\
+\nb:I[869515,[\"$4\
+\nc:I[123296,[\"$4\
+\nd:I[726713,[\"$4\
+\ne:I[18839,[\"$4\
+\nf:I[648963,[\"$4\
+null,{"children":"For any Qualifying Transfer that exceeds the Promo Rate Cap of $500 AUD/NZD, the portion above $500 AUD/NZD will be converted at OrbitRemit's standard exchange rate applicable at the time of your transaction.
+null,{"links":"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links
+null,{\"children\":\"For any Qualifying Transfer that exceeds the Promo Rate Cap of $500 AUD/NZD, the portion above $500 AUD/NZD will be converted at OrbitRemit's standard exchange rate applicable at the time of your transaction.
+null,{\"links\":\"$3:0:1:d:r:props:children:1:props:children:props:children:1:props:notFound:0:props:children:props:children:2:props:children:0:props:children:props:links\
+p":false,"v":"$26
+
+## https://support.orbitremit.com/hc/en-us -> https://support.orbitremit.com/hc/en-us HTTP 403 sha256 e4f9ed689a93d42b340173a7d375b01753b2444e5ec5dec0d774cb622a53db19

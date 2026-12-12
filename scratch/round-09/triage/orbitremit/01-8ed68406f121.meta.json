@@ -1,0 +1,33 @@
+{
+ "url": "https://www.orbitremit.com/fees",
+ "final_url": "https://www.orbitremit.com/fees",
+ "status": 404,
+ "headers": {
+  "date": "Thu, 10 Dec 2026 21:03:37 GMT",
+  "content-type": "text/html; charset=utf-8",
+  "transfer-encoding": "chunked",
+  "connection": "keep-alive",
+  "cache-control": "s-maxage=300, stale-while-revalidate=31535700",
+  "strict-transport-security": "max-age=31536000",
+  "link": "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\"; title=\"LLM-readable site index\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\"; title=\"OrbitRemit agent capabilities\"",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+  "x-nextjs-cache": "MISS",
+  "x-nextjs-prerender": "1",
+  "x-nextjs-stale-time": "300",
+  "via": "1.1 google",
+  "cf-cache-status": "DYNAMIC",
+  "expect-ct": "max-age=86400, enforce",
+  "referrer-policy": "same-origin",
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "SAMEORIGIN",
+  "x-xss-protection": "1; mode=block",
+  "permissions-policy": "microphone=(), display-capture=()",
+  "content-encoding": "gzip",
+  "server": "cloudflare",
+  "cf-ray": "a67f327f4ee9866f-SYD",
+  "alt-svc": "h3=\":443\"; ma=86400"
+ },
+ "sha256": "8ed68406f121fb0ca80dd2599d52cd092f9d438b77a9a98bf93427cabf2f63d2",
+ "fetched_at": "2026-12-10T21:03:33.611843+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

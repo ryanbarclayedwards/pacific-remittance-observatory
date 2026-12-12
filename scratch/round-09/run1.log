@@ -1,0 +1,2 @@
+collect.store: migrated store/observations/2026-12.csv header to add ['fee_statement', 'fee_statement_source_url', 'fee_statement_raw_payload_sha256', 'fee_statement_raw_payload_path'] (schema grew; no existing row's value changed, only new trailing columns added as null)
+collect.run: 30 observation(s), 0 not 'observed'
