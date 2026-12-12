@@ -1,0 +1,137 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 149881738601,
+      "run_id": 48755492469,
+      "workflow_name": "collect",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/ryanbarclayedwards/pacific-remittance-observatory/actions/runs/48755492469",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUU0dPM8AAAAi5aXVaQ",
+      "head_sha": "9ccb16068aba7de274b3cf5ee417ac4111fa0873",
+      "url": "https://api.github.com/repos/ryanbarclayedwards/pacific-remittance-observatory/actions/jobs/149881738601",
+      "html_url": "https://github.com/ryanbarclayedwards/pacific-remittance-observatory/actions/runs/48755492469/job/149881738601",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T09:35:19Z",
+      "started_at": "2026-12-11T09:35:22Z",
+      "completed_at": "2026-12-11T09:36:28Z",
+      "name": "collect",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T09:35:23Z",
+          "completed_at": "2026-12-11T09:35:23Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T09:35:23Z",
+          "completed_at": "2026-12-11T09:35:24Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T09:35:24Z",
+          "completed_at": "2026-12-11T09:35:26Z"
+        },
+        {
+          "name": "Run pip install -r requirements.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T09:35:26Z",
+          "completed_at": "2026-12-11T09:35:35Z"
+        },
+        {
+          "name": "Tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T09:35:35Z",
+          "completed_at": "2026-12-11T09:35:40Z"
+        },
+        {
+          "name": "Snapshot store row counts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T09:35:40Z",
+          "completed_at": "2026-12-11T09:35:41Z"
+        },
+        {
+          "name": "Collect",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T09:35:41Z",
+          "completed_at": "2026-12-11T09:36:19Z"
+        },
+        {
+          "name": "Validate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T09:36:19Z",
+          "completed_at": "2026-12-11T09:36:22Z"
+        },
+        {
+          "name": "Commit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T09:36:22Z",
+          "completed_at": "2026-12-11T09:36:24Z"
+        },
+        {
+          "name": "Health gate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T09:36:24Z",
+          "completed_at": "2026-12-11T09:36:26Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-11T09:36:26Z",
+          "completed_at": "2026-12-11T09:36:26Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-11T09:36:26Z",
+          "completed_at": "2026-12-11T09:36:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T09:36:26Z",
+          "completed_at": "2026-12-11T09:36:26Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/ryanbarclayedwards/pacific-remittance-observatory/check-runs/149881738601",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000099,
+      "runner_name": "GitHub Actions 1000000099",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

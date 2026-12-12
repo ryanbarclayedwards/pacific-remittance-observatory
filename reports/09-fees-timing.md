@@ -218,12 +218,23 @@ bank transfer or PayID; every benchmark matched by time, same day, not carried f
 | NZD→TOP (NRBT, same day) | 2.92% | 5.23% | 7.08% | 7.31% |
 | AUD→FJD (RBF, same day) | 0.35% | 1.44% | 2.32% | — |
 
-The Tonga figures are about 1.2 to 1.4 points lower than in §3.3's local run. **Most of
-that is the benchmark, not OrbitRemit.** The local run matched NRBT's 10 December rate
-(one day old). This run matched the 11 December rate, which is about 0.7% lower in TOP per
-NZD (1.334757 vs 1.344086). OrbitRemit also paid about 0.7% more TOP (NZ$500: T$647.88 vs
-T$643.18). One day's movement is not a trend. Evidence:
-`scratch/round-09/scenarios-sched-20261211.csv`.
+The Tonga figures are 1.14–1.37 points lower than in §3.3's local run. The local run
+matched NRBT's 10 December rate (one day old); this run matched the 11 December rate, 0.87%
+lower in TOP per AUD and 0.69% lower in TOP per NZD. Re-pricing this run's quotes against the
+10 December rate splits the change. **The benchmark day accounts for 0.81–0.85 points on
+AUD→TOP and 0.64–0.67 on NZD→TOP. OrbitRemit's own rate accounts for 0.33–0.35 and
+0.67–0.70.** So on AUD→TOP most of the fall is the benchmark, and on NZD→TOP about half.
+The benchmark-day part alone is larger than Round 4's 0.44-point gap between benchmark
+sources. On your instruction this is recorded in METHODOLOGY §2.3 (v0.13), CLAIMS I9 and
+on the Over time page. One day's movement is not a trend. Evidence:
+`scratch/round-09/scenarios-sched-20261211.csv`,
+`scratch/round-09/benchmark-day-decomposition.txt`.
+
+**The health gate alerted as designed.** It opened issue **#3**, "[collector] bnz: error",
+at 2026-12-11T09:36:25Z, and the job stayed green (a single connector error does not turn the
+run red). Every step of job `collect` succeeded. Evidence: the issue list and the run's job
+steps, fetched unauthenticated on 2026-12-12 and saved with headers and sha256 under
+`scratch/round-09/alerting/`. I missed this in the first version of this section.
 
 **BNZ: one failure, not yet a pattern.** BNZ's only earlier rows are from Round 8's local
 run (10 December 12:02 UTC, from this machine), so this was its first run from a GitHub
