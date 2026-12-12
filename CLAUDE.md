@@ -1,7 +1,8 @@
 # CLAUDE.md — Pacific Remittance Observatory
 
-**v2.1 — 10 December 2026** (v2: 9 September 2026; v2.1 re-attributes the project as a personal
-project and records the Quarto site as the front end). Read in full before any task. This overrides general helpfulness.
+**v2.2 — 12 December 2026** (v2: 9 September 2026; v2.1, 10 December 2026, re-attributes the
+project as a personal project and records the Quarto site as the front end; v2.2 adds §4's
+standing approval to push). Read in full before any task. This overrides general helpfulness.
 
 **Project:** an open, append-only database of remittance prices for Australia and New Zealand →
 Pacific corridors, collected automatically from public sources.
@@ -202,6 +203,18 @@ contract, from receiving-country central bank pages.
   expand corridor, amount or provider coverage while anything existing is red.
 - **Prefer boring.** Requests over Playwright. A parsed table over a headless browser. Fewer
   moving parts survive unattended; clever ones do not.
+- **Pushing to `main` — standing approval, maintainer decision 2026-12-12 (`reports/09-fees-timing.md`).**
+  Committed work may be pushed to `main` without asking only when **all** of these hold:
+  1. the full test suite passes (on Python 3.12, checking pytest's own exit status);
+  2. `python -m normalise.validate --strict` passes;
+  3. the commit only touches files and folders that already exist in the repository's
+     structure: no new top-level folder, and no new file type under `archive/` or `scratch/`;
+  4. nothing under `.github/workflows/`, `LICENSE`, `CITATION.cff` or the schema version
+     changes.
+
+  Anything outside those conditions: ask first, and run `docs/PRE-PUBLICATION-CHECK.md`.
+  This approval covers pushing only. It does not override "plan first", §1.8, or merging a
+  pull request.
 
 ### 4.1 The repair loop — this is the load-bearing part
 
