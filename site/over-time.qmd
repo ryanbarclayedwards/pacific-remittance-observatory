@@ -155,6 +155,13 @@ the latest benchmark rate published at or before the moment it was collected. Ho
 are quotes compared with an earlier day's rate, because the bank had not yet published one
 for the quote's own day (including weekends and holidays).
 
+**A change in cost from one day to the next is not necessarily a change in the provider's
+price.** The benchmark moves too. On 10–11 December 2026, the move from one day's NRBT rate to
+the next alone shifted OrbitRemit's cost to Tonga by 0.64–0.85 percentage points. That is more
+than the 0.44-point average gap between two different benchmarks (Methodology §2.3). To see
+whether the provider changed its price, compare the amount received for the same amount sent,
+and check the benchmark date shown on each point.
+
 ```{ojs}
 costNote = {
   const why = d3.rollups(auto, v => {
