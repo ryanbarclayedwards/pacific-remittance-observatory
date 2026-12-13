@@ -117,23 +117,12 @@ CONNECTORS: dict[str, dict] = {
             "provider_name_raw": "OrbitRemit",
         },
     },
-    "bnz": {
-        "module": "collect.bnz.connector",
-        "provider_slug": "bnz",
-        "error_row": {
-            "source_url": "https://www.bnz.co.nz/personal-banking/international/exchange-rates",
-            "connector_version": "0.1.0",
-            "methodology_version": "0.9",
-            "collection_method": "published_tariff",
-            "origin_country_iso3": "NZL",
-            "origin_currency": "NZD",
-            "destination_country_iso3": "TON",
-            "destination_currency": "TOP",
-            "amount_sent": 200.0,
-            "provider_id": "bnz",
-            "provider_name_raw": "BNZ",
-        },
-    },
+    # "bnz" (NZD->TOP, Tier 1 published_tariff, Round 8) was removed 2026-12-13: reclassified
+    # to Tier 3, unobservable -- unreachable from cloud infrastructure (GitHub Actions), three
+    # consecutive ReadTimeouts on 11-13 Dec 2026, issue #3; reachable from a residential
+    # connection on 10 Dec 2026 (PROVIDERS.md, scratch/round-09/plan-bnz-tier3.md). Its code,
+    # fixtures and golden tests are kept for the quarterly re-check and manual collection.
+    # Do not re-add it from another network: that would be a way round a block (CLAUDE.md 1.5).
 }
 
 

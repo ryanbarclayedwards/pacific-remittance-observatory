@@ -247,6 +247,19 @@ raise the timeout, add retries or change anything else before a second failure (
 **Today's run (12 December UTC) has not happened yet.** At 00:45 UTC on 12 December the
 latest `collect.yml` run was still `48755492469`. This report covers runs up to that point.
 
+**Addendum, 2026-12-13: BNZ reclassified to Tier 3.** The next two scheduled runs failed the
+same way: `48960723802` (12 December, 10:00 UTC) and `49084062107` (13 December, 07:52 UTC).
+Both were ReadTimeouts on the exchange-rates page, so that is three failures in a row, and
+issue #3. Nothing was retried, no timeout was raised, and collection was not moved to another
+network. The maintainer approved reclassification on 2026-12-13 as *unreachable from cloud
+infrastructure (GitHub Actions); reachable from a residential connection on 10 Dec 2026*,
+with BNZ kept as a candidate for occasional manual collection (`manual_audit`). `bnz` is
+removed from `collect/run.py`'s registry; its code and golden tests stay. BNZ was the only
+bank collected automatically, so this is one data point that banks may be unobservable from a
+cloud collector, not a measured pattern (PROVIDERS.md, "Banks from a cloud collector"; CLAIMS
+I10). Plan and evidence: `scratch/round-09/plan-bnz-tier3.md`,
+`scratch/round-09/alerting/bnz-watch.md`.
+
 ### 3.5 Site
 
 - **Latest prices** has a new section, "OrbitRemit's fee". It shows each country page's
