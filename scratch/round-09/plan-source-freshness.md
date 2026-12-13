@@ -1,4 +1,7 @@
-# Plan: source-freshness check for benchmarks (awaiting maintainer approval)
+# Plan: source-freshness check for benchmarks
+
+**Status: APPROVED by the maintainer 2026-12-13 and built** (`collect/report_failures.py`,
+`tests/test_report_failures.py`). Holiday false alarms accepted (see below).
 
 Requested 2026-12-13. The current staleness gate only asks whether we collected an observed row
 in the last 3 days. It does not ask whether the source moved. A stuck page, or a connector
@@ -20,8 +23,9 @@ reading a static block, would pass it indefinitely.
     to the same four decimals.
   - Business days are Monday to Friday with no holiday calendar. Christmas, Boxing Day and New
     Year will produce a false alarm in a short-week year. One issue, deduplicated by title,
-    seemed a cheaper failure than maintaining two public-holiday calendars. Tell me if you
-    disagree.
+    seemed a cheaper failure than maintaining two public-holiday calendars. **Maintainer
+    decision 2026-12-13: accepted.** Expect a possible alert around 25-28 December and
+    1 January; check the archived payload's published date and close it.
 - **Effect:** opens an issue (`[collector] <cid>: source values unchanged for 3+ business
   days`). It does **not** turn the run red, matching how an honest error row is treated. The
   body lists the dates, the published date the source states (`provider_quote_timestamp`), the

@@ -19,9 +19,17 @@ Conditions, and what each does:
 | the run appended zero rows                            | yes   | yes     |
 | an active connector's newest `observed` row > 3 days  | yes   | yes     |
 | a workflow step (tests, collect, validate) failed     | yes   | yes     |
+| a benchmark's values unchanged for 3+ business days   | yes   | no      |
 
 A connector's honest error row is the system working, so it alerts without turning the run
-red; three days of it trips the staleness check, which does. Issues are deduplicated by
+red; three days of it trips the staleness check, which does.
+
+The staleness check asks whether we *collected*; the source-freshness check (added 2026-12-13,
+scratch/round-09/plan-source-freshness.md) asks whether the *source moved*. For each benchmark
+connector (`benchmarks.*`) it takes the last observed `provider_fx_rate` per origin currency on
+each UTC collection date, keeps Monday to Friday only, and alerts if the three most recent such
+days are identical for every origin currency. There is no holiday calendar, by maintainer
+decision: Christmas, Boxing Day and New Year can raise a false alarm, which costs one issue. Issues are deduplicated by
 title: an open issue with the same title gets a comment instead of a duplicate. GitHub emails
 the repository owner on new issues -- that email is the alert.
 
@@ -46,6 +54,8 @@ from collect.run import CONNECTORS
 REPO_ROOT = Path(__file__).resolve().parent.parent
 STORE_DIR = REPO_ROOT / "store" / "observations"
 STALE_AFTER = timedelta(days=3)
+UNCHANGED_BUSINESS_DAYS = 3
+BENCHMARK_PREFIX = "benchmarks."
 TITLE_PREFIX = "[collector]"
 
 
@@ -151,6 +161,65 @@ def evaluate(
                 f"Connector `{cid}`: {age}. Threshold: {STALE_AFTER.days} days.",
                 red=True,
             ))
+
+    alerts.extend(_unchanged_benchmarks(store_dir, connectors, title_prefix))
+    return alerts
+
+
+def _unchanged_benchmarks(store_dir: Path, connectors: list[str], title_prefix: str) -> list[Alert]:
+    """Source-freshness: a benchmark whose values have not moved for 3+ business days."""
+    wanted = [c for c in connectors if c.startswith(BENCHMARK_PREFIX)]
+    if not wanted:
+        return []
+    cols = ["connector_id", "availability_status", "collected_at", "origin_currency",
+            "provider_fx_rate", "provider_quote_timestamp", "raw_payload_path"]
+    frames = []
+    for p in sorted(store_dir.glob("*.csv")):
+        df = _read(p)
+        if df.empty or not {"origin_currency", "provider_fx_rate"} <= set(df.columns):
+            continue
+        df = df[df["connector_id"].isin(wanted) & (df["availability_status"] == "observed")]
+        frames.append(df.reindex(columns=cols))
+    if not frames:
+        return []
+    obs = pd.concat(frames, ignore_index=True)
+    obs["t"] = pd.to_datetime(obs["collected_at"], utc=True, format="ISO8601")
+    obs["day"] = obs["t"].dt.date
+    obs = obs[obs["t"].dt.day_of_week < 5].sort_values("t")
+
+    alerts = []
+    for cid, mine in obs.groupby("connector_id"):
+        # last value per (business day, origin currency); the store is append-only, so "last"
+        # is the most recent collection that day
+        last = mine.groupby(["day", "origin_currency"]).tail(1)
+        days = sorted(last["day"].unique())[-UNCHANGED_BUSINESS_DAYS:]
+        if len(days) < UNCHANGED_BUSINESS_DAYS:
+            continue
+        recent = last[last["day"].isin(days)]
+        # every origin currency present on all three days, each with one distinct value
+        # (compared as stored text: identical means byte-identical in the store)
+        groups = list(recent.groupby("origin_currency"))
+        stuck = bool(groups) and all(
+            len(g) == UNCHANGED_BUSINESS_DAYS and g["provider_fx_rate"].nunique() == 1
+            for _, g in groups
+        )
+        if not stuck:
+            continue
+        lines = "\n".join(
+            f"- {r.day} ({r.collected_at}) {r.origin_currency}: {r.provider_fx_rate}; source date "
+            f"{r.provider_quote_timestamp}; artefact `{r.raw_payload_path}`"
+            for r in recent.sort_values(["day", "origin_currency"]).itertuples()
+        )
+        alerts.append(Alert(
+            f"{title_prefix} {cid}: source values unchanged for {UNCHANGED_BUSINESS_DAYS}+ business days",
+            f"Benchmark `{cid}` gave identical values for every origin currency on its last "
+            f"{UNCHANGED_BUSINESS_DAYS} business-day collections (Monday to Friday, UTC dates):\n\n"
+            f"{lines}\n\nIf the source date has not advanced, the page itself may be stuck; if it has "
+            "advanced but the values have not, the connector may be reading a static element. Check "
+            "the archived payloads before changing anything. A public holiday (no holiday calendar "
+            "is kept) can also cause this.",
+            red=False,
+        ))
     return alerts
 
 

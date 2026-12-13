@@ -106,3 +106,60 @@ def test_open_issues_without_token_is_red_not_silent(tmp_path, monkeypatch):
     before.write_text("{}")
     assert rf.main(["check", "--before", str(before), "--store-dir", str(store),
                     "--now", NOW.isoformat(), "--open-issues"]) == 1
+
+
+# --- source-freshness: a benchmark whose values have not moved (2026-12-13) -----------------
+# 2026-12-09 Wed, 10 Thu, 11 Fri, 12 Sat, 13 Sun, 14 Mon.
+
+UNCHANGED = "[collector] benchmarks.rbf: source values unchanged for 3+ business days"
+
+
+def _bm(cid, day, cur, rate):
+    return {"connector_id": cid, "availability_status": "observed",
+            "collected_at": f"2026-12-{day:02d}T10:00:00+00:00", "origin_currency": cur,
+            "provider_fx_rate": rate, "provider_quote_timestamp": f"2026-12-{day:02d}T00:00:00+00:00",
+            "status_detail": "detail", "raw_payload_path": "archive/x.json.gz"}
+
+
+def _freshness(tmp_path, rows, cids=("benchmarks.rbf",)):
+    store = tmp_path / "s"
+    _write(store, "2026-12.csv", rows)
+    return [a for a in rf.evaluate(store, {}, connectors=list(cids), steps=OK_STEPS,
+                                   now=datetime(2026, 12, 14, 12, 0, tzinfo=timezone.utc))
+            if "unchanged" in a.title]
+
+
+def test_moving_benchmark_has_no_freshness_alert(tmp_path):
+    rows = [_bm("benchmarks.rbf", d, c, r) for d, rs in [(9, "1.50"), (10, "1.51"), (11, "1.52")]
+            for c, r in [("AUD", rs), ("NZD", rs + "9")]]
+    assert _freshness(tmp_path, rows) == []
+
+
+def test_identical_three_business_days_opens_issue_not_red(tmp_path):
+    rows = [_bm("benchmarks.rbf", d, c, r) for d in (9, 10, 11) for c, r in [("AUD", "1.5"), ("NZD", "1.2")]]
+    alerts = _freshness(tmp_path, rows)
+    assert [(a.title, a.red) for a in alerts] == [(UNCHANGED, False)]
+
+
+def test_weekend_repeat_is_only_two_business_days(tmp_path):
+    """The RBF pattern seen 11-14 Dec: Fri's rate repeated Sat and Sun, a new rate is not
+    required for the weekend. Thu moved, so Thu/Fri/Mon are not all identical."""
+    rows = [_bm("benchmarks.rbf", 10, c, "1.4") for c in ("AUD", "NZD")]
+    rows += [_bm("benchmarks.rbf", d, c, "1.5") for d in (11, 12, 13, 14) for c in ("AUD", "NZD")]
+    assert _freshness(tmp_path, rows) == []
+
+
+def test_one_currency_moving_is_enough(tmp_path):
+    rows = [_bm("benchmarks.rbf", d, "AUD", "1.5") for d in (9, 10, 11)]
+    rows += [_bm("benchmarks.rbf", d, "NZD", r) for d, r in [(9, "1.2"), (10, "1.21"), (11, "1.22")]]
+    assert _freshness(tmp_path, rows) == []
+
+
+def test_provider_connectors_are_not_freshness_checked(tmp_path):
+    rows = [_bm("orbitremit", d, "AUD", "1.5") for d in (9, 10, 11)]
+    assert _freshness(tmp_path, rows, cids=("orbitremit",)) == []
+
+
+def test_fewer_than_three_business_days_has_no_freshness_alert(tmp_path):
+    rows = [_bm("benchmarks.rbf", d, c, "1.5") for d in (10, 11) for c in ("AUD", "NZD")]
+    assert _freshness(tmp_path, rows) == []
