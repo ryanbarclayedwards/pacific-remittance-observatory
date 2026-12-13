@@ -6,7 +6,7 @@ page-layout: full
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout} from "./common.js"
+import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, isActiveIn, RETIRED, RETIRED_FALLBACK} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -23,7 +23,12 @@ is the headline: it is what the recipient actually gets for the amount sent. Pri
 ```{ojs}
 //| output: false
 rows = loadStore(f => f.slice(0, 7) >= AUTOMATED_START)
-providerRows = rows.filter(isProviderRow)
+allProviderRows = rows.filter(isProviderRow)
+active = isActiveIn(manifest)
+// Live tables show only connectors still in the collector's registry. A retired connector's
+// rows are listed separately below the live table, never as a current price.
+providerRows = allProviderRows.filter(active)
+retiredRows = allProviderRows.filter(d => !active(d))
 builtAt = new Date(manifest.built_at)
 ageDays = ts => Math.floor((builtAt - new Date(ts)) / 86400000)
 METHOD = ({
@@ -36,11 +41,14 @@ promo = d => d.rate_is_promotional === "" ? "Not recorded"
   : /^true$/i.test(d.rate_is_promotional) ? "Yes: promotional rate" : "No"
 groupKey = d => [d.provider_id, d.origin_currency, d.destination_currency, d.amount_sent,
                  d.option_id || d.option_name_raw || "", d.collection_method].join("|")
-latestObserved = Array.from(
-  d3.rollup(providerRows.filter(d => d.availability_status === "observed"), v => d3.greatest(v, d => d.collected_at), groupKey).values()
+latestOf = arr => Array.from(
+  d3.rollup(arr.filter(d => d.availability_status === "observed"), v => d3.greatest(v, d => d.collected_at), groupKey).values()
 ).sort((a, b) => d3.ascending(a.provider_name_raw, b.provider_name_raw)
   || d3.ascending(a.origin_currency + a.destination_currency, b.origin_currency + b.destination_currency)
   || d3.ascending(num(a.amount_sent), num(b.amount_sent)))
+latestObserved = latestOf(providerRows)
+retiredLatest = latestOf(retiredRows)
+fmtDay = s => d3.utcFormat("%-d %B %Y")(new Date(s))
 // One line per connector (a provider can have several corridors), in name then corridor order.
 latestAttempt = Array.from(d3.rollup(providerRows, v => d3.greatest(v, d => d.collected_at), d => d.connector_id).values())
   .sort((a, b) => d3.ascending(a.provider_name_raw, b.provider_name_raw) || d3.ascending(a.origin_currency + a.destination_currency, b.origin_currency + b.destination_currency))
@@ -103,6 +111,26 @@ bank's published exchange rate and fee schedule, and is not a live quote. A fee 
 a low cost: the bank's margin is in its exchange rate, which total cost captures.
 :::
 
+```{ojs}
+retiredLatest.length === 0 ? html`` : html`<h2>No longer collected automatically</h2>
+<p class="status-note">These prices are <strong>not current</strong> and are not comparable with the
+live table above. They remain in the data and on <a href="over-time.qmd">Over time</a> as dated points.</p>
+${Array.from(d3.group(retiredLatest, d => d.connector_id)).map(([cid, rs]) => {
+  const r = RETIRED[cid] ?? RETIRED_FALLBACK
+  const d0 = rs[0]
+  const last = d3.max(rs, d => d.collected_at)
+  return html`<h3>${d0.provider_name_raw}, ${place(d0.origin_currency)} → ${place(d0.destination_currency)}: last collected ${fmtDay(last)}</h3>
+  <p class="status-note">${r.since ? `Not collected automatically since ${r.since}. ` : ""}${r.why}</p>
+  <table class="obs-table table table-sm"><thead><tr><th>Amount sent</th><th>Amount received</th><th>Fee</th>
+    <th>Total cost (cost_pct)</th><th>Collection method</th><th>Collected at</th></tr></thead>
+  <tbody>${rs.map(d => html`<tr><td class="num">${fmtNum(num(d.amount_sent))} ${d.origin_currency}</td>
+    <td class="num">${fmtNum(num(d.amount_received))} ${d.destination_currency}</td>
+    <td>${d.fee !== "" ? `${fmtNum(num(d.fee))} ${d.fee_currency}` : html`<span class="status-note">Not stated by source</span>`}</td>
+    <td>${costCell(d)}</td><td>${METHOD[d.collection_method] ?? d.collection_method}</td>
+    <td>${fmtTs(d.collected_at)}<br><span class="status-note">${ageDays(d.collected_at)} days old at build time</span></td></tr>`)}</tbody></table>`
+})}`
+```
+
 ## OrbitRemit's fee {#orbitremits-fee}
 
 OrbitRemit's exchange-rate page states no fee. Its country pages do, and the collector archives
@@ -139,8 +167,7 @@ rate to pair the fee with.
 **One labelled scenario is shown instead: a new customer's first transfer**, paid by bank
 transfer or PayID. It uses the rate exactly as published and a fee of zero, on OrbitRemit's own
 archived statement. It is a promotional price that a customer gets once. It is not OrbitRemit's
-usual price, and it is shown beside BNZ (a reconstructed bank price, fee included) for context,
-not as a ranking.
+usual price, and it is not a ranking.
 
 ```{ojs}
 //| output: false
@@ -159,7 +186,6 @@ scenLatest.length === 0
       const [o, dst] = k.split("|")
       const sc = scenLatest.filter(d => d.origin_currency === o && d.destination_currency === dst)
         .sort((a, b) => d3.ascending(num(a.amount_sent), num(b.amount_sent)))
-      const bnz = latestObserved.filter(d => d.provider_id === "bnz" && d.origin_currency === o && d.destination_currency === dst)
       return html`<h3>${place(o)} → ${place(dst)}</h3>
       <table class="obs-table table table-sm"><thead><tr><th>Price</th><th>Amount sent</th><th class="headline">Amount received</th>
         <th>Fee</th><th>Total cost (cost_pct)</th><th>Basis</th><th>Collected at</th></tr></thead><tbody>
@@ -167,10 +193,6 @@ scenLatest.length === 0
         <td class="num">${fmtNum(num(d.amount_sent))} ${o}</td><td class="num headline">${fmtNum(num(d.amount_received))} ${dst}</td>
         <td>0 <span class="status-note">(first transfer only)</span></td><td>${scenCost(d)}</td>
         <td><span class="status-note">${d.rate_basis === "promotional" ? "Promotional rate on the whole amount" : "Blend: promotional rate on the first $500, standard rate on the rest"}</span></td>
-        <td>${fmtTs(d.collected_at)}</td></tr>`)}
-      ${bnz.map(d => html`<tr><td>BNZ<br><span class="status-note">Reconstructed from published rates and fees; not a live quote</span></td>
-        <td class="num">${fmtNum(num(d.amount_sent))} ${o}</td><td class="num headline">${fmtNum(num(d.amount_received))} ${dst}</td>
-        <td>${fmtNum(num(d.fee))} ${d.fee_currency}</td><td>${costCell(d)}</td><td><span class="status-note">Any customer</span></td>
         <td>${fmtTs(d.collected_at)}</td></tr>`)}
       </tbody></table>`
     })}`

@@ -5,7 +5,7 @@ toc: true
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START, collectingNow, corridorLabel} from "./common.js"
+import {load, num, fmtTs, fmtNum, AUTOMATED_START, collectingNow, corridorLabel, isActiveIn} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -30,7 +30,7 @@ into one of three tiers (Methodology §3 and the register below):
 //| output: false
 recentRows = loadStore(f => f.slice(0, 7) >= AUTOMATED_START)
 coverageNow = {
-  const now = collectingNow(recentRows)
+  const now = collectingNow(recentRows, isActiveIn(common.manifest))
   const byProvider = d3.groups(now.providers, d => d.provider_name_raw)
   const list = byProvider.map(([n, v]) => `${n} (${v.map(corridorLabel).join(", ")})`)
   const banks = now.benchmarks.map(d => d.provider_name_raw)

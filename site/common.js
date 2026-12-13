@@ -39,8 +39,22 @@ export const CURRENCY_NAME = ({TOP: "Tongan pa'anga", FJD: "Fijian dollars", WST
 export const place = c => PLACE[c] ?? c
 export const corridorLabel = d => `${place(d.origin_currency)} → ${place(d.destination_currency)}`
 
-// What is being collected now: provider x corridor with an observed row in the newest month of data.
-export function collectingNow(rows) {
+// Connectors in the collector's registry at build time (site/prep.sh reads collect/run.py).
+// A connector with stored rows but not in the registry is no longer collected automatically:
+// its rows stay in the data and on Over time, but are never shown as a current price.
+export const isActiveIn = manifest => d =>
+  !manifest.active_connectors || manifest.active_connectors.includes(d.connector_id)
+
+// Why a connector left the registry: one line each, shown on Latest prices. A retired connector
+// missing here still moves out of the live tables; it is shown with the fallback line.
+export const RETIRED = ({
+  bnz: {since: "13 December 2026", why: "Reclassified Tier 3: its page timed out on every attempt from the collector's cloud host (GitHub Actions), though it loaded from a residential connection on 10 December 2026. It is not collected from anywhere else, because that could be a way round a block."},
+})
+export const RETIRED_FALLBACK = {since: null, why: "No longer in the collector's registry."}
+
+// What is being collected now: provider x corridor with an observed row in the newest month of
+// data, from a connector still in the registry (pass isActiveIn(manifest) as `active`).
+export function collectingNow(rows, active = () => true) {
   const obs = rows.filter(d => d.availability_status === "observed")
   const last = obs.reduce((m, d) => d.collected_at > m ? d.collected_at : m, "")
   const cutoff = new Date(new Date(last) - 31 * 864e5).toISOString()
@@ -48,7 +62,7 @@ export function collectingNow(rows) {
   const key = d => `${d.provider_name_raw}|${d.origin_currency}|${d.destination_currency}`
   const uniq = (arr) => Array.from(new Map(arr.map(d => [key(d), d])).values())
   return {
-    providers: uniq(recent.filter(isProviderRow)),
+    providers: uniq(recent.filter(d => isProviderRow(d) && active(d))),
     benchmarks: Array.from(new Map(recent.filter(isBenchmark).map(d => [d.provider_id, d])).values()),
   }
 }

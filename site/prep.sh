@@ -22,14 +22,25 @@ from datetime import datetime, timezone
 from pathlib import Path
 out, root = Path(sys.argv[1]), Path(sys.argv[2])
 files = sorted(p.name for p in (out / "store").glob("*.csv"))
+# The collector's active connectors, read from collect/run.py's CONNECTORS literal without
+# importing it (the site build needs no collector dependencies). A connector with rows in the
+# store but not in this list is no longer collected automatically (e.g. BNZ, Tier 3 2026-12-13).
+import ast
+tree = ast.parse((root / "collect" / "run.py").read_text())
+active = next(
+    [k.value for k in node.value.keys]
+    for node in tree.body
+    if isinstance(node, ast.AnnAssign) and getattr(node.target, "id", None) == "CONNECTORS"
+)
 try:
     commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
 except Exception:
     commit = None
 (out / "manifest.json").write_text(json.dumps({
     "store_files": files,
+    "active_connectors": active,
     "commit": commit,
     "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
 }, indent=1))
-print(f"prep.sh: {len(files)} store files, commit {commit}")
+print(f"prep.sh: {len(files)} store files, {len(active)} active connectors, commit {commit}")
 PYEOF

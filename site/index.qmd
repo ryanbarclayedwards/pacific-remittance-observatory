@@ -5,7 +5,7 @@ toc: false
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START, collectingNow, corridorLabel} from "./common.js"
+import {load, num, fmtTs, fmtNum, AUTOMATED_START, collectingNow, corridorLabel, isActiveIn} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -44,7 +44,7 @@ html`<div class="outage-banner">${openOutage
 //| output: false
 recentRows = recent
 coverageNow = {
-  const now = collectingNow(recentRows)
+  const now = collectingNow(recentRows, isActiveIn(common.manifest))
   const byProvider = d3.groups(now.providers, d => d.provider_name_raw)
   const list = byProvider.map(([n, v]) => `${n} (${v.map(corridorLabel).join(", ")})`)
   const banks = now.benchmarks.map(d => d.provider_name_raw)
