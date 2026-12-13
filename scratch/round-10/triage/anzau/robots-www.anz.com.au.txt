@@ -1,0 +1,6 @@
+# /robots.txt for http://www.anz.com/
+# comments to InternetAdministration@anz.com
+#
+User-agent: *
+Sitemap: https://www.anz.com/sitemap.xml
+Sitemap: https://www.anz.com.au/plus/sitemap.xml

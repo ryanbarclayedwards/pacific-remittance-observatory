@@ -74,13 +74,13 @@ it was mostly Ria, a global money transfer operator. Computed live from the stor
 audit = loadStore(f => f.startsWith("2023-")).then(r => r.filter(d => d.collection_method === "manual_audit" && d.availability_status === "observed"))
 winners = Array.from(d3.rollup(audit, v => d3.greatest(v, d => num(d.amount_received)), d => d.collected_at.slice(0, 10), d => d.origin_currency, d => d.source_url))
   .flatMap(([, a]) => Array.from(a).flatMap(([, b]) => Array.from(b.values())))
-// Status as recorded in PROVIDERS.md (checked 2026-09-09); see CLAIMS.md C5.
+// Status as recorded in PROVIDERS.md (checked 2026-09-09; ANZ Australia updated 2026-12-13); see CLAIMS.md C5.
 STATUS = ({
   "klickex": "Tier 3: homepage blocks automated access (HTTP 403)",
   "ave-paanga-pau": "Tier 3: live quotes require an account",
   "westpac-new-zealand": "Tier 3: automated access blocked (403)",
   "ria-money-transfer": "Tier 3 (provisional): \"login to see actual send rates\"",
-  "anz-australia": "Tier 2 in the register, but no collector built yet",
+  "anz-australia": "Tier 1 (public data feed): collector built 13 Dec 2026, not yet confirmed from the collector's cloud host",
   "moneygram": "Unresolved: robots.txt disallows automated collection",
 })
 ```

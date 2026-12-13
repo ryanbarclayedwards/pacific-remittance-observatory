@@ -1,0 +1,25 @@
+{
+ "url": "https://www.anz.com/productdata/fxrates/fxrates.asp",
+ "final_url": "https://www.anz.com/productdata/fxrates/fxrates.asp",
+ "status": 200,
+ "headers": {
+  "date": "Sun, 13 Dec 2026 09:47:56 GMT",
+  "content-type": "text/javascript",
+  "content-length": "1897",
+  "connection": "keep-alive",
+  "set-cookie": "AWSALB=6ibdL0YoMrC5JQIWMu2mgSjLowQm+vVS6+D9xzULIfUiF/+j67My37aUrIU0xEXexAMQ/J29H3EXqMlUUJmiemOAWhmI/lbwR/4fJJ9erTEsFsf6i3OWEeuTWQkh; Expires=Sun, 20 Dec 2026 09:47:56 GMT; Path=/, AWSALBCORS=6ibdL0YoMrC5JQIWMu2mgSjLowQm+vVS6+D9xzULIfUiF/+j67My37aUrIU0xEXexAMQ/J29H3EXqMlUUJmiemOAWhmI/lbwR/4fJJ9erTEsFsf6i3OWEeuTWQkh; Expires=Sun, 20 Dec 2026 09:47:56 GMT; Path=/; SameSite=None; Secure, ASPSESSIONIDAGQATSRB=EOGEELCDJJGBODAMPIAKJOPH; secure; path=/, nlbi_1967394_1835710=8OiHGXNKP3VaTzNXHPPphwAAAADOsux8B07l8EgA5r5cWrvA; HttpOnly; path=/; Domain=.anz.com; Secure; SameSite=None",
+  "cache-control": "private,private",
+  "pragma": "no-cache",
+  "content-encoding": "gzip",
+  "expires": "Sat, 12 Dec 2026 09:47:56 GMT",
+  "vary": "Accept-Encoding",
+  "x-content-type-options": "nosniff",
+  "x-xss-protection": "1; mode=block",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "x-cdn": "Imperva",
+  "x-iinfo": "30-3486812-3475538 pNNy RT(1797155273668 2969) q(0 0 0 -1) r(0 0) U9"
+ },
+ "sha256": "aa5a8fcc06f04c0b7cff696a2204032deba503cf61915e1938bcd09bed10d0a5",
+ "fetched_at": "2026-12-13T09:47:53.417302+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

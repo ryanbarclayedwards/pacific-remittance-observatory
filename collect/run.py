@@ -151,6 +151,23 @@ CONNECTORS: dict[str, dict] = {
             "provider_name_raw": "Wise",
         },
     },
+    "anz_au": {
+        "module": "collect.anz_au.connector",
+        "provider_slug": "anz-australia",
+        "error_row": {
+            "source_url": "https://www.anz.com/productdata/fxrates/fxrates.asp",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.13",
+            "collection_method": "client_api",
+            "origin_country_iso3": "AUS",
+            "origin_currency": "AUD",
+            "destination_country_iso3": "FJI",
+            "destination_currency": "FJD",
+            "amount_sent": 200.0,
+            "provider_id": "anz-australia",
+            "provider_name_raw": "ANZ",
+        },
+    },
     # "bnz" (NZD->TOP, Tier 1 published_tariff, Round 8) was removed 2026-12-13: reclassified
     # to Tier 3, unobservable -- unreachable from cloud infrastructure (GitHub Actions), three
     # consecutive ReadTimeouts on 11-13 Dec 2026, issue #3; reachable from a residential

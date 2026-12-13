@@ -1,0 +1,32 @@
+{
+ "url": "https://www.anz.com.au/content/dam/anzcomau/configs/tools/fx.js",
+ "final_url": "https://www.anz.com.au/content/dam/anzcomau/configs/tools/fx.js",
+ "status": 200,
+ "headers": {
+  "etag": "\"e778e720\"",
+  "last-modified": "Fri, 06 Sep 2024 04:37:41 GMT",
+  "content-type": "application/javascript",
+  "content-length": "17498",
+  "content-encoding": "gzip",
+  "cache-control": "max-age=60, public",
+  "age": "1",
+  "set-cookie": "AWSALB=+eFZYKZASFhWlkazZLnUNOphdhS+W90wya5NKK6hmcf6TPZM4DA2ujKwzXUNOUUji+8IhltPzBh1wcMMnRFUw2LRUJhBhLxJJHG5OA/7/f4hCt2VqV18wlEeTycJ; Expires=Sun, 20 Dec 2026 09:47:59 GMT; Path=/, AWSALBCORS=+eFZYKZASFhWlkazZLnUNOphdhS+W90wya5NKK6hmcf6TPZM4DA2ujKwzXUNOUUji+8IhltPzBh1wcMMnRFUw2LRUJhBhLxJJHG5OA/7/f4hCt2VqV18wlEeTycJ; Expires=Sun, 20 Dec 2026 09:47:59 GMT; Path=/; SameSite=None; Secure, nlbi_1539045=Uli1CrXtVzjFr5fQ+Lt65gAAAADVeiHnKNQk+ub1Jw1bA8vh; HttpOnly; path=/; Domain=.anz.com.au; Secure; SameSite=None",
+  "date": "Sun, 13 Dec 2026 09:47:59 GMT",
+  "x-frame-options": "SAMEORIGIN",
+  "vary": "Accept-Encoding,User-Agent,Origin",
+  "accept-ranges": "bytes",
+  "x-content-type-options": "nosniff",
+  "access-control-allow-headers": "x-requested-with, Content-Type, Origin, authorization, accept, client-security-token",
+  "access-control-max-age": "1000",
+  "access-control-allow-methods": "POST, GET, OPTIONS",
+  "content-security-policy": "frame-ancestors 'self' https://anz.sharepoint.com;",
+  "x-vhost": "publish",
+  "x-dispatcher": "dispatcher1apsoutheast2-29625426",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "x-cdn": "Imperva",
+  "x-iinfo": "52-58475337-58441779 2VNN RT(1797155276760 2970) q(0 0 0 -1) r(1 1) U18"
+ },
+ "sha256": "2e1b17a293ee2c2f7187973cf62afca2e5145014059338b9f35a3311329e7470",
+ "fetched_at": "2026-12-13T09:47:56.507644+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

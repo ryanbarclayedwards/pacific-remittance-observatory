@@ -1,0 +1,9 @@
+# /robots.txt for http://www.anz.com/
+# comments to 
+#
+User-agent: *
+Sitemap: http://www.anz.com/sitemap.xml
+User-agent: Googlebot
+Disallow: https://www.anz.com/common/calculators/offset/faqau.asp
+Disallow: https://www.anz.com/common/calculators/offset/ 
+Disallow: https://www.anz.com/Documents/Business/CommercialCard/Cardholder_Registration_Form.pdf
