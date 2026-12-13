@@ -1,0 +1,44 @@
+<stdin>:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+RBF freshness check, written 2026-12-13T00:53:23.653052Z
+Each archived RBF homepage payload, parsed with collect.benchmarks.rbf.connector.parse_rates (unchanged).
+
+== archive/rbf/2026/12/10/c0228283da950668d7c0f3d7ca11b324b616df5ea03aa5461f86c322ee760499.json.gz
+   file sha256 9b73820e31d737e05f9292fb29ede500f79d14df69ee973f7bb64f2dbc953a78
+   {'fetched_at': '2026-12-10T11:57:13.691635+00:00', 'url': 'https://www.rbf.gov.fj/', 'status_code': 200}
+   header date = Thu, 10 Dec 2026 11:57:16 GMT
+   'Exchange Rates' headings in page: 1
+   published date: 10 December 2026
+   rates: {'USD': 0.4306, 'EURO': 0.3961, 'AUD': 0.6551, 'NZD': 0.7946, 'JPY': 69.41, 'GBP': 0.3303}
+
+== archive/rbf/2026/12/10/c726f234a1afc80720ec809c7a292d6f5b8cec4fab1ab17e4afbe3b93bbe421f.json.gz
+   file sha256 d7aae887a79e48a1dd01be2971ed2b01adb3be410c350881f8a87d58fe91df01
+   {'fetched_at': '2026-12-10T21:31:07.461536+00:00', 'url': 'https://www.rbf.gov.fj/', 'status_code': 200}
+   header date = Thu, 10 Dec 2026 21:31:10 GMT
+   'Exchange Rates' headings in page: 1
+   published date: 11 December 2026
+   rates: {'USD': 0.4282, 'EURO': 0.3978, 'AUD': 0.658, 'NZD': 0.7992, 'JPY': 69.25, 'GBP': 0.3316}
+
+== archive/rbf/2026/12/11/1d82b5321da0857de50829d0913ea56d021daa1ff0e4857b147dee3014ff9592.json.gz
+   file sha256 cc1c1dc64cf61e3d7e2cb090e2fe6558e3e3cfc896f29db246acc96cb3260eb9
+   {'fetched_at': '2026-12-11T09:35:43.637617+00:00', 'url': 'https://www.rbf.gov.fj/', 'status_code': 200}
+   header date = Fri, 11 Dec 2026 09:35:47 GMT
+   'Exchange Rates' headings in page: 1
+   published date: 11 December 2026
+   rates: {'USD': 0.4282, 'EURO': 0.3978, 'AUD': 0.658, 'NZD': 0.7992, 'JPY': 69.25, 'GBP': 0.3316}
+
+== archive/rbf/2026/12/12/dcbbe7dac324ad3d5383bdce60657aa7762e1386dbb0ca1dd53f0a42aa158b9a.json.gz
+   file sha256 17945b02bd456adeb5ca16b4ff1a4a2d11b37fff3d9f02744736601f40d6bd68
+   {'fetched_at': '2026-12-12T10:00:42.451758+00:00', 'url': 'https://www.rbf.gov.fj/', 'status_code': 200}
+   header date = Sat, 12 Dec 2026 10:00:46 GMT
+   'Exchange Rates' headings in page: 1
+   published date: 11 December 2026
+   rates: {'USD': 0.4282, 'EURO': 0.3978, 'AUD': 0.658, 'NZD': 0.7992, 'JPY': 69.25, 'GBP': 0.3316}
+
+== scratch/round-09/triage/rbf-freshness/00-c69fc2e79738.body
+   file sha256 c69fc2e79738eb1fd70c3da8ed06bd3cf3171bb8b5b9949f6b72461ece0e96d8
+   {'file': 'scratch/round-09/triage/rbf-freshness/00-c69fc2e79738.body'}
+   header date = Sun, 13 Dec 2026 00:53:13 GMT
+   'Exchange Rates' headings in page: 1
+   published date: 11 December 2026
+   rates: {'USD': 0.4282, 'EURO': 0.3978, 'AUD': 0.658, 'NZD': 0.7992, 'JPY': 69.25, 'GBP': 0.3316}
+

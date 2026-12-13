@@ -1,0 +1,27 @@
+{
+ "url": "https://www.rbf.gov.fj/",
+ "final_url": "https://www.rbf.gov.fj/",
+ "status": 200,
+ "headers": {
+  "date": "Sun, 13 Dec 2026 00:53:13 GMT",
+  "content-type": "text/html; charset=UTF-8",
+  "transfer-encoding": "chunked",
+  "connection": "keep-alive",
+  "vary": "Accept-Encoding, Accept-Encoding",
+  "x-sucuri-id": "16007",
+  "x-frame-options": "SAMEORIGIN",
+  "x-content-type-options": "nosniff",
+  "strict-transport-security": "max-age=31536000; includeSubdomains; preload, max-age=15768000",
+  "content-security-policy": "upgrade-insecure-requests;",
+  "referrer-policy": "no-referrer",
+  "link": "<https://www.rbf.gov.fj/wp-json/>; rel=\"https://api.w.org/\", <https://www.rbf.gov.fj/wp-json/wp/v2/pages/5>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://www.rbf.gov.fj/>; rel=shortlink",
+  "permissions-policy": "geolocation=(), midi=(), notifications=(), push=(), sync-xhr=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=(), camera=(), microphone=(), xr-spatial-tracking=()",
+  "content-encoding": "gzip",
+  "server": "Sucuri/Cloudproxy",
+  "x-sucuri-cache": "BYPASS",
+  "alt-svc": "h3=\":443\"; ma=86400"
+ },
+ "sha256": "c69fc2e79738eb1fd70c3da8ed06bd3cf3171bb8b5b9949f6b72461ece0e96d8",
+ "fetched_at": "2026-12-13T00:53:10.151016+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}
