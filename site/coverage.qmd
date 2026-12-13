@@ -42,8 +42,25 @@ coverageNow = {
 ```{ojs}
 md`From the newest month of data, **${coverageNow.n}** provider${coverageNow.n === 1 ? " is" : "s are"} actually
 being collected: ${coverageNow.list}, alongside the published rates of ${coverageNow.banks} as
-benchmarks. Most candidate providers are Tier 3 (register last re-triaged 10 December 2026).`
+benchmarks. Most candidate providers are Tier 3 (register last re-triaged 10 December 2026;
+BNZ reclassified 13 December 2026).`
 ```
+
+### Banks: reachable is not the same as collectable
+
+A page that loads for a person may still be out of reach for the collector, which runs on a
+cloud server (GitHub Actions), not on a home connection. **BNZ** was the only bank whose prices
+were collected automatically. Its exchange-rate page loaded from a residential connection on
+10 December 2026, then timed out on every attempt from the collector on 11, 12 and 13 December.
+It is now Tier 3. It is not collected from another network, because if the bank turns away
+cloud traffic on purpose, that would be a way round a block.
+
+This is one bank and one cloud host, so it is a warning and not a measured pattern. It does
+mean that a bank listed as Tier 1 or 2 in the register below was reachable *when checked*. It
+has not necessarily been collectable from where the collector runs. If more banks behave like
+BNZ, bank prices may be systematically missing from this observatory, which would make the
+providers it does observe even less representative of the market. Sources: `PROVIDERS.md` ("Banks from a cloud collector")
+and `CLAIMS.md` I10.
 
 ## The cheapest providers in 2023 cannot be observed now
 
