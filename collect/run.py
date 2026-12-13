@@ -117,6 +117,40 @@ CONNECTORS: dict[str, dict] = {
             "provider_name_raw": "OrbitRemit",
         },
     },
+    "wise.aud_fjd": {
+        "module": "collect.wise.aud_fjd",
+        "provider_slug": "wise",
+        "error_row": {
+            "source_url": "https://wise.com/au/currency-converter/aud-to-fjd-rate",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.13",
+            "collection_method": "public_quote",
+            "origin_country_iso3": "AUS",
+            "origin_currency": "AUD",
+            "destination_country_iso3": "FJI",
+            "destination_currency": "FJD",
+            "amount_sent": 1000.0,
+            "provider_id": "wise",
+            "provider_name_raw": "Wise",
+        },
+    },
+    "wise.nzd_top": {
+        "module": "collect.wise.nzd_top",
+        "provider_slug": "wise",
+        "error_row": {
+            "source_url": "https://wise.com/nz/currency-converter/nzd-to-top-rate",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.13",
+            "collection_method": "public_quote",
+            "origin_country_iso3": "NZL",
+            "origin_currency": "NZD",
+            "destination_country_iso3": "TON",
+            "destination_currency": "TOP",
+            "amount_sent": 1000.0,
+            "provider_id": "wise",
+            "provider_name_raw": "Wise",
+        },
+    },
     # "bnz" (NZD->TOP, Tier 1 published_tariff, Round 8) was removed 2026-12-13: reclassified
     # to Tier 3, unobservable -- unreachable from cloud infrastructure (GitHub Actions), three
     # consecutive ReadTimeouts on 11-13 Dec 2026, issue #3; reachable from a residential
