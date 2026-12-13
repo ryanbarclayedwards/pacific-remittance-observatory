@@ -24,3 +24,10 @@ If the third scheduled run also times out, draft for approval (do not apply unas
 Note: the staleness gate (`collect/report_failures.py`, newest observed > 3 days) will turn the
 collect run red for `bnz` from any run after 2026-12-13 12:02 UTC. BNZ's last observed row is the
 local run at 2026-12-10 12:02 UTC. That is the gate working as designed.
+
+## Run 3, judged 2026-12-13
+
+| 3 | 49084062107 (2026-12-13 07:52 UTC) | run-20261213T075258Z-070eb5af | error | same ReadTimeout on the same URL | #3 (open, 2 comments, updated 2026-12-13T07:53:43Z) |
+
+Three consecutive failures. Not retried, no timeout raised, nothing worked around. Tier 3 plan
+drafted for approval: `scratch/round-09/plan-bnz-tier3.md`. Watch ended.
