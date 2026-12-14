@@ -1,0 +1,23 @@
+{
+ "url": "https://www.cbs.gov.ws/",
+ "final_url": "https://cbs.gov.ws/",
+ "status": 200,
+ "headers": {
+  "accept-ranges": "bytes",
+  "age": "11969",
+  "cache-control": "public,max-age=0,must-revalidate",
+  "cache-status": "\"Netlify Edge\"; hit; ttl=31524031",
+  "content-encoding": "gzip",
+  "content-length": "11043",
+  "content-type": "text/html; charset=UTF-8",
+  "date": "Mon, 14 Dec 2026 03:49:50 GMT",
+  "etag": "W/\"5186c2493bb6ce6a0564b2e198d36283-ssl\"",
+  "server": "Netlify",
+  "strict-transport-security": "max-age=31536000",
+  "vary": "Accept-Encoding",
+  "x-nf-request-id": "01M9SAQJPYAJK5VQYHGHXPE458"
+ },
+ "sha256": "ca36945dc48960195e20bd596fa6902258845de2e6c95b05933ccb27d2158e70",
+ "fetched_at": "2026-12-14T03:49:47.890761+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
+}

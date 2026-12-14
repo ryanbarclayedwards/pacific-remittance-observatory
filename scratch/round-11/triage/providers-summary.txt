@@ -1,0 +1,35 @@
+== OrbitRemit ==
+NZD->WST  HTTP 200 final_url=https://www.orbitremit.com/currency-converter/nzd-to-wst sha256=37e2fb47f43d
+  table: {5.0: 7.68, 10.0: 15.35, 25.0: 38.38, 50.0: 76.76, 100.0: 153.53, 500.0: 767.63, 1000.0: 1510.74, 5000.0: 7455.66}
+  implied rate at 200/500/1000: {500: 1.53526, 1000: 1.51074}
+  promotion (new customers, cap): (True, 500.0)
+AUD->WST  HTTP 200 final_url=https://www.orbitremit.com/currency-converter/aud-to-wst sha256=a2f7eee37d6a
+  table: {5.0: 9.3, 10.0: 18.61, 25.0: 46.52, 50.0: 93.05, 100.0: 186.09, 500.0: 930.47, 1000.0: 1831.22, 5000.0: 9037.26}
+  implied rate at 200/500/1000: {500: 1.86094, 1000: 1.83122}
+  promotion (new customers, cap): (True, 500.0)
+samoa page HTTP 200 final https://www.orbitremit.com/samoa
+  fee statement: 'Sending WST from Australia or New Zealand with OrbitRemit costs just $2 per transaction, and transfers over $10,000 are fee-free. All fees and the exchange rate are shown upfront before you confirm, so there are no surprises. | First transfer is fee-free: The fee-free promotion is valid on your first transfer only and applies when you pay via bank transfer or PayID.'
+
+== Wise ==
+NZD->WST  HTTP 200 final_url=https://wise.com/us/currency-converter/nzd-to-wst-rate sha256=883e93d4d569
+  SELECT ERROR: TypeError select_own_quote() takes 2 positional arguments but 3 were given
+AUD->WST  HTTP 200 final_url=https://wise.com/au/currency-converter/aud-to-wst-rate sha256=bc3babb4e781
+  SELECT ERROR: TypeError select_own_quote() takes 2 positional arguments but 3 were given
+
+== Wise (selector called with its real signature) ==
+https://wise.com/nz/currency-converter/nzd-to-wst-rate -> final https://wise.com/us/currency-converter/nzd-to-wst-rate HTTP 200
+  redirect chain status / location: None
+  signature (html_text: 'str', corridor: 'Corridor') -> 'OwnQuote'
+  SELECT ERROR: AttributeError 'tuple' object has no attribute 'origin_currency'
+https://wise.com/au/currency-converter/aud-to-wst-rate -> final https://wise.com/au/currency-converter/aud-to-wst-rate HTTP 200
+  redirect chain status / location: None
+  signature (html_text: 'str', corridor: 'Corridor') -> 'OwnQuote'
+  SELECT ERROR: AttributeError 'tuple' object has no attribute 'origin_currency'
+
+== Wise (selector with a Corridor object, currencies replaced; triage only) ==
+https://wise.com/nz/currency-converter/nzd-to-wst-rate final https://wise.com/us/currency-converter/nzd-to-wst-rate
+  own quote: OwnQuote(rate=1.52837, fee=58.35, received=1439.19, date_collected='2026-12-14T03:49:44Z')
+  comparisonTable: source NZD target WST sendAmount 1000 aliases ['auckland-savings-bank-nz', 'wise', 'bank-of-new-zealand-nz', 'kiwibank', 'ofx', 'westpac-nz']
+https://wise.com/au/currency-converter/aud-to-wst-rate final https://wise.com/au/currency-converter/aud-to-wst-rate
+  own quote: OwnQuote(rate=1.85223, fee=56.13, received=1748.26, date_collected='2026-12-14T03:50:07Z')
+  comparisonTable: source AUD target WST sendAmount 1000 aliases ['anz', 'national-australia-bank', 'wise', 'ofx', 'western-union']

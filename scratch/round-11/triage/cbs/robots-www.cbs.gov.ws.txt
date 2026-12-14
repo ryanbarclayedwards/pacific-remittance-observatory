@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+		<link rel="modulepreload" href="/_app/immutable/entry/start.C0_lCe1o.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/BPRNWH_7.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/4iht1txh.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/DrRcEhCs.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/D0iwhpLH.js">
+		<link rel="modulepreload" href="/_app/immutable/entry/app.DRbXAmkC.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/BbHoL2aE.js">
+		<link rel="modulepreload" href="/_app/immutable/chunks/CujdcA--.js">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4MHNRRFY1X"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-4MHNRRFY1X');
+    </script>
+</head>
+
+<body data-sveltekit-preload-data="hover">
+    <div style="display: contents">
+			<script>
+				{
+					__sveltekit_126foj9 = {
+						base: ""
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/_app/immutable/entry/start.C0_lCe1o.js"),
+						import("/_app/immutable/entry/app.DRbXAmkC.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+</body>
+
+</html>
