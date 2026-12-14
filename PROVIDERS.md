@@ -122,10 +122,12 @@ and 13 Dec 2026). This is one bank and one cloud host, so it is a lead, not a me
 It does suggest that a bank page reachable to a person may still be unobservable from where an
 automated public collector runs, and that a Tier 1 finding made from a desk does not establish
 that the collector can reach the page. No bank tier in this table was established from the
-collector's own GitHub Actions runner. The next test is **ANZ (Australia)**: Round 8 found its
-rate feed is an unauthenticated public JSONP endpoint, recorded but not built. Its first
-scheduled runs will show whether the pattern holds beyond BNZ. Until then, treat every bank
-tier in this table as "reachable when checked", not "collectable by the collector".
+collector's own GitHub Actions runner. **Update 2026-12-14:** the next bank tried, **ANZ
+(Australia)**, built in Round 10 against its public JSONP rate feed and fee config, *was*
+collected from GitHub Actions (manual run 49096948294, 2026-12-13). So one bank fails from the
+cloud host and one works. BNZ's surface was an HTML page, ANZ's a data feed, so whether the
+kind of surface matters is unknown. Until a bank is confirmed from the collector's own runs,
+treat its tier in this table as "reachable when checked", not "collectable by the collector".
 
 ## Global MTOs
 

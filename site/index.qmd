@@ -59,8 +59,9 @@ md`- **It is not a remittance service.** You cannot send money here, and nothing
 - **It is not comprehensive.** It covers only the providers whose prices can be read from a
   public page without an account, a login or getting past a block. At the moment that is very
   few: ${coverageNow.list}, plus the published exchange rates of ${coverageNow.banks} as
-  reference points. The providers that were cheapest in our 2023 audit cannot currently be
-  observed at all. See [Coverage](coverage.qmd) for what that means for the figures shown.
+  reference points. Almost all of the providers that were cheapest in our 2023 audit cannot
+  currently be observed at all; the one exception, ANZ (Australia), appears only as a price
+  reconstructed from its published rate and fees. See [Coverage](coverage.qmd) for what that means for the figures shown.
 - **It is not real-time.** Prices are read once a day, at a time that varies (see
   [Methodology](methodology.qmd) §4), and every figure shows when it was collected.`
 ```

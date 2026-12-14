@@ -55,19 +55,24 @@ were collected automatically. Its exchange-rate page loaded from a residential c
 It is now Tier 3. It is not collected from another network, because if the bank turns away
 cloud traffic on purpose, that would be a way round a block.
 
-This is one bank and one cloud host, so it is a warning and not a measured pattern. It does
+This is one bank and one cloud host, so it is a warning and not a measured pattern. The next
+bank tried, **ANZ (Australia)**, *was* collected from the same cloud host on 13 December 2026,
+from a public data feed rather than a web page. It does
 mean that a bank listed as Tier 1 or 2 in the register below was reachable *when checked*. It
 has not necessarily been collectable from where the collector runs. If more banks behave like
 BNZ, bank prices may be systematically missing from this observatory, which would make the
 providers it does observe even less representative of the market. Sources: `PROVIDERS.md` ("Banks from a cloud collector")
 and `CLAIMS.md` I10.
 
-## The cheapest providers in 2023 cannot be observed now
+## Most of the cheapest providers in 2023 cannot be observed now
 
-In the 2023 manual audit, **every provider that delivered the most money on any day, on
-either corridor, is one this observatory cannot currently observe.** On New Zealand → Tonga
-these were mostly the corridor specialists KlickEx and 'Ave Pa'anga Pau. On Australia → Tonga
-it was mostly Ria, a global money transfer operator. Computed live from the store:
+In the 2023 manual audit, **almost every provider that delivered the most money on any day,
+on either corridor, is one this observatory cannot currently observe.** On New Zealand → Tonga
+these were mostly the corridor specialists KlickEx and 'Ave Pa'anga Pau, and none of them can be
+observed now. On Australia → Tonga it was mostly Ria, a global money transfer operator. The one
+exception is **ANZ (Australia)**, collected since 13 December 2026. It appears only as a price
+reconstructed from its published rate and fees, which need not match what the 2023 comparison
+websites showed for it. Computed live from the store:
 
 ```{ojs}
 //| output: false
@@ -80,7 +85,7 @@ STATUS = ({
   "ave-paanga-pau": "Tier 3: live quotes require an account",
   "westpac-new-zealand": "Tier 3: automated access blocked (403)",
   "ria-money-transfer": "Tier 3 (provisional): \"login to see actual send rates\"",
-  "anz-australia": "Tier 1 (public data feed): collector built 13 Dec 2026, not yet confirmed from the collector's cloud host",
+  "anz-australia": "Tier 1 (public data feed): collected since 13 Dec 2026, as a reconstructed price",
   "moneygram": "Unresolved: robots.txt disallows automated collection",
 })
 ```
@@ -103,7 +108,7 @@ each day, for a fixed A$200 or NZ$200. Ranking by amount received needs no bench
 
 The prices shown here are **not** the cheapest way to send money to Tonga, and should not be
 read as typical of the market. They come from the providers that publish prices openly, which
-in 2023 were not the ones offering the best deals. An average or ranking built from the
+in 2023 were mostly not the ones offering the best deals. An average or ranking built from the
 observable providers alone would probably **overstate** what a well-informed sender pays.
 This is why the site shows individual observations with their provider and method, and no
 market-wide average.

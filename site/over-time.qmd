@@ -20,7 +20,8 @@ Two different kinds of data, shown as two visibly different series and never joi
   websites over 43 days in March–April and July–August 2023, for A$200 or NZ$200 sent to Tonga.
 - **Automated collection** (filled marks, one colour per provider): prices the collector read
   from providers' public pages each day, from September 2026. A square marks a quote
-  reconstructed from a bank's published rate table and fee schedule, not a live quote.
+  reconstructed from a bank's published rate table and fee schedule, and a triangle one
+  reconstructed from the public rate feed behind a bank's page. Neither is a live quote.
 
 The change from one to the other is a **methodological break**. The two series differ in how
 prices were collected, which providers are included, the amounts sent, and which comparison
@@ -54,7 +55,7 @@ destinations = Array.from(new Set(observed.filter(d => isProviderRow(d) || isBen
 // (slot 1 is the 2023 audit); any further provider folds into "Other providers".
 autoOrder = Array.from(d3.rollup(observed.filter(isProviderRow), v => d3.min(v, d => d.collected_at), d => d.provider_name_raw))
   .sort((a, b) => d3.ascending(a[1], b[1])).map(([name]) => name)
-SLOTS = ["#f47230", "#00b894"]
+SLOTS = ["#f47230", "#00b894", "#f2a600", "#ee7fac"]  // categorical slots 2-5 (slot 1, blue, is the 2023 audit); validated light and dark, 2026-12-14
 autoLabel = name => autoOrder.indexOf(name) < SLOTS.length ? `Automated: ${name}` : "Automated: other providers"
 BENCH_SHORT = ({nrbt: "NRBT", rbf: "RBF"})
 benchLabel = d => `${BENCH_SHORT[d.provider_id] ?? d.provider_name_raw} benchmark`
@@ -102,13 +103,17 @@ colourDomain = [...(audit.length ? ["2023 manual audit"] : []), ...autoLabels, .
 colourRange = colourDomain.map(l => l === "2023 manual audit" ? "#257de0" : l.startsWith("Automated: other") ? "#999999"
   : l.startsWith("Automated: ") ? SLOTS[autoOrder.indexOf(l.slice(11))] : "#666666")
 TARIFF = "Reconstructed from published rate table"
+FEED = "Reconstructed from public rate feed"
 LIVE = "Read from the provider's own page"
+// client_api is reconstructed too, but flagged distinctly from published_tariff (CLAUDE.md section 3)
+methodLabel = d => d.collection_method === "published_tariff" ? TARIFF : d.collection_method === "client_api" ? FEED
+  : d.collection_method === "manual_audit" ? "2023 manual audit" : LIVE
 Plot.plot({
   width, height: 460, marginRight: 70,
   x: {domain, label: null}, y: {label: `${dest} per 1 unit sent`, grid: true},
   fy: {label: null, tickFormat: c => `${c} → ${dest}`},
   color: {legend: true, domain: colourDomain, range: colourRange},
-  symbol: {legend: autoSeg.some(d => d.collection_method === "published_tariff"), domain: [LIVE, TARIFF], range: ["circle", "square"]},
+  symbol: {legend: autoSeg.some(d => d.collection_method === "published_tariff" || d.collection_method === "client_api"), domain: [LIVE, TARIFF, FEED], range: ["circle", "square", "triangle"]},
   marks: [
     Plot.rectX(outageBands.filter(b => b.x2 >= domain[0] && b.x1 <= domain[1]), {x1: d => d3.max([d.x1, domain[0]]), x2: d => d3.min([d.x2, domain[1]]), fill: "#bbbbbb", fillOpacity: 0.3}),
     period === "2026" ? Plot.text(outageBands.filter(b => b.x2 >= domain[0] && b.x1 <= domain[1]), {x: d => d3.max([d.x1, domain[0]]), frameAnchor: "top", dx: 4, dy: 6, textAnchor: "start", text: () => "Collection outage: no data", fill: "currentColor"}) : null,
@@ -121,9 +126,9 @@ Plot.plot({
       channels: {Provider: "provider_name_raw", Platform: "source_url", Date: d => d.collected_at.slice(0, 10)}, tip: true}),
     Plot.line(autoSeg, {x: day, y: d => num(d.provider_fx_rate), z: "seg", fy: "origin_currency", stroke: d => autoLabel(d.provider_name_raw), strokeWidth: 2}),
     Plot.dot(autoSeg, {x: day, y: d => num(d.provider_fx_rate), fy: "origin_currency", fill: d => autoLabel(d.provider_name_raw), r: 4,
-      symbol: d => d.collection_method === "published_tariff" ? TARIFF : LIVE,
+      symbol: methodLabel,
       channels: {Provider: "provider_name_raw", "Amount sent": d => `${d.amount_sent} ${d.origin_currency}`, "Amount received": d => `${fmtNum(num(d.amount_received))} ${d.destination_currency}`,
-        Method: d => d.collection_method === "published_tariff" ? TARIFF : LIVE, "Collected at": "collected_at"}, tip: true}),
+        Method: methodLabel, "Collected at": "collected_at"}, tip: true}),
   ]
 })
 ```
@@ -141,7 +146,7 @@ html`<details><summary>Table view of the plotted provider quotes</summary>${Inpu
   auditIn.concat(autoSeg).map(d => ({Series: d.collection_method === "manual_audit" ? "2023 manual audit" : "Automated", Date: d.collected_at.slice(0, 10),
     Provider: d.provider_name_raw, Corridor: `${d.origin_currency} → ${d.destination_currency}`, "Amount sent": num(d.amount_sent),
     "Amount received": num(d.amount_received), "Quoted rate": num(d.provider_fx_rate),
-    Method: d.collection_method === "published_tariff" ? TARIFF : d.collection_method === "manual_audit" ? "2023 manual audit" : LIVE,
+    Method: methodLabel(d),
     "observation_id": d.observation_id})), {rows: 15})}</details>`
 ```
 
