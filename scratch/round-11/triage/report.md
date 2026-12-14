@@ -21,7 +21,7 @@ will be appended here as §1.7.
 | ANZ (Australia) | AUD→WST | Already in every archived feed and fee file: `ttsel` 1.7194, transfer fee A$0, correspondent fee 0. No fetch needed |
 | **OrbitRemit** | **NZD→WST** | **Serves it.** Same table as the existing corridors, so the existing parser works unchanged |
 | OrbitRemit | AUD→WST | Serves it; the same |
-| OrbitRemit | Samoa fee page | `https://www.orbitremit.com/samoa` exists, and the existing fee-statement parser reads it. It states a **$2** fee, a different shape from Tonga's and Fiji's (§3.3) |
+| OrbitRemit | Samoa fee page | `https://www.orbitremit.com/samoa` exists, and the existing fee-statement parser reads it. It states "$2 per transaction", the same shape as Tonga's and Fiji's statements (§3.3) |
 | **Wise** | **NZD→WST** | **Serves it.** I11's conditions hold. **The NZ page redirects to Wise's US-locale page**, as the existing `wise.nzd_top` connector's page already does: an unrecorded finding (§4.2) |
 | Wise | AUD→WST | Serves it; I11's conditions hold |
 
@@ -150,11 +150,17 @@ existing `parse_fee_statement(html, "Samoa")` returns this, verbatim:
 > transfers over $10,000 are fee-free. … First transfer is fee-free: The fee-free promotion is
 > valid on your first transfer only and applies when you pay via bank transfer or PayID."
 
-**This is a different shape from Tonga's and Fiji's statements**, which Round 9 found state a fee
-only for a different customer. It states a $2 fee per transaction, but **"$" covers both
-Australia and New Zealand, so the currency isn't stated** (A$ or NZ$). Under Round 9's rule the
-statement is recorded verbatim and never applied, so `fee` stays null. Whether a stated "$2"
-with an unstated currency is enough to compute a cost is a decision for the build (§5.2).
+**This is the same shape as Tonga's and Fiji's statements** (CLAIMS I5: "$4 per transaction"
+for Tonga, "$1" for Fiji), with the same first-transfer footnote. *Corrected 2026-12-14, on the
+maintainer's review: the first version of this report called it a different shape. It isn't.*
+
+**Why it isn't applied (Round 9, CLAIMS I5 and I6):** the converter's rates are new-customer
+rates (blended above the $500 cap), and a per-transaction fee is what a returning customer pays.
+Pairing them gives a price nobody pays. The unstated currency of "$" (A$ or NZ$) is a second,
+lesser reason. So the statement is recorded verbatim and never applied, `fee` stays null, and the
+standard cost is `fee_unknown`. The existing labelled scenario ("New customer, first transfer,
+paid by bank transfer or PayID", fee 0) applies to OrbitRemit's WST corridors exactly as to Tonga
+and Fiji, once `COUNTRY_PAGES` has Samoa and the reference cost has a WST benchmark.
 
 ## 4. Wise
 
@@ -200,6 +206,20 @@ positive and of plausible size, so there's no sign of an inverted rate.
 ---
 
 ## 6. Decisions for the maintainer before the build
+
+**Answered 2026-12-14:**
+1. **The CBS history import:** a later round.
+2. **OrbitRemit's "$2":** recorded verbatim and unapplied, with `fee` null, for the reason in
+   §3.3 (corrected). **Apply the existing labelled scenario** (new customer, first transfer,
+   fee 0, bank transfer or PayID) to OrbitRemit's WST corridors, exactly as for Tonga and Fiji.
+3. **Wise's redirect:** (a). Record it in CLAIMS I11 and PROVIDERS.md, and add the final URL to
+   each NZD Wise row's `status_detail`, as its own push changing `wise.nzd_top`.
+
+**Build order:** CBS first, then a cloud run showing it observed, then the WST providers. It
+starts once (i) the first scheduled run shows `wise.*` and `anz_au` green, and (ii) the second
+CBS fetch confirms the filename behaviour.
+
+*The questions as put:*
 
 1. **The CBS history import:** a later round (recommended), or this one.
 2. **OrbitRemit Samoa's "$2" fee with an unstated currency:** keep it verbatim and unapplied,
