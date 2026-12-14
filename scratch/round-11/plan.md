@@ -168,3 +168,17 @@ Order:
 - No Wise amounts other than 1,000 (report 10 §5.4).
 - No cross-provider comparison panel (report 10 §5.3, until a fortnight of scheduled runs).
 - No deployment.
+
+## 5. After Round 11: its own change (maintainer decision 2026-12-14)
+
+**Record the final URL after redirects in the archive metadata, for every connector, going
+forward only.** A redirect to a different locale can change a price, and today it is invisible
+unless the page happens to state its own canonical URL. Found in Round 11 triage: Wise serves its
+NZ converter URLs its US-locale page (CLAIMS I11). `wise.nzd_top` 0.1.1 discloses it from the
+page's canonical link, as a stopgap.
+
+- Scope: `collect/archive.py`, recording the response's final URL (and, if cheap, the redirect
+  chain) alongside the requested URL in each newly archived record, plus tests.
+- Going forward only. Existing archived files are never rewritten (CLAUDE.md §1.3). Records
+  written before the change simply lack the field, and nothing may infer it for them.
+- Its own plan, approval and push, after Round 11. To be listed in `reports/11-samoa.md` §10.
