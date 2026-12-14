@@ -139,7 +139,7 @@ CONNECTORS: dict[str, dict] = {
         "provider_slug": "wise",
         "error_row": {
             "source_url": "https://wise.com/nz/currency-converter/nzd-to-top-rate",
-            "connector_version": "0.1.0",
+            "connector_version": "0.1.1",
             "methodology_version": "0.13",
             "collection_method": "public_quote",
             "origin_country_iso3": "NZL",

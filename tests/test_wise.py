@@ -140,3 +140,34 @@ def test_failures_become_one_honest_row(monkeypatch, tmp_path, kw, status, needl
     assert len(rows) == 1 and rows[0]["availability_status"] == status and needle in rows[0]["status_detail"]
     assert rows[0]["amount_received"] is None and rows[0]["fee"] is None
     build_validator(load_schema()).validate(rows[0])
+
+
+@pytest.mark.parametrize("key", list(PAGES))
+def test_served_locale_disclosed_only_when_redirected(key, tmp_path):
+    """Round 11: Wise serves its US-locale page for the NZ converter URL. The row says so, from
+    the archived page's own canonical link; an AU row, served as requested, carries no note."""
+    c = PAGES[key][0]
+    html = _page(*key)
+    canonical = core.served_canonical(html)
+    r = core.build_observation(corridor=c, quote=core.select_own_quote(html, c), sha256="a" * 64,
+                               archive_path=core.ARCHIVE_ROOT / "wise" / "x.json.gz",
+                               collected_at=NOW, collection_run_id="run-test", canonical=canonical)
+    build_validator(load_schema()).validate(r)
+    if key[0] == "nzd_top":
+        assert canonical == "https://wise.com/us/currency-converter/nzd-to-top-rate"
+        assert f"states its canonical URL as {canonical}" in r["status_detail"]
+        assert c.source_url in r["status_detail"]
+    else:
+        assert canonical == c.source_url
+        assert "canonical" not in r["status_detail"]
+
+
+def test_run_corridor_passes_served_canonical(monkeypatch, tmp_path):
+    html = _page("nzd_top", "2026-12-13")
+    fake = FetchResult(url=nzd_top.CORRIDOR.source_url, status_code=200, headers={}, body_text=html,
+                       sha256="b" * 64, archive_path=core.ARCHIVE_ROOT / "wise" / "y.json.gz",
+                       fetched_at=NOW, challenge=None)
+    monkeypatch.setattr(core, "fetch_and_archive", lambda *a, **k: fake)
+    [r] = core.run_corridor(nzd_top.CORRIDOR, "run-test")
+    assert r["connector_version"] == "0.1.1"
+    assert "https://wise.com/us/currency-converter/nzd-to-top-rate" in r["status_detail"]

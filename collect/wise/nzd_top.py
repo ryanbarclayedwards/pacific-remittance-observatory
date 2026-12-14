@@ -10,7 +10,7 @@ from collect.wise.corridor import PROVIDER_ID, PROVIDER_NAME_RAW, Corridor, run_
 
 SOURCE_URL = "https://wise.com/nz/currency-converter/nzd-to-top-rate"
 CONNECTOR_ID = "wise.nzd_top"
-CONNECTOR_VERSION = "0.1.0"
+CONNECTOR_VERSION = "0.1.1"  # 0.1.1: status_detail states the served page's canonical (US-locale) URL
 METHODOLOGY_VERSION = "0.13"
 
 CORRIDOR = Corridor(

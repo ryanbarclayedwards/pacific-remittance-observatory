@@ -44,6 +44,17 @@ PROVIDER_NAME_RAW = "Wise"
 OWN_ALIAS = "wise"
 SEND_AMOUNT = 1000.0
 NEXT_DATA_RE = re.compile(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', re.S)
+# The page's own statement of which URL it is (Round 11, CLAIMS I11). Wise redirects its NZ
+# converter pages to the US-locale page (`/nz/...nzd-to-top-rate` -> `/us/...`). The collector
+# does not record redirect targets, so the served page's canonical link is the archived evidence
+# of where the request landed.
+CANONICAL_RE = re.compile(r'<link rel="canonical" href="([^"]+)"')
+
+
+def served_canonical(html_text: str) -> str | None:
+    """The canonical URL the served page states for itself, or None if it states none."""
+    m = CANONICAL_RE.search(html_text)
+    return m.group(1) if m else None
 TOLERANCE = 0.011  # amount received is published to the cent
 
 
@@ -167,9 +178,15 @@ def _rel(path: Path | None) -> str | None:
 
 
 def build_observation(*, corridor: Corridor, quote: OwnQuote, sha256: str, archive_path: Path,
-                      collected_at: datetime, collection_run_id: str) -> dict:
-    """Pure: Wise's own parsed quote -> one observation."""
+                      collected_at: datetime, collection_run_id: str, canonical: str | None = None) -> dict:
+    """Pure: Wise's own parsed quote -> one observation. `canonical` is the served page's own
+    canonical URL; when it differs from the URL requested, status_detail says so."""
     c = corridor
+    served = ""
+    if canonical and canonical.rstrip("/") != c.source_url.rstrip("/"):
+        served = (f" The page served for {c.source_url} states its canonical URL as {canonical} "
+                  f"(Wise redirected the request to a different locale's page; the quote is that "
+                  f"page's).")
     r = _row(c, collected_at, collection_run_id)
     r.update({
         "provider_quote_timestamp": _iso(quote.date_collected),
@@ -188,6 +205,7 @@ def build_observation(*, corridor: Corridor, quote: OwnQuote, sha256: str, archi
             f"the table's sending currency. Quote time is Wise's own 'dateCollected'. Pay-in method "
             f"not stated (funding_method null). Only Wise's own entry was read; the same page's quotes "
             f"for other firms are Wise's data and are not used."
+            + served
         ),
         "raw_payload_sha256": sha256,
         "raw_payload_path": _rel(archive_path),
@@ -224,4 +242,4 @@ def run_corridor(corridor: Corridor, collection_run_id: str) -> list[dict]:
         quote = select_own_quote(res.body_text, corridor)
     except ParseError as exc:
         return [error_observation(reason=f"parse error: {exc}", **common)]
-    return [build_observation(quote=quote, **common)]
+    return [build_observation(quote=quote, canonical=served_canonical(res.body_text), **common)]
