@@ -1,0 +1,8 @@
+AUD->FJD at A$1,000, manual run 49096948294 (collection_run_id run-20261213T101317Z-5ab9cf3c), reference implementation normalise.reference.cost
+
+orbitremit.aud_fjd OrbitRemit received 1499.88 fee null | cost_status fee_unknown cost_pct  | benchmark  None from  obs  cf  
+wise.aud_fjd Wise received 1436.15 fee 53.21 | cost_status computed cost_pct 5.501329999999982 | benchmark rbf 1.519756838905775 from 2026-12-11 obs e2c72a2b cf True 2
+anz_au ANZ received 1461.8 fee 0.0 | cost_status computed cost_pct 3.813559999999991 | benchmark rbf 1.519756838905775 from 2026-12-11 obs e2c72a2b cf True 2
+
+Labelled scenarios (normalise.reference.scenarios), same run, AUD->FJD 1000:
+{'scenario_label': 'New customer, first transfer, paid by bank transfer or PayID', 'amount_received': '1499.88', 'rate_basis': 'blended promotional and standard', 'cost_pct': '1.3078959999999804', 'cost_status': 'computed', 'benchmark_source': 'rbf', 'benchmark_rate': '1.519756838905775', 'benchmark_source_date': '2026-12-11', 'benchmark_is_carried_forward': 'True'}

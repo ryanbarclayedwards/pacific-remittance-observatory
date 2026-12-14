@@ -1,0 +1,36 @@
+Reference cost (normalise.reference.cost, default match=time, carry_forward=True) for every provider row of run-20261213T101317Z-5ab9cf3c
+connector | corridor | amount_sent | amount_received | fee | cost_status | cost_pct | benchmark source/rate/date | carried/age | match_basis | benchmark_observation_id
+orbitremit | AUD->TOP | 5.0 | 7.84 | null | fee_unknown |  |    |   |  | 
+orbitremit | AUD->TOP | 10.0 | 15.67 | null | fee_unknown |  |    |   |  | 
+orbitremit | AUD->TOP | 25.0 | 39.18 | null | fee_unknown |  |    |   |  | 
+orbitremit | AUD->TOP | 50.0 | 78.36 | null | fee_unknown |  |    |   |  | 
+orbitremit | AUD->TOP | 100.0 | 156.72 | null | fee_unknown |  |    |   |  | 
+orbitremit | AUD->TOP | 500.0 | 783.61 | null | fee_unknown |  |    |   |  | 
+orbitremit | AUD->TOP | 1000.0 | 1529.91 | null | fee_unknown |  |    |   |  | 
+orbitremit | AUD->TOP | 5000.0 | 7500.27 | null | fee_unknown |  |    |   |  | 
+orbitremit | AUD->TOP | 10000.0 | 14963.22 | null | fee_unknown |  |    |   |  | 
+orbitremit.aud_fjd | AUD->FJD | 5.0 | 7.58 | null | fee_unknown |  |    |   |  | 
+orbitremit.aud_fjd | AUD->FJD | 10.0 | 15.17 | null | fee_unknown |  |    |   |  | 
+orbitremit.aud_fjd | AUD->FJD | 25.0 | 37.91 | null | fee_unknown |  |    |   |  | 
+orbitremit.aud_fjd | AUD->FJD | 50.0 | 75.83 | null | fee_unknown |  |    |   |  | 
+orbitremit.aud_fjd | AUD->FJD | 100.0 | 151.65 | null | fee_unknown |  |    |   |  | 
+orbitremit.aud_fjd | AUD->FJD | 500.0 | 758.27 | null | fee_unknown |  |    |   |  | 
+orbitremit.aud_fjd | AUD->FJD | 1000.0 | 1499.88 | null | fee_unknown |  |    |   |  | 
+orbitremit.aud_fjd | AUD->FJD | 5000.0 | 7432.84 | null | fee_unknown |  |    |   |  | 
+orbitremit.nzd_top | NZD->TOP | 5.0 | 6.46 | null | fee_unknown |  |    |   |  | 
+orbitremit.nzd_top | NZD->TOP | 10.0 | 12.93 | null | fee_unknown |  |    |   |  | 
+orbitremit.nzd_top | NZD->TOP | 25.0 | 32.32 | null | fee_unknown |  |    |   |  | 
+orbitremit.nzd_top | NZD->TOP | 50.0 | 64.65 | null | fee_unknown |  |    |   |  | 
+orbitremit.nzd_top | NZD->TOP | 100.0 | 129.3 | null | fee_unknown |  |    |   |  | 
+orbitremit.nzd_top | NZD->TOP | 500.0 | 646.49 | null | fee_unknown |  |    |   |  | 
+orbitremit.nzd_top | NZD->TOP | 1000.0 | 1262.2 | null | fee_unknown |  |    |   |  | 
+orbitremit.nzd_top | NZD->TOP | 5000.0 | 6187.84 | null | fee_unknown |  |    |   |  | 
+orbitremit.nzd_top | NZD->TOP | 10000.0 | 12344.89 | null | fee_unknown |  |    |   |  | 
+wise.aud_fjd | AUD->FJD | 1000.0 | 1436.15 | 53.21 | computed | 5.5013 | rbf 1.519756838905775 2026-12-11 | True 2 | time | e2c72a2b-e7b5-4b13-9ae5-cd9b3fc65317
+wise.nzd_top | NZD->TOP | 1000.0 | 1226.01 | 57.97 | computed | 8.1473 | nrbt 1.3347570742124935 2026-12-11 | True 2 | time | 58213d90-48c8-4697-97df-a55f344f6b14
+anz_au | AUD->FJD | 200.0 | 292.36 | 0.0 | computed | 3.8136 | rbf 1.519756838905775 2026-12-11 | True 2 | time | e2c72a2b-e7b5-4b13-9ae5-cd9b3fc65317
+anz_au | AUD->FJD | 500.0 | 730.9 | 0.0 | computed | 3.8136 | rbf 1.519756838905775 2026-12-11 | True 2 | time | e2c72a2b-e7b5-4b13-9ae5-cd9b3fc65317
+anz_au | AUD->FJD | 1000.0 | 1461.8 | 0.0 | computed | 3.8136 | rbf 1.519756838905775 2026-12-11 | True 2 | time | e2c72a2b-e7b5-4b13-9ae5-cd9b3fc65317
+anz_au | AUD->TOP | 200.0 | 309.38 | 0.0 | computed | 3.3961 | nrbt 1.6012810248198557 2026-12-11 | True 2 | time | b8d76e8b-ba9d-438f-ada3-409d8f452096
+anz_au | AUD->TOP | 500.0 | 773.4499999999999 | 0.0 | computed | 3.3961 | nrbt 1.6012810248198557 2026-12-11 | True 2 | time | b8d76e8b-ba9d-438f-ada3-409d8f452096
+anz_au | AUD->TOP | 1000.0 | 1546.8999999999999 | 0.0 | computed | 3.3961 | nrbt 1.6012810248198557 2026-12-11 | True 2 | time | b8d76e8b-ba9d-438f-ada3-409d8f452096
