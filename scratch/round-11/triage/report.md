@@ -6,9 +6,8 @@ per URL, at least 3 seconds between requests to a host, no retries. Every respon
 headers and sha256 under `scratch/round-11/triage/<source>/`, with a log in `log.tsv`. Nothing was
 written to `archive/` or `store/`, and nothing was built.
 
-Pending: **the second CBS page fetch** (plan §1a.4, approved 2026-12-14). It is armed for
-2026-12-15 00:30 UTC, after CBS's usual morning update, and fetches the page only. Its result
-will be appended here as §1.7.
+**The second CBS page fetch** (plan §1a.4) was made on 2026-12-15 at 00:30 UTC. See §1.7: the
+filename re-dates with each publication and must be discovered from the link.
 
 ---
 
@@ -109,6 +108,23 @@ There are no WST rows in the store, and the 2023 audit didn't cover Samoa. So th
 price no existing observation. It would give Over time a benchmark line before collection
 began. **Recommendation:** leave the import to a later round, as a manually run one-off like
 `collect/backfill_nrbt_historical.py`. The current file is archived here as evidence.
+
+---
+
+### 1.7 Second-day fetch (added 2026-12-15)
+`https://www.cbs.gov.ws/daily-exchange-rates` was fetched again at about 00:30 UTC on 15 December
+(`cbs/03-d36549da1bdf.body`, HTTP 200, robots still 404). Results:
+
+- "Last updated 15 Dec 2026", with the CMS `lastUpdated:"2026-12-14T19:53:32.729Z"` (08:53 on
+  15 December in Samoa). AUD 0.54066, NZD 0.65252.
+- **The history file's link changed** from `/media/Historical-Daily-Rates141226.xlsx` to
+  **`/media/Historical-Daily-Rates151226-1.xlsx`**. So the filename re-dates with each
+  publication (DDMMYY), and it can also carry a suffix no pattern predicts ("-1"). **The
+  filename must be discovered from the page's link every time, never built from the date.** This
+  confirms the September inference and METHODOLOGY §2.3's caveat. The daily connector reads the
+  HTML table, so it doesn't depend on the file. Only the later history import does.
+- The page was updated at 11:53 and 08:53 Samoa time on two consecutive days. So the morning
+  update holds on two observations, and the time varies.
 
 ---
 
