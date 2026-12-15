@@ -1,0 +1,36 @@
+All connectors, status counts per run:
+  ('manual 49096948294', 'anz_au', 'observed') 6
+  ('manual 49096948294', 'benchmarks.nrbt', 'observed') 2
+  ('manual 49096948294', 'benchmarks.rbf', 'observed') 2
+  ('manual 49096948294', 'orbitremit', 'observed') 9
+  ('manual 49096948294', 'orbitremit.aud_fjd', 'observed') 8
+  ('manual 49096948294', 'orbitremit.nzd_top', 'observed') 9
+  ('manual 49096948294', 'wise.aud_fjd', 'observed') 1
+  ('manual 49096948294', 'wise.nzd_top', 'observed') 1
+  ('scheduled 49244574770', 'anz_au', 'observed') 6
+  ('scheduled 49244574770', 'benchmarks.nrbt', 'observed') 2
+  ('scheduled 49244574770', 'benchmarks.rbf', 'observed') 2
+  ('scheduled 49244574770', 'orbitremit', 'observed') 9
+  ('scheduled 49244574770', 'orbitremit.aud_fjd', 'observed') 8
+  ('scheduled 49244574770', 'orbitremit.nzd_top', 'observed') 9
+  ('scheduled 49244574770', 'wise.aud_fjd', 'observed') 1
+  ('scheduled 49244574770', 'wise.nzd_top', 'observed') 1
+
+wise.* and anz_au rows:
+run | connector | corridor | sent | received | fee | rate | quote_ts | source_last_updated | collected_at | version | sha256[:12]
+manual 49096948294 | anz_au | AUD->FJD | 200.0 | 292.36 | 0.0 | 1.4618 |  | 2026-12-10T19:30:15+00:00 | 2026-12-13T10:13:26.682095+00:00 | 0.1.0 | aa5a8fcc06f0
+scheduled 49244574770 | anz_au | AUD->FJD | 200.0 | 293.88 | 0.0 | 1.4694 |  | 2026-12-13T19:30:14+00:00 | 2026-12-14T08:29:48.202551+00:00 | 0.1.0 | e4560a87acaa
+manual 49096948294 | anz_au | AUD->FJD | 500.0 | 730.9 | 0.0 | 1.4618 |  | 2026-12-10T19:30:15+00:00 | 2026-12-13T10:13:26.682095+00:00 | 0.1.0 | aa5a8fcc06f0
+scheduled 49244574770 | anz_au | AUD->FJD | 500.0 | 734.7 | 0.0 | 1.4694 |  | 2026-12-13T19:30:14+00:00 | 2026-12-14T08:29:48.202551+00:00 | 0.1.0 | e4560a87acaa
+manual 49096948294 | anz_au | AUD->FJD | 1000.0 | 1461.8 | 0.0 | 1.4618 |  | 2026-12-10T19:30:15+00:00 | 2026-12-13T10:13:26.682095+00:00 | 0.1.0 | aa5a8fcc06f0
+scheduled 49244574770 | anz_au | AUD->FJD | 1000.0 | 1469.4 | 0.0 | 1.4694 |  | 2026-12-13T19:30:14+00:00 | 2026-12-14T08:29:48.202551+00:00 | 0.1.0 | e4560a87acaa
+manual 49096948294 | anz_au | AUD->TOP | 200.0 | 309.38 | 0.0 | 1.5469 |  | 2026-12-10T19:30:15+00:00 | 2026-12-13T10:13:26.682095+00:00 | 0.1.0 | aa5a8fcc06f0
+scheduled 49244574770 | anz_au | AUD->TOP | 200.0 | 309.41999999999996 | 0.0 | 1.5471 |  | 2026-12-13T19:30:14+00:00 | 2026-12-14T08:29:48.202551+00:00 | 0.1.0 | e4560a87acaa
+manual 49096948294 | anz_au | AUD->TOP | 500.0 | 773.4499999999999 | 0.0 | 1.5469 |  | 2026-12-10T19:30:15+00:00 | 2026-12-13T10:13:26.682095+00:00 | 0.1.0 | aa5a8fcc06f0
+scheduled 49244574770 | anz_au | AUD->TOP | 500.0 | 773.55 | 0.0 | 1.5471 |  | 2026-12-13T19:30:14+00:00 | 2026-12-14T08:29:48.202551+00:00 | 0.1.0 | e4560a87acaa
+manual 49096948294 | anz_au | AUD->TOP | 1000.0 | 1546.8999999999999 | 0.0 | 1.5469 |  | 2026-12-10T19:30:15+00:00 | 2026-12-13T10:13:26.682095+00:00 | 0.1.0 | aa5a8fcc06f0
+scheduled 49244574770 | anz_au | AUD->TOP | 1000.0 | 1547.1 | 0.0 | 1.5471 |  | 2026-12-13T19:30:14+00:00 | 2026-12-14T08:29:48.202551+00:00 | 0.1.0 | e4560a87acaa
+manual 49096948294 | wise.aud_fjd | AUD->FJD | 1000.0 | 1436.15 | 53.21 | 1.51686 | 2026-12-13T10:13:25+00:00 |  | 2026-12-13T10:13:25.743218+00:00 | 0.1.0 | 596af3a595e7
+scheduled 49244574770 | wise.aud_fjd | AUD->FJD | 1000.0 | 1438.99 | 47.5 | 1.51075 | 2026-12-14T08:29:47+00:00 |  | 2026-12-14T08:29:47.160960+00:00 | 0.1.0 | 6148191181ea
+manual 49096948294 | wise.nzd_top | NZD->TOP | 1000.0 | 1226.01 | 57.97 | 1.30146 | 2026-12-13T10:13:26+00:00 |  | 2026-12-13T10:13:26.157458+00:00 | 0.1.0 | 19d120a71604
+scheduled 49244574770 | wise.nzd_top | NZD->TOP | 1000.0 | 1222.52 | 60.88 | 1.30177 | 2026-12-14T08:29:47+00:00 |  | 2026-12-14T08:29:47.649668+00:00 | 0.1.0 | 6e1f5e6f28a7
