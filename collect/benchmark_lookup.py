@@ -53,6 +53,7 @@ MAX_CARRY_FORWARD_DAYS = 10
 PUBLISHER_TZ = {
     "nrbt": ZoneInfo("Pacific/Tongatapu"),
     "rbf": ZoneInfo("Pacific/Fiji"),
+    "cbs": ZoneInfo("Pacific/Apia"),  # Round 11, Central Bank of Samoa
 }
 
 

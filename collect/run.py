@@ -83,6 +83,24 @@ CONNECTORS: dict[str, dict] = {
             "provider_name_raw": "Reserve Bank of Fiji",
         },
     },
+    # Round 11 (scratch/round-11/): the Samoa benchmark, built before any WST provider.
+    "benchmarks.cbs": {
+        "module": "collect.benchmarks.cbs.connector",
+        "provider_slug": "cbs",
+        "error_row": {
+            "source_url": "https://www.cbs.gov.ws/daily-exchange-rates",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.13",
+            "collection_method": "published_tariff",
+            "origin_country_iso3": "AUS",
+            "origin_currency": "AUD",
+            "destination_country_iso3": "WSM",
+            "destination_currency": "WST",
+            "amount_sent": 1.0,
+            "provider_id": "cbs",
+            "provider_name_raw": "Central Bank of Samoa",
+        },
+    },
     "orbitremit.aud_fjd": {
         "module": "collect.orbitremit.aud_fjd",
         "provider_slug": "orbitremit",

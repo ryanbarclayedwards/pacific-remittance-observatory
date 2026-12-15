@@ -26,7 +26,8 @@ What this module adds around the unchanged arithmetic, and nothing else:
      (within the carry-forward window, if carry-forward is on), or no benchmark is defined for
      the destination currency at all
 2a. **The benchmark is chosen by destination currency** (Round 8): TOP against the National
-   Reserve Bank of Tonga, FJD against the Reserve Bank of Fiji. A destination with no defined
+   Reserve Bank of Tonga, FJD against the Reserve Bank of Fiji, and (Round 11) WST against the
+   Central Bank of Samoa. A destination with no defined
    benchmark is `no_benchmark`; another corridor's benchmark is never substituted (CLAUDE.md
    §6.5).
 2. **The benchmark join**, through Round 6's `collect.benchmark_lookup.resolve_benchmark_rate()`.
@@ -81,6 +82,7 @@ BENCHMARK_SOURCE = "nrbt"  # the default, and the only benchmark before Round 8
 BENCHMARK_BY_DESTINATION = {
     "TOP": ("nrbt", "National Reserve Bank of Tonga"),
     "FJD": ("rbf", "Reserve Bank of Fiji"),
+    "WST": ("cbs", "Central Bank of Samoa"),  # Round 11
 }
 BENCHMARK_NAMES = dict(BENCHMARK_BY_DESTINATION.values())
 

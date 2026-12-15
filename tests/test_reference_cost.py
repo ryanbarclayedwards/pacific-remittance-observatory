@@ -118,13 +118,14 @@ def test_benchmark_is_chosen_by_destination_never_substituted(tmp_path):
         ["b1", "nrbt", "benchmarks.nrbt", "observed", "2026-12-10T19:00:00+00:00", "", "AUD", "TOP", "1", "1.6", "", "1.6"],
         ["p1", "x", "x.aud_fjd", "observed", "2026-12-10T19:00:00+00:00", "", "AUD", "FJD", "100", "150", "0", ""],
         ["p2", "x", "x.aud_top", "observed", "2026-12-10T19:00:00+00:00", "", "AUD", "TOP", "100", "150", "0", ""],
-        ["p3", "x", "x.aud_wst", "observed", "2026-12-10T19:00:00+00:00", "", "AUD", "WST", "100", "150", "0", ""],
+        ["p3", "x", "x.aud_vuv", "observed", "2026-12-10T19:00:00+00:00", "", "AUD", "VUV", "100", "150", "0", ""],
     ]
     pd.DataFrame(rows, columns=cols).to_csv(tmp_path / "2026-12.csv", index=False)
     out = cost.compute_for_store(tmp_path).set_index("observation_id")
     assert out.loc["p1", "cost_status"] == "no_benchmark" and "Reserve Bank of Fiji" in out.loc["p1", "cost_reason"]
     assert out.loc["p2", "cost_status"] == "computed" and out.loc["p2", "benchmark_source"] == "nrbt"
-    assert out.loc["p3", "cost_status"] == "no_benchmark" and "'WST'" in out.loc["p3", "cost_reason"]
+    # VUV has no benchmark defined (Round 11 moved this case from WST, which now has CBS)
+    assert out.loc["p3", "cost_status"] == "no_benchmark" and "'VUV'" in out.loc["p3", "cost_reason"]
     # add an RBF rate for the day: now p1 computes against it
     rows.append(["b2", "rbf", "benchmarks.rbf", "observed", "2026-12-10T19:00:00+00:00",
                  "2026-12-10T00:00:00+00:00", "AUD", "FJD", "1", "1.5", "", "1.5"])
