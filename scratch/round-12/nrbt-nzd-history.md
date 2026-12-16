@@ -6,8 +6,8 @@ in CLAIMS I14 (updated) and H3 (updated).
 
 - Script: `scratch/round-12/nrbt_nzd_history.py`.
 - Tables: `scratch/round-12/nrbt-nzd-history-tables.md`. Every figure below comes from there.
-- Chart: `nrbt-nzd-history.svg`, written by the script. It is not committed, because an `.svg`
-  would be a new file type under `scratch/`. Rerun the script with an output folder to
+- Chart: `scratch/round-12/nrbt-nzd-history.svg`, written by the script (committed with the
+  maintainer's one-off approval for an `.svg` under `scratch/`). Rerun the script with an output folder to
   regenerate it.
 
 ## 1. Sources
