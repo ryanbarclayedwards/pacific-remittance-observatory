@@ -32,6 +32,7 @@ PROVIDER_ID = "orbitremit"
 COUNTRY_PAGES = {
     "TOP": ("https://www.orbitremit.com/tonga", "Tonga"),
     "FJD": ("https://www.orbitremit.com/fiji", "Fiji"),
+    "WST": ("https://www.orbitremit.com/samoa", "Samoa"),  # Round 11
 }
 
 # The footnote's label and the sentence that conditions it, exactly as served on 2026-12-10.
