@@ -91,12 +91,19 @@ def test_main_exits_nonzero_when_nothing_written(monkeypatch):
 
 @pytest.mark.parametrize("cid", list(run_mod.CONNECTORS))
 def test_registry_metadata_matches_connector_constants(cid):
-    """The static error-row metadata must not drift from the connector's own constants."""
+    """The static error-row metadata must not drift from the connector's own constants.
+
+    Every registered connector must import. A missing module, or an ImportError inside one (the
+    2026-10-03 outage: a dependency's ImportError in the NRBT connector), fails the suite. It was
+    a skip until Round 11 (reports/11-samoa.md §5.1), which let a registry entry pointing at a
+    missing module pass CI. collect/run.py still survives such a failure at run time, writing an
+    archived error row; the test suite must not."""
     meta = run_mod.CONNECTORS[cid]
     try:
         mod = importlib.import_module(meta["module"])
-    except ImportError:
-        pytest.skip(f"{cid} not importable in this environment")
+    except Exception as exc:  # noqa: BLE001 -- any import failure is a failure here
+        pytest.fail(f"registered connector {cid!r} cannot be imported from {meta['module']!r}: "
+                    f"{type(exc).__name__}: {exc}")
     er = meta["error_row"]
     assert er["source_url"] == mod.SOURCE_URL
     assert er["connector_version"] == mod.CONNECTOR_VERSION
