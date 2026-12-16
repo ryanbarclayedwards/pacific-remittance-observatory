@@ -165,3 +165,67 @@ def test_fetch_and_archive_catches_a_connection_failure_instead_of_raising(tmp_p
     assert result.status_code is None
     assert result.challenge is None
     assert result.archive_path.is_file()  # the failure itself was archived, not swallowed
+
+
+# Final URL and redirect chain in the archive envelope (report 11 section 10.1, 2026-12-16).
+# Mocked transports only: no request leaves the test.
+
+def _envelope(path):
+    import gzip
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _mock(routes):
+    """routes: {url: (status, headers, body)}."""
+    def handler(request):
+        status, headers, body = routes[str(request.url)]
+        return httpx.Response(status, headers=headers, content=body)
+    return httpx.MockTransport(handler)
+
+
+def test_single_redirect_records_final_url_and_one_hop(tmp_path, monkeypatch):
+    monkeypatch.setattr(archive_mod, "ARCHIVE_ROOT", tmp_path)
+    req, dst = "https://example.test/nz/page", "https://example.test/us/page"
+    t = _mock({req: (301, {"location": dst}, b""), dst: (200, {}, b"<html>price</html>")})
+    res = fetch_and_archive("p", req, transport=t)
+    env = _envelope(res.archive_path)
+    assert env["url"] == req
+    assert env["final_url"] == dst == res.final_url
+    assert env["redirects"] == [{"url": req, "status_code": 301, "location": dst}]
+    assert res.body_text == "<html>price</html>"
+
+
+def test_two_hop_redirect_records_both_hops_in_order(tmp_path, monkeypatch):
+    monkeypatch.setattr(archive_mod, "ARCHIVE_ROOT", tmp_path)
+    a, b, c = "https://example.test/a", "https://example.test/b", "https://example.test/c"
+    t = _mock({a: (302, {"location": b}, b""), b: (307, {"location": c}, b""), c: (200, {}, b"ok")})
+    env = _envelope(fetch_and_archive("p", a, transport=t).archive_path)
+    assert env["final_url"] == c
+    assert [(h["url"], h["status_code"], h["location"]) for h in env["redirects"]] == [(a, 302, b), (b, 307, c)]
+
+
+def test_no_redirect_still_records_both_keys(tmp_path, monkeypatch):
+    monkeypatch.setattr(archive_mod, "ARCHIVE_ROOT", tmp_path)
+    url = "https://example.test/plain"
+    res = fetch_and_archive("p", url, transport=_mock({url: (200, {}, b"ok")}))
+    env = _envelope(res.archive_path)
+    assert env["final_url"] == url == res.final_url
+    assert env["redirects"] == []
+
+
+def test_non_fetch_callers_envelope_unchanged(tmp_path, monkeypatch):
+    monkeypatch.setattr(archive_mod, "ARCHIVE_ROOT", tmp_path)
+    _, path = archive_bytes("p", "https://example.test/x", 200, {}, b"body")
+    assert "final_url" not in _envelope(path) and "redirects" not in _envelope(path)
+    _, path = archive_failure("p", "https://example.test/y", RuntimeError("boom"))
+    assert "final_url" not in _envelope(path) and "redirects" not in _envelope(path)
+
+
+def test_hash_is_over_body_only_so_redirect_metadata_changes_no_path(tmp_path, monkeypatch):
+    monkeypatch.setattr(archive_mod, "ARCHIVE_ROOT", tmp_path)
+    when = datetime(2026, 12, 16, tzinfo=timezone.utc)
+    sha_a, path_a = archive_bytes("p", "https://example.test/x", 200, {}, b"same", fetched_at=when)
+    sha_b, path_b = archive_bytes("q", "https://example.test/x", 200, {}, b"same", fetched_at=when,
+                                  final_url="https://example.test/y", redirects=[])
+    assert sha_a == sha_b and path_a.name == path_b.name

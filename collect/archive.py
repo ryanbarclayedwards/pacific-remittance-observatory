@@ -111,16 +111,28 @@ class FetchResult:
     fetched_at: datetime
     challenge: str | None
     connection_error: str | None = None
+    final_url: str | None = None  # the URL the body was served from, after any redirects
 
 
-def fetch(url: str, *, user_agent: str = USER_AGENT, timeout: float = 30.0) -> httpx.Response:
+def fetch(url: str, *, user_agent: str = USER_AGENT, timeout: float = 30.0,
+          transport: httpx.BaseTransport | None = None) -> httpx.Response:
     """A single honest GET. No retries, no header spoofing, no CAPTCHA/challenge handling.
 
     A non-200 response or a bot-challenge page is not retried here -- the caller decides what
     that means for availability_status. This function never tries to get past a block.
+
+    `transport` exists for tests only (an httpx.MockTransport); collection never passes it.
     """
-    with httpx.Client(headers={"User-Agent": user_agent}, timeout=timeout, follow_redirects=True) as client:
+    with httpx.Client(headers={"User-Agent": user_agent}, timeout=timeout, follow_redirects=True,
+                      transport=transport) as client:
         return client.get(url)
+
+
+def redirect_chain(resp: httpx.Response) -> list[dict]:
+    """One entry per redirect hop, in order: the hop's URL, status code and Location header as
+    sent. [] when the request was not redirected."""
+    return [{"url": str(h.url), "status_code": h.status_code, "location": h.headers.get("location")}
+            for h in resp.history]
 
 
 def archive_bytes(
@@ -131,6 +143,8 @@ def archive_bytes(
     body: bytes,
     *,
     fetched_at: datetime | None = None,
+    final_url: str | None = None,
+    redirects: list[dict] | None = None,
 ) -> tuple[str, Path]:
     """Hash the raw response body, wrap it with metadata, gzip it to
     archive/<provider>/<YYYY>/<MM>/<DD>/<sha256>.json.gz.
@@ -146,8 +160,16 @@ def archive_bytes(
     "utf-8"); anything that doesn't decode cleanly is stored base64-encoded (encoding "base64")
     instead, byte-for-byte recoverable either way.
 
+    `final_url` and `redirects` (from 2026-12-16, report 11 section 10.1): given by
+    fetch_and_archive() on every fetch, written into the envelope beside `url` -- even when
+    there was no redirect (final_url == url, redirects == []), so a missing key means
+    "archived before this change", never "not redirected". Non-fetch callers (ingests,
+    backfills, archive_failure) leave them out and their envelopes are unchanged. They are
+    metadata only: the hash is over the body, so they change no hash or path.
+
     Returns (sha256_hex, archive_path). Idempotent: fetching byte-identical content twice
-    writes the same file once.
+    writes the same file once -- the first envelope (url, fetched_at, final_url, redirects)
+    wins; archive files are never rewritten.
     """
     fetched_at = fetched_at or datetime.now(timezone.utc)
     sha256 = hashlib.sha256(body).hexdigest()
@@ -161,6 +183,8 @@ def archive_bytes(
 
     envelope = {
         "url": url,
+        **({"final_url": final_url, "redirects": redirects if redirects is not None else []}
+           if final_url is not None else {}),
         "fetched_at": fetched_at.isoformat(),
         "status_code": status_code,
         "headers": {k: v for k, v in headers.items()},
@@ -230,6 +254,7 @@ def fetch_and_archive(
     user_agent: str = USER_AGENT,
     timeout: float = 30.0,
     expected: tuple[str, ...] | None = None,
+    transport: httpx.BaseTransport | None = None,
 ) -> FetchResult:
     """The common fetch path every connector should use: fetch -> hash -> archive -> check for
     a challenge page, in one call. Always archives the response, even a challenge page -- a
@@ -247,7 +272,7 @@ def fetch_and_archive(
     """
     fetched_at = datetime.now(timezone.utc)
     try:
-        resp = fetch(url, user_agent=user_agent, timeout=timeout)
+        resp = fetch(url, user_agent=user_agent, timeout=timeout, transport=transport)
     except Exception as exc:  # noqa: BLE001 -- deliberately broad: any network-level failure
         sha256, path = archive_failure(provider_slug, url, exc, fetched_at=fetched_at)
         return FetchResult(
@@ -261,8 +286,10 @@ def fetch_and_archive(
             challenge=None,
             connection_error=f"{type(exc).__name__}: {exc}",
         )
+    final_url = str(resp.url)
     sha256, path = archive_bytes(
-        provider_slug, url, resp.status_code, dict(resp.headers), resp.content, fetched_at=fetched_at
+        provider_slug, url, resp.status_code, dict(resp.headers), resp.content, fetched_at=fetched_at,
+        final_url=final_url, redirects=redirect_chain(resp),
     )
     try:
         body_text = read_archived_body(path)
@@ -282,4 +309,5 @@ def fetch_and_archive(
         archive_path=path,
         fetched_at=fetched_at,
         challenge=challenge,
+        final_url=final_url,
     )
