@@ -87,6 +87,15 @@ export function benchmarkNotes(html, benchRows, destination) {
       <strong>${first}</strong>, the day collection began. Nothing before that date is shown, and nothing is
       filled in. See <code>CLAIMS.md</code> I2.`})
   }
+  const cbs = benchRows.filter(d => d.provider_id === "cbs")
+  if (destination === "WST" && cbs.length) {
+    const first = cbs.map(d => (d.provider_quote_timestamp || d.collected_at).slice(0, 10)).sort()[0]
+    notes.push({title: "Samoa benchmark: history not yet imported", body: html`The Central Bank of Samoa
+      publishes a daily history back to 2008, but it has not been imported yet, so this benchmark series
+      starts on <strong>${first}</strong>, the day collection began. Nothing before that date is shown, and
+      nothing is filled in. The bank calls its rates "indicative"; they are shown as published. See
+      <code>CLAIMS.md</code> I13.`})
+  }
   return notes
 }
 

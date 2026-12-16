@@ -57,7 +57,7 @@ autoOrder = Array.from(d3.rollup(observed.filter(isProviderRow), v => d3.min(v, 
   .sort((a, b) => d3.ascending(a[1], b[1])).map(([name]) => name)
 SLOTS = ["#f47230", "#00b894", "#f2a600", "#ee7fac"]  // categorical slots 2-5 (slot 1, blue, is the 2023 audit); validated light and dark, 2026-12-14
 autoLabel = name => autoOrder.indexOf(name) < SLOTS.length ? `Automated: ${name}` : "Automated: other providers"
-BENCH_SHORT = ({nrbt: "NRBT", rbf: "RBF"})
+BENCH_SHORT = ({nrbt: "NRBT", rbf: "RBF", cbs: "CBS"})
 benchLabel = d => `${BENCH_SHORT[d.provider_id] ?? d.provider_name_raw} benchmark`
 ```
 

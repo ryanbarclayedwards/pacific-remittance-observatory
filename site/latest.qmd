@@ -161,7 +161,7 @@ orbitStatements.length === 0
 
 **Why OrbitRemit's total cost is not shown.** The rates in the table above are rates for **new
 customers**, and a new customer's first transfer is fee-free when paid by bank transfer or
-PayID. The stated per-transaction fee ($4 to Tonga, $1 to Fiji) is what customers pay on later
+PayID. The stated per-transaction fee ($4 to Tonga, $1 to Fiji, $2 to Samoa) is what customers pay on later
 transfers, and OrbitRemit's pages do not say what exchange rate those customers get: above
 $500, its terms say the table shows "an Effective Rate", "the blended average of the Promo Rate
 (applied to the first $500 AUD/NZD) and the Standard Rate (applied to the remaining amount)".
@@ -212,6 +212,9 @@ compared only with its own country's bank, never another's.
 
 ```{ojs}
 //| output: false
+// "Date the bank says it applies": provider_quote_timestamp first (RBF, CBS: the stated date,
+// date-only convention), then source_last_updated (NRBT stores its stated date there). CBS's
+// source_last_updated is its CMS update time in UTC, which falls on the previous UTC day.
 benchAll = rows.filter(d => isBenchmark(d) && d.availability_status === "observed")
 benchRows = Array.from(d3.rollup(benchAll, v => d3.greatest(v, d => d.collected_at), d => d.provider_id, d => d.origin_currency))
   .flatMap(([, m]) => Array.from(m.values()))
@@ -226,6 +229,6 @@ html`${Array.from(new Set(benchRows.map(d => d.destination_currency))).flatMap(c
 html`<table class="obs-table table table-sm">
 <thead><tr><th>Bank</th><th>Rate</th><th>Value</th><th>Date the bank says it applies</th><th>Collected at</th></tr></thead>
 <tbody>${benchRows.map(d => html`<tr><td>${d.provider_name_raw}</td><td>1 ${d.origin_currency} in ${d.destination_currency}</td>
-  <td class="num">${fmtNum(num(d.provider_fx_rate), 4)}</td><td>${(/^\d{4}-\d{2}-\d{2}T/.test(d.source_last_updated || "") ? d.source_last_updated.slice(0, 10) : d.source_last_updated) || (d.provider_quote_timestamp || "").slice(0, 10) || "—"}</td>
+  <td class="num">${fmtNum(num(d.provider_fx_rate), 4)}</td><td>${(d.provider_quote_timestamp || "").slice(0, 10) || (/^\d{4}-\d{2}-\d{2}T/.test(d.source_last_updated || "") ? d.source_last_updated.slice(0, 10) : d.source_last_updated) || "—"}</td>
   <td>${fmtTs(d.collected_at)}<br><span class="status-note">${ageDays(d.collected_at)} days old at build time</span></td></tr>`)}</tbody></table>`
 ```
