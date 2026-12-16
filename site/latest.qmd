@@ -6,7 +6,7 @@ page-layout: full
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, isActiveIn, RETIRED, RETIRED_FALLBACK} from "./common.js"
+import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, isActiveIn, RETIRED, RETIRED_FALLBACK, ACROSS_DESTINATIONS, nzdTopFlag} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -60,7 +60,7 @@ costCell = d => {
   if (c.cost_status === "fee_unknown" && d.fee_statement) return html`<span class="status-note">Not computed: the stated fee is for a different customer than this rate (see <a href="#orbitremits-fee">OrbitRemit's fee</a>)</span>`
   if (c.cost_status !== "computed") return html`<span class="status-note" title="${c.cost_reason}">Not computed: ${SHORT[c.cost_status] ?? c.cost_status}</span>`
   const cf = /^true$/i.test(c.benchmark_is_carried_forward)
-  return html`${fmtNum(num(c.cost_pct))}%${cf ? html`<br><span class="status-note">benchmark carried forward ${c.benchmark_age_days} day(s), from ${c.benchmark_source_date}</span>` : ""}`
+  return html`${fmtNum(num(c.cost_pct))}%${cf ? html`<br><span class="status-note">benchmark carried forward ${c.benchmark_age_days} day(s), from ${c.benchmark_source_date}</span>` : ""}${nzdTopFlag(html, d)}`
 }
 ```
 
@@ -100,7 +100,9 @@ html`<table class="obs-table table table-sm">
 ```
 
 ::: {.status-note}
-**Reading this table.** A fee shown as "Not stated by source" is unknown, not zero, and total
+**Reading this table.** Total cost is comparable within one destination, not across
+destinations: each is measured against a different central bank (see
+[Benchmarks](#benchmarks-receiving-country-central-banks)). A fee shown as "Not stated by source" is unknown, not zero, and total
 cost is not computed for that row: the cost formula (Methodology §2.2) only includes a fee if
 it was taken out before the amount received, so with the fee unknown it could understate the
 cost. OrbitRemit's rates are **new-customer rates**: a promotional rate on the first $500 of a
@@ -197,7 +199,7 @@ scenLatest.length === 0
         <th>Fee</th><th>Total cost (cost_pct)</th><th>Basis</th><th>Collected at</th></tr></thead><tbody>
       ${sc.map(d => html`<tr><td><strong>OrbitRemit: scenario</strong><br><span class="status-note">${d.scenario_label}</span></td>
         <td class="num">${fmtNum(num(d.amount_sent))} ${o}</td><td class="num headline">${fmtNum(num(d.amount_received))} ${dst}</td>
-        <td>0 <span class="status-note">(first transfer only)</span></td><td>${scenCost(d)}</td>
+        <td>0 <span class="status-note">(first transfer only)</span></td><td>${scenCost(d)}${d.cost_status === "computed" ? nzdTopFlag(html, d) : ""}</td>
         <td><span class="status-note">${d.rate_basis === "promotional" ? "Promotional rate on the whole amount" : "Blend: promotional rate on the first $500, standard rate on the rest"}</span></td>
         <td>${fmtTs(d.collected_at)}</td></tr>`)}
       </tbody></table>`
@@ -209,6 +211,12 @@ scenLatest.length === 0
 Reference rates, not providers. Cost figures compare what a provider delivers with what the
 receiving country's central bank rate would deliver (Methodology §2.3). Each corridor is
 compared only with its own country's bank, never another's.
+
+```{ojs}
+md`**${ACROSS_DESTINATIONS}** Comparing the three central banks' rates through their US dollar
+rates shows they agree on the Australian dollar, but not on how each values its own currency
+(\`CLAIMS.md\` I14).`
+```
 
 ```{ojs}
 //| output: false

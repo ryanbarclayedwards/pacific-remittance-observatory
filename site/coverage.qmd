@@ -64,10 +64,27 @@ BNZ, bank prices may be systematically missing from this observatory, which woul
 providers it does observe even less representative of the market. Sources: `PROVIDERS.md` ("Banks from a cloud collector")
 and `CLAIMS.md` I10.
 
+### No bank's price is collected from New Zealand
+
+The collector covers three destinations: Tonga, Fiji and Samoa. **From New Zealand, no bank's
+price is collected for any of them.** That includes New Zealand → Samoa, which was 13% of the
+comparisons on Send Money Pacific between August 2021 and May 2023, more than any corridor
+except one (`CLAIMS.md` B13). Only two money transfer operators, OrbitRemit and Wise, are
+collected on that corridor. For the New Zealand banks:
+
+- **BNZ:** unreachable from the collector (above).
+- **ANZ (New Zealand), Westpac (New Zealand) and ASB:** they block automated access.
+- **Kiwibank:** its rate is loaded by a script, and when it was checked in September 2026 the
+  figure could not be read from the page itself. It has not been re-checked since.
+
+From Australia, ANZ (Australia) is collected for all three destinations. Source: the register
+below.
+
 ## Most of the cheapest providers in 2023 cannot be observed now
 
-In the 2023 manual audit, **almost every provider that delivered the most money on any day,
-on either corridor, is one this observatory cannot currently observe.** On New Zealand → Tonga
+The 2023 manual audit covered Tonga only. In it, **almost every provider that delivered the most money on any day,
+on either corridor (Australia → Tonga and New Zealand → Tonga), is one this observatory cannot
+currently observe.** On New Zealand → Tonga
 these were mostly the corridor specialists KlickEx and 'Ave Pa'anga Pau, and none of them can be
 observed now. On Australia → Tonga it was mostly Ria, a global money transfer operator. The one
 exception is **ANZ (Australia)**, collected since 13 December 2026. It appears only as a price
@@ -108,7 +125,9 @@ each day, for a fixed A$200 or NZ$200. Ranking by amount received needs no bench
 
 The prices shown here are **not** the cheapest way to send money to Tonga, and should not be
 read as typical of the market. They come from the providers that publish prices openly, which
-in 2023 were mostly not the ones offering the best deals. An average or ranking built from the
+in 2023 were mostly not the ones offering the best deals. That evidence is for Tonga only. For
+Fiji and Samoa the project has no comparable record, so it cannot say whether the same is true
+there, and the same caution applies. An average or ranking built from the
 observable providers alone would probably **overstate** what a well-informed sender pays.
 This is why the site shows individual observations with their provider and method, and no
 market-wide average.

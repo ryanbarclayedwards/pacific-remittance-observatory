@@ -67,6 +67,14 @@ export function collectingNow(rows, active = () => true) {
   }
 }
 
+// Costs are comparable within a destination, not across destinations (CLAIMS I14).
+export const ACROSS_DESTINATIONS = "Each destination is measured against a different central bank's published rate (Tonga: NRBT; Fiji: RBF; Samoa: CBS), and those rates are not the same kind of figure. Costs are comparable within one destination, not across destinations."
+
+// NRBT's NZD rate sits about 1.2-1.35% above the NZD/USD that RBF, CBS and ANZ imply (CLAIMS I14).
+export const NZD_TOP_OFFSET = "NRBT's NZD rate sits about 1.2–1.35% above what other banks' rates imply, so New Zealand → Tonga costs may be overstated by about 1.2–1.3 percentage points (CLAIMS.md I14)."
+export const nzdTopFlag = (html, d) => d.origin_currency === "NZD" && d.destination_currency === "TOP"
+  ? html`<br><span class="status-note">May be overstated by about 1.2–1.3 points: see <a href="#nzd-tonga-benchmark">NRBT's NZD rate</a></span>` : ""
+
 // Notes that must travel with any chart or table showing a given benchmark series.
 // html is Observable's html tagged template, passed in by the page.
 export function benchmarkNotes(html, benchRows, destination) {
@@ -78,6 +86,9 @@ export function benchmarkNotes(html, benchRows, destination) {
       days, above the AUD rate), and 7 Sep 2026. They are drawn exactly as stored, neither smoothed nor removed,
       while the cause is checked (possibly the bank's own figures, possibly how they were read). See
       <code>CLAIMS.md</code> H3.`})
+    notes.push({title: "NZD benchmark: offset against other banks", body: html`<span id="nzd-tonga-benchmark"></span>${NZD_TOP_OFFSET}
+      Checked on 10–16 December 2026, the days on which other banks' rates are also archived. The cause is not known. Costs are
+      shown exactly as computed and are not adjusted.`})
   }
   const rbf = benchRows.filter(d => d.provider_id === "rbf")
   if (destination === "FJD" && rbf.length) {
