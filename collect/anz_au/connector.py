@@ -1,4 +1,4 @@
-"""ANZ (Australia) -- AUD -> FJD and AUD -> TOP, Tier 1 client_api (Round 10).
+"""ANZ (Australia) -- AUD -> FJD, AUD -> TOP (Round 10) and AUD -> WST (Round 11), Tier 1 client_api.
 
 A **reconstructed** quote, never a live one (CLAUDE.md section 3, section 6 item 10). It is
 built the way ANZ's own public converter builds its estimate, from two public files the
@@ -17,7 +17,7 @@ connector mirrors:
 - ANZ transfer fee, in AUD, added to the amount payable (total payable = amount + fee): from
   transferFeeTable, Internet Banking, Pacific country, sent in foreign currency, under A$10k.
 - estimated received = converted - estimated correspondent fee for (destination, currency).
-When built, both fees were 0 for FJD to Fiji and TOP to Tonga, so amount_received is simply
+When built, both fees were 0 for FJD to Fiji and TOP to Tonga (and, Round 11, WST to Samoa), so amount_received is simply
 amount x ttsel. If either becomes non-zero, it is applied exactly as ANZ's converter applies it,
 and stated in status_detail.
 
@@ -49,13 +49,15 @@ PROVIDER_NAME_CANONICAL = "ANZ (Australia)"
 SOURCE_URL = "https://www.anz.com/productdata/fxrates/fxrates.asp"
 FEES_URL = "https://www.anz.com.au/content/dam/anzcomau/configs/tools/fx.js"
 CONNECTOR_ID = "anz_au"
-CONNECTOR_VERSION = "0.1.0"
+CONNECTOR_VERSION = "0.2.0"  # 0.2.0 (Round 11): adds AUD -> WST
 METHODOLOGY_VERSION = "0.13"
 ARCHIVE_SLUG = PROVIDER_ID  # archive/anz-australia/, like every other provider
 
 AMOUNTS_AUD = (200.0, 500.0, 1000.0)
 # destination currency -> (ISO3, fx.js country name)
-CORRIDORS = {"FJD": ("FJI", "fiji"), "TOP": ("TON", "tonga")}
+# WST added in Round 11, after the Central Bank of Samoa benchmark was observed from GitHub Actions
+# (run 49564323457): no WST row is collected without a benchmark (maintainer rule).
+CORRIDORS = {"FJD": ("FJI", "fiji"), "TOP": ("TON", "tonga"), "WST": ("WSM", "samoa")}
 OPTION_NAME = "ANZ Internet Banking, sent in foreign currency"
 THRESHOLD_AUD = 10000.0
 

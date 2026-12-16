@@ -174,7 +174,7 @@ CONNECTORS: dict[str, dict] = {
         "provider_slug": "anz-australia",
         "error_row": {
             "source_url": "https://www.anz.com/productdata/fxrates/fxrates.asp",
-            "connector_version": "0.1.0",
+            "connector_version": "0.2.0",
             "methodology_version": "0.13",
             "collection_method": "client_api",
             "origin_country_iso3": "AUS",

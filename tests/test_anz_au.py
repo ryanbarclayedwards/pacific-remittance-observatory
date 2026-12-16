@@ -28,6 +28,7 @@ def test_rates_exact(text, eff, fjd, top):
 def test_fees_exact_and_file_date_is_not_the_schedule_date():
     assert anz.parse_fees(FEES, "fiji", "FJD")[:2] == (0.0, 0.0)
     assert anz.parse_fees(FEES, "tonga", "TOP")[:2] == (0.0, 0.0)
+    assert anz.parse_fees(FEES, "samoa", "WST")[:2] == (0.0, 0.0)  # Round 11
     assert anz.fee_file_effective(FEES) == "2016/12/19 19:21:03 UTC"
 
 
@@ -44,7 +45,7 @@ def _build(currency="TOP", **kw):
     return anz.build_observations(**args)
 
 
-@pytest.mark.parametrize("currency,rate,iso3", [("FJD", 1.4618, "FJI"), ("TOP", 1.5469, "TON")])
+@pytest.mark.parametrize("currency,rate,iso3", [("FJD", 1.4618, "FJI"), ("TOP", 1.5469, "TON"), ("WST", 1.7194, "WSM")])
 def test_rows_reconstructed_valid_and_traced_to_both_files(currency, rate, iso3):
     rows = _build(currency)
     assert [r["amount_sent"] for r in rows] == [200.0, 500.0, 1000.0]
@@ -103,8 +104,8 @@ def test_run_end_to_end_offline(monkeypatch):
     monkeypatch.setattr(anz, "fetch_and_archive", lambda slug, url, **k: _res(url, body=bodies[url]))
     rows = anz.run("run-test")
     assert sorted({(r["destination_currency"], r["availability_status"]) for r in rows}) == [
-        ("FJD", "observed"), ("TOP", "observed")]
-    assert len(rows) == 6
+        ("FJD", "observed"), ("TOP", "observed"), ("WST", "observed")]
+    assert len(rows) == 9
 
 
 @pytest.mark.parametrize("kw,status,needle", [
@@ -116,7 +117,7 @@ def test_run_end_to_end_offline(monkeypatch):
 def test_rate_feed_failures_give_one_honest_row_per_corridor(monkeypatch, kw, status, needle):
     monkeypatch.setattr(anz, "fetch_and_archive", lambda slug, url, **k: _res(url, **kw))
     rows = anz.run("run-test")
-    assert [r["destination_currency"] for r in rows] == ["FJD", "TOP"]
+    assert [r["destination_currency"] for r in rows] == ["FJD", "TOP", "WST"]
     for r in rows:
         assert r["availability_status"] == status and needle in r["status_detail"]
         assert r["amount_received"] is None
