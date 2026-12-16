@@ -249,7 +249,7 @@ output in `scratch/round-11/cost-run-20261216T085345Z-b39ad3e3.md`.
 
 ## 5. Decisions I did not make
 
-1. **The registry test skips a connector whose module cannot be imported.**
+1. **[DECIDED 2026-12-16: fail, not skip. Done in 42ebbd0: any import failure of a registered connector fails the suite, mutation-checked.]** **The registry test skips a connector whose module cannot be imported.**
    `tests/test_run.py::test_registry_metadata_matches_connector_constants` does
    `except ImportError: pytest.skip(...)`. In this round a registered connector with no module
    reported `13 passed, 2 skipped` rather than failing (§6.4). In CI, a registry entry pointing
