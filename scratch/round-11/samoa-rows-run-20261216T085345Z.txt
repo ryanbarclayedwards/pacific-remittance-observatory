@@ -1,0 +1,23 @@
+benchmarks.cbs | AUD->WST | 1.0 | 1.8447121326716966 | null | 1.8447121326716966 | 2026-12-16T00:00:00+00:00 | 2026-12-15T20:11:33.609000+00:00 | 2026-12-16T08:53:51 | 0.1.0 | fa61f94f2e37 |  | 
+benchmarks.cbs | NZD->WST | 1.0 | 1.5358152107138467 | null | 1.5358152107138467 | 2026-12-16T00:00:00+00:00 | 2026-12-15T20:11:33.609000+00:00 | 2026-12-16T08:53:51 | 0.1.0 | fa61f94f2e37 |  | 
+wise.aud_wst | AUD->WST | 1000.0 | 1728.01 | 52.14 | 1.82306 | 2026-12-16T08:53:57+00:00 |  | 2026-12-16T08:53:57 | 0.1.0 | 06829e35a003 |  | ency. Quote time is Wise's own 'dateCollected'. Pay-in method not stated (funding_method null). Only Wise's own entry was read; the same page's quotes for other firms are Wise's data and are not used.
+wise.nzd_wst | NZD->WST | 1000.0 | 1436.96 | 54.28 | 1.51943 | 2026-12-16T08:53:57+00:00 |  | 2026-12-16T08:53:57 | 0.1.0 | 2fd2af8acd28 |  | rency-converter/nzd-to-wst-rate states its canonical URL as https://wise.com/us/currency-converter/nzd-to-wst-rate (Wise redirected the request to a different locale's page; the quote is that page's).
+orbitremit.aud_wst | AUD->WST | 5.0 | 9.14 | null | 1.828 |  |  | 2026-12-16T08:53:58 | 0.1.0 | e6bda2594be4 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.aud_wst | AUD->WST | 10.0 | 18.29 | null | 1.829 |  |  | 2026-12-16T08:53:58 | 0.1.0 | e6bda2594be4 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.aud_wst | AUD->WST | 25.0 | 45.72 | null | 1.8288 |  |  | 2026-12-16T08:53:58 | 0.1.0 | e6bda2594be4 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.aud_wst | AUD->WST | 50.0 | 91.45 | null | 1.829 |  |  | 2026-12-16T08:53:58 | 0.1.0 | e6bda2594be4 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.aud_wst | AUD->WST | 100.0 | 182.9 | null | 1.829 |  |  | 2026-12-16T08:53:58 | 0.1.0 | e6bda2594be4 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.aud_wst | AUD->WST | 500.0 | 914.48 | null | 1.8289600000000001 |  |  | 2026-12-16T08:53:58 | 0.1.0 | e6bda2594be4 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.aud_wst | AUD->WST | 1000.0 | 1799.76 | null | 1.79976 |  |  | 2026-12-16T08:53:58 | 0.1.0 | e6bda2594be4 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.aud_wst | AUD->WST | 5000.0 | 8882.0 | null | 1.7764 |  |  | 2026-12-16T08:53:58 | 0.1.0 | e6bda2594be4 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.nzd_wst | NZD->WST | 5.0 | 7.62 | null | 1.524 |  |  | 2026-12-16T08:53:59 | 0.1.0 | f9bb13f682d3 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.nzd_wst | NZD->WST | 10.0 | 15.24 | null | 1.524 |  |  | 2026-12-16T08:53:59 | 0.1.0 | f9bb13f682d3 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.nzd_wst | NZD->WST | 25.0 | 38.1 | null | 1.524 |  |  | 2026-12-16T08:53:59 | 0.1.0 | f9bb13f682d3 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.nzd_wst | NZD->WST | 50.0 | 76.2 | null | 1.524 |  |  | 2026-12-16T08:53:59 | 0.1.0 | f9bb13f682d3 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.nzd_wst | NZD->WST | 100.0 | 152.4 | null | 1.524 |  |  | 2026-12-16T08:53:59 | 0.1.0 | f9bb13f682d3 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.nzd_wst | NZD->WST | 500.0 | 761.98 | null | 1.52396 |  |  | 2026-12-16T08:53:59 | 0.1.0 | f9bb13f682d3 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.nzd_wst | NZD->WST | 1000.0 | 1499.62 | null | 1.49962 |  |  | 2026-12-16T08:53:59 | 0.1.0 | f9bb13f682d3 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+orbitremit.nzd_wst | NZD->WST | 5000.0 | 7400.78 | null | 1.480156 |  |  | 2026-12-16T08:53:59 | 0.1.0 | f9bb13f682d3 | Sending WST from Australia or New Zealand with OrbitRemit co | 
+anz_au | AUD->WST | 200.0 | 341.86 | 0.0 | 1.7093 |  | 2026-12-15T19:30:15+00:00 | 2026-12-16T08:54:00 | 0.2.0 | e505594b3c55 |  | 
+anz_au | AUD->WST | 500.0 | 854.65 | 0.0 | 1.7093 |  | 2026-12-15T19:30:15+00:00 | 2026-12-16T08:54:00 | 0.2.0 | e505594b3c55 |  | 
+anz_au | AUD->WST | 1000.0 | 1709.3 | 0.0 | 1.7093 |  | 2026-12-15T19:30:15+00:00 | 2026-12-16T08:54:00 | 0.2.0 | e505594b3c55 |  | 
