@@ -169,6 +169,41 @@ CONNECTORS: dict[str, dict] = {
             "provider_name_raw": "Wise",
         },
     },
+    # Round 11: Wise Samoa, after benchmarks.cbs was observed from GitHub Actions.
+    "wise.aud_wst": {
+        "module": "collect.wise.aud_wst",
+        "provider_slug": "wise",
+        "error_row": {
+            "source_url": "https://wise.com/au/currency-converter/aud-to-wst-rate",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.13",
+            "collection_method": "public_quote",
+            "origin_country_iso3": "AUS",
+            "origin_currency": "AUD",
+            "destination_country_iso3": "WSM",
+            "destination_currency": "WST",
+            "amount_sent": 1000.0,
+            "provider_id": "wise",
+            "provider_name_raw": "Wise",
+        },
+    },
+    "wise.nzd_wst": {
+        "module": "collect.wise.nzd_wst",
+        "provider_slug": "wise",
+        "error_row": {
+            "source_url": "https://wise.com/nz/currency-converter/nzd-to-wst-rate",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.13",
+            "collection_method": "public_quote",
+            "origin_country_iso3": "NZL",
+            "origin_currency": "NZD",
+            "destination_country_iso3": "WSM",
+            "destination_currency": "WST",
+            "amount_sent": 1000.0,
+            "provider_id": "wise",
+            "provider_name_raw": "Wise",
+        },
+    },
     # Round 11: OrbitRemit Samoa, after benchmarks.cbs was observed from GitHub Actions.
     "orbitremit.aud_wst": {
         "module": "collect.orbitremit.aud_wst",

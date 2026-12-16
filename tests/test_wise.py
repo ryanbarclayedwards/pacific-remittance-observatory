@@ -12,7 +12,7 @@ import pytest
 
 import collect.wise.corridor as core
 from collect.archive import FetchResult
-from collect.wise import aud_fjd, nzd_top
+from collect.wise import aud_fjd, aud_wst, nzd_top, nzd_wst
 from normalise.validate import build_validator, load_schema
 
 FX = Path(__file__).parent / "fixtures" / "wise"
@@ -21,13 +21,16 @@ PAGES = {
     ("aud_fjd", "2026-12-13"): (aud_fjd.CORRIDOR, 1.51686, 53.21, 1436.15, "2026-12-13T09:47:30+00:00"),
     ("nzd_top", "2026-12-10"): (nzd_top.CORRIDOR, 1.30784, 54.37, 1236.73, "2026-12-10T07:31:46+00:00"),
     ("nzd_top", "2026-12-13"): (nzd_top.CORRIDOR, 1.30146, 57.97, 1226.01, "2026-12-13T09:47:52+00:00"),
+    # Round 11, Samoa (triage pages, scratch/round-11/triage/wise/)
+    ("aud_wst", "2026-12-14"): (aud_wst.CORRIDOR, 1.85223, 56.13, 1748.26, "2026-12-14T03:50:07+00:00"),
+    ("nzd_wst", "2026-12-14"): (nzd_wst.CORRIDOR, 1.52837, 58.35, 1439.19, "2026-12-14T03:49:44+00:00"),
 }
 NOW = datetime(2026, 12, 13, 10, tzinfo=timezone.utc)
 NEXT_RE = re.compile(r'(<script id="__NEXT_DATA__"[^>]*>)(.*?)(</script>)', re.S)
 
 
 def _page(slug, day):
-    name = {"aud_fjd": "aud-to-fjd", "nzd_top": "nzd-to-top"}[slug]
+    name = {"aud_fjd": "aud-to-fjd", "nzd_top": "nzd-to-top", "aud_wst": "aud-to-wst", "nzd_wst": "nzd-to-wst"}[slug]
     return (FX / f"{name}-{day}.html").read_text(encoding="utf-8")
 
 
@@ -153,8 +156,8 @@ def test_served_locale_disclosed_only_when_redirected(key, tmp_path):
                                archive_path=core.ARCHIVE_ROOT / "wise" / "x.json.gz",
                                collected_at=NOW, collection_run_id="run-test", canonical=canonical)
     build_validator(load_schema()).validate(r)
-    if key[0] == "nzd_top":
-        assert canonical == "https://wise.com/us/currency-converter/nzd-to-top-rate"
+    if key[0].startswith("nzd_"):
+        assert canonical == c.source_url.replace("/nz/", "/us/")
         assert f"states its canonical URL as {canonical}" in r["status_detail"]
         assert c.source_url in r["status_detail"]
     else:
