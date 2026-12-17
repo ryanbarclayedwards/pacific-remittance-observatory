@@ -75,6 +75,13 @@ export const NZD_TOP_OFFSET = "NRBT's NZD rate sits about 1.2–1.35% above what
 export const nzdTopFlag = (html, d) => d.origin_currency === "NZD" && d.destination_currency === "TOP"
   ? html`<br><span class="status-note">May be overstated by about 1.2–1.3 points: see <a href="#nzd-tonga-benchmark">NRBT's NZD rate</a></span>` : ""
 
+// Benchmark quality flag (METHODOLOGY v0.14 section 2.3): the matched benchmark rate moved 3%+
+// alone that day, a possible error in the bank's published figure. Shown, never hidden or fixed.
+export const isFlagged = v => /^true$/i.test(String(v ?? ""))
+export const FLAG_NOTE = "Benchmark flagged: the bank's rate for this currency moved 3% or more while its other currencies moved under 1%, which may be an error in its published figure. The cost is shown as computed; the rate is not corrected (Methodology §2.3)."
+export const flagNote = (html, v) => isFlagged(v)
+  ? html`<br><span class="status-note"><strong>Benchmark flagged</strong> (possible error in the bank's published rate; see Methodology §2.3)</span>` : ""
+
 // Notes that must travel with any chart or table showing a given benchmark series.
 // html is Observable's html tagged template, passed in by the page.
 export function benchmarkNotes(html, benchRows, destination) {

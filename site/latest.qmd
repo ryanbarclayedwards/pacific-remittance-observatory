@@ -6,7 +6,7 @@ page-layout: full
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, isActiveIn, RETIRED, RETIRED_FALLBACK, ACROSS_DESTINATIONS, nzdTopFlag} from "./common.js"
+import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, isActiveIn, RETIRED, RETIRED_FALLBACK, ACROSS_DESTINATIONS, nzdTopFlag, flagNote, isFlagged, FLAG_NOTE} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -60,7 +60,7 @@ costCell = d => {
   if (c.cost_status === "fee_unknown" && d.fee_statement) return html`<span class="status-note">Not computed: the stated fee is for a different customer than this rate (see <a href="#orbitremits-fee">OrbitRemit's fee</a>)</span>`
   if (c.cost_status !== "computed") return html`<span class="status-note" title="${c.cost_reason}">Not computed: ${SHORT[c.cost_status] ?? c.cost_status}</span>`
   const cf = /^true$/i.test(c.benchmark_is_carried_forward)
-  return html`${fmtNum(num(c.cost_pct))}%${cf ? html`<br><span class="status-note">benchmark carried forward ${c.benchmark_age_days} day(s), from ${c.benchmark_source_date}</span>` : ""}${nzdTopFlag(html, d)}`
+  return html`${fmtNum(num(c.cost_pct))}%${cf ? html`<br><span class="status-note">benchmark carried forward ${c.benchmark_age_days} day(s), from ${c.benchmark_source_date}</span>` : ""}${flagNote(html, c.benchmark_quality_flag)}${nzdTopFlag(html, d)}`
 }
 ```
 
@@ -184,7 +184,7 @@ scenLatest = Array.from(d3.rollup(scenarios, v => d3.greatest(v, d => d.collecte
 scenCorridors = Array.from(new Set(scenLatest.map(d => `${d.origin_currency}|${d.destination_currency}`))).sort()
 scenCost = c => c.cost_status !== "computed"
   ? html`<span class="status-note" title="${c.cost_reason}">Not computed: ${SHORT[c.cost_status] ?? c.cost_status}</span>`
-  : html`${fmtNum(num(c.cost_pct))}%${/^true$/i.test(c.benchmark_is_carried_forward) ? html`<br><span class="status-note">benchmark from ${c.benchmark_source_date} (${c.benchmark_age_days} day(s) earlier)</span>` : ""}`
+  : html`${fmtNum(num(c.cost_pct))}%${/^true$/i.test(c.benchmark_is_carried_forward) ? html`<br><span class="status-note">benchmark from ${c.benchmark_source_date} (${c.benchmark_age_days} day(s) earlier)</span>` : ""}${flagNote(html, c.benchmark_quality_flag)}`
 ```
 
 ```{ojs}
@@ -237,6 +237,6 @@ html`${Array.from(new Set(benchRows.map(d => d.destination_currency))).flatMap(c
 html`<table class="obs-table table table-sm">
 <thead><tr><th>Bank</th><th>Rate</th><th>Value</th><th>Date the bank says it applies</th><th>Collected at</th></tr></thead>
 <tbody>${benchRows.map(d => html`<tr><td>${d.provider_name_raw}</td><td>1 ${d.origin_currency} in ${d.destination_currency}</td>
-  <td class="num">${fmtNum(num(d.provider_fx_rate), 4)}</td><td>${(d.provider_quote_timestamp || "").slice(0, 10) || (/^\d{4}-\d{2}-\d{2}T/.test(d.source_last_updated || "") ? d.source_last_updated.slice(0, 10) : d.source_last_updated) || "—"}</td>
+  <td class="num">${fmtNum(num(d.provider_fx_rate), 4)}${isFlagged(d.benchmark_quality_flag) ? html`<br><span class="status-note">${FLAG_NOTE}</span>` : ""}</td><td>${(d.provider_quote_timestamp || "").slice(0, 10) || (/^\d{4}-\d{2}-\d{2}T/.test(d.source_last_updated || "") ? d.source_last_updated.slice(0, 10) : d.source_last_updated) || "—"}</td>
   <td>${fmtTs(d.collected_at)}<br><span class="status-note">${ageDays(d.collected_at)} days old at build time</span></td></tr>`)}</tbody></table>`
 ```

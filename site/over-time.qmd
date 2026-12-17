@@ -5,7 +5,7 @@ toc: true
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, ACROSS_DESTINATIONS, NZD_TOP_OFFSET} from "./common.js"
+import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, ACROSS_DESTINATIONS, NZD_TOP_OFFSET, isFlagged, FLAG_NOTE} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -200,9 +200,14 @@ costRows.length === 0 ? md`*No total cost can be computed for ${place(dest)} yet
     Plot.ruleY([0], {stroke: "currentColor", strokeOpacity: 0.4}),
     Plot.dot(costRows, {x: day, y: "cost", fx: "origin_currency", symbol: d => d.carried ? "Benchmark carried forward" : "Same-day benchmark",
       stroke: costLabel, fill: d => d.carried ? "none" : costLabel(d), fillOpacity: 0.5, r: 3,
-      channels: {Provider: "provider_name_raw", Source: "source_url", Benchmark: d => d.c.benchmark_source, "Benchmark from": d => d.c.benchmark_source_date, "Days carried forward": d => d.c.benchmark_age_days}, tip: true})
+      channels: {Provider: "provider_name_raw", Source: "source_url", Benchmark: d => d.c.benchmark_source, "Benchmark from": d => d.c.benchmark_source_date, "Days carried forward": d => d.c.benchmark_age_days, "Benchmark flagged": d => isFlagged(d.c.benchmark_quality_flag) ? "yes (Methodology §2.3)" : "no"}, tip: true})
   ]
 })
+```
+
+```{ojs}
+flaggedCosts = costRows.filter(d => isFlagged(d.c.benchmark_quality_flag))
+flaggedCosts.length === 0 ? md`` : md`**${flaggedCosts.length} point${flaggedCosts.length === 1 ? "" : "s"} above use a flagged benchmark** (${Array.from(new Set(flaggedCosts.map(d => d.c.benchmark_source_date))).sort().join(", ")}). ${FLAG_NOTE}`
 ```
 
 ```{ojs}
