@@ -163,3 +163,22 @@ def test_provider_connectors_are_not_freshness_checked(tmp_path):
 def test_fewer_than_three_business_days_has_no_freshness_alert(tmp_path):
     rows = [_bm("benchmarks.rbf", d, c, "1.5") for d in (10, 11) for c in ("AUD", "NZD")]
     assert _freshness(tmp_path, rows) == []
+
+
+def test_flagged_benchmark_row_opens_an_issue_not_red(tmp_path):
+    """METHODOLOGY v0.14 section 2.3: one issue per bank, currency and publication date; green."""
+    store = tmp_path / "s"
+    flagged = {**_row("benchmarks.nrbt", "observed"), "benchmark_quality_flag": "true", "provider_name_raw": "NRBT",
+               "origin_currency": "NZD", "source_last_updated": "2026-12-10T00:00:00+13:00",
+               "observation_id": "b1", "status_detail": "Benchmark quality check: FLAGGED."}
+    clean = {**flagged, "benchmark_quality_flag": "false", "origin_currency": "AUD", "observation_id": "b2"}
+    _write(store, "2026-12.csv", [flagged, clean, _row("orbitremit", "observed")])
+    alerts = _eval(store, {})
+    assert [(a.title, a.red) for a in alerts] == [("[collector] benchmark quality flag: NRBT NZD 2026-12-10", False)]
+    assert "FLAGGED" in alerts[0].body and "never corrected" in alerts[0].body
+
+
+def test_rows_without_the_flag_column_raise_no_flag_alert(tmp_path):
+    store = tmp_path / "s"
+    _write(store, "2026-12.csv", [_row("benchmarks.nrbt", "observed"), _row("orbitremit", "observed")])
+    assert _eval(store, {}) == []

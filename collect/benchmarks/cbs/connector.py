@@ -31,17 +31,18 @@ from __future__ import annotations
 
 import re
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
+from collect import benchmark_quality
 from collect.archive import ARCHIVE_ROOT, fetch_and_archive
 
 PROVIDER_ID = "cbs"
 PROVIDER_NAME_RAW = "Central Bank of Samoa"
 SOURCE_URL = "https://www.cbs.gov.ws/daily-exchange-rates"
 CONNECTOR_ID = "benchmarks.cbs"
-CONNECTOR_VERSION = "0.1.0"
-METHODOLOGY_VERSION = "0.13"
+CONNECTOR_VERSION = "0.2.0"  # 0.2.0 (Round 12): benchmark quality flag
+METHODOLOGY_VERSION = "0.14"
 
 # Origin currency -> (origin country, the currency's name as CBS's table writes it).
 # Extend deliberately.
@@ -205,6 +206,16 @@ def run(collection_run_id: str) -> list[dict]:
         return [error_observation(reason=f"HTTP {result.status_code} fetching {SOURCE_URL}", **common)]
     try:
         date_text, rates, cms = parse_page(result.body_text)
-        return build_observations(date_text=date_text, rates=rates, cms_last_updated=cms, **common)
+        rows = build_observations(date_text=date_text, rates=rates, cms_last_updated=cms, **common)
     except ParseError as exc:
         return [error_observation(reason=f"parse error: {exc}", **common)]
+    return benchmark_quality.annotate(
+        rows, current_rates=quality_rates(rates), today=date.fromisoformat(_date_iso(date_text)[:10]),
+        rates_from_body=lambda body: quality_rates(parse_page(body)[1]), bank="CBS")
+
+
+def quality_rates(rates: dict[str, float]) -> dict[str, float]:
+    """Every published currency, keyed by ISO code for the origin currencies (as the rows are)
+    and by CBS's own name for the rest, for the benchmark quality check."""
+    iso = {name: cur for cur, (_, name) in ORIGIN_CURRENCIES.items()}
+    return {iso.get(name, name): v for name, v in rates.items()}

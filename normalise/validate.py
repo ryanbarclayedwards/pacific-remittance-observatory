@@ -95,7 +95,7 @@ def load_format_exemptions(path: Path = FORMAT_EXEMPTIONS_PATH) -> dict[tuple[st
 
 BOOLEAN_FIELDS = {
     "amount_sent_includes_fee", "fee_is_promotional", "rate_is_promotional",
-    "benchmark_is_carried_forward",
+    "benchmark_is_carried_forward", "benchmark_quality_flag",
 }
 NUMBER_FIELDS = {
     "amount_sent", "amount_received", "fee", "provider_fx_rate", "benchmark_fx_rate",

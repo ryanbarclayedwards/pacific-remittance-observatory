@@ -27,14 +27,15 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
+from collect import benchmark_quality
 from collect.archive import ARCHIVE_ROOT, fetch_and_archive
 
 PROVIDER_ID = "rbf"
 PROVIDER_NAME_RAW = "Reserve Bank of Fiji"
 SOURCE_URL = "https://www.rbf.gov.fj/"
 CONNECTOR_ID = "benchmarks.rbf"
-CONNECTOR_VERSION = "0.1.0"
-METHODOLOGY_VERSION = "0.9"
+CONNECTOR_VERSION = "0.2.0"  # 0.2.0 (Round 12): benchmark quality flag
+METHODOLOGY_VERSION = "0.14"
 
 # Origin currencies this project needs an FJD benchmark for. Extend deliberately.
 ORIGIN_CURRENCIES = {"AUD": "AUS", "NZD": "NZL"}
@@ -174,6 +175,9 @@ def run(collection_run_id: str) -> list[dict]:
         return [error_observation(reason=f"HTTP {result.status_code} fetching {SOURCE_URL}", **common)]
     try:
         date_text, rates = parse_rates(result.body_text)
-        return build_observations(date_text=date_text, rates=rates, **common)
+        rows = build_observations(date_text=date_text, rates=rates, **common)
     except ParseError as exc:
         return [error_observation(reason=f"parse error: {exc}", **common)]
+    return benchmark_quality.annotate(
+        rows, current_rates=rates, today=datetime.strptime(date_text, "%d %B %Y").date(),
+        rates_from_body=lambda body: parse_rates(body)[1], bank="RBF")

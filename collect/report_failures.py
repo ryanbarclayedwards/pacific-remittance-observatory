@@ -20,6 +20,7 @@ Conditions, and what each does:
 | an active connector's newest `observed` row > 3 days  | yes   | yes     |
 | a workflow step (tests, collect, validate) failed     | yes   | yes     |
 | a benchmark's values unchanged for 3+ business days   | yes   | no      |
+| a benchmark row this run carries the quality flag     | yes   | no      |
 
 A connector's honest error row is the system working, so it alerts without turning the run
 red; three days of it trips the staleness check, which does.
@@ -163,6 +164,33 @@ def evaluate(
             ))
 
     alerts.extend(_unchanged_benchmarks(store_dir, connectors, title_prefix))
+    alerts.extend(_flagged_benchmarks(rows, title_prefix))
+    return alerts
+
+
+def _flagged_benchmarks(rows: pd.DataFrame, title_prefix: str) -> list[Alert]:
+    """A benchmark row written this run with benchmark_quality_flag = true (METHODOLOGY v0.14
+    section 2.3): its rate moved 3%+ alone. Not red -- the rate is recorded as published and the
+    run is healthy -- but a person should look. One issue per bank, currency and the bank's own
+    publication date, so the next run repeating the same page comments instead of duplicating."""
+    if rows.empty or "benchmark_quality_flag" not in rows.columns:
+        return []
+    from collect.benchmark_quality import published_date
+    flagged = rows[rows["connector_id"].fillna("").str.startswith(BENCHMARK_PREFIX)
+                   & (rows["benchmark_quality_flag"].fillna("").str.lower() == "true")]
+    alerts = []
+    for r in flagged.to_dict("records"):
+        d = published_date(r)
+        alerts.append(Alert(
+            f"{title_prefix} benchmark quality flag: {r['provider_name_raw']} {r['origin_currency']} "
+            f"{d.isoformat() if d else 'date unknown'}",
+            f"`{r['connector_id']}` wrote a flagged row at {r['collected_at']} "
+            f"(observation `{r['observation_id']}`, artefact `{r['raw_payload_path']}`):\n\n"
+            f"{r['status_detail']}\n\nThe rate is stored exactly as published and is never corrected; "
+            "costs matched with it carry `benchmark_quality_flag`. Check the bank's page and, if it "
+            "is an error, note it in CLAIMS.md (METHODOLOGY section 2.3).",
+            red=False,
+        ))
     return alerts
 
 

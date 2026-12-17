@@ -1,9 +1,16 @@
-# METHODOLOGY v0.13 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
+# METHODOLOGY v0.14 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
 
 **Do not treat this as settled.** Sections marked OPEN are research decisions for the
 maintainer, not implementation details for an agent.
 
 **Version history:**
+- v0.14 (2026-12-17) adds to §2.3 a **benchmark quality flag**, going forward only. A benchmark
+  row whose rate moved 3% or more from the bank's last unflagged published day, while every other
+  currency the bank publishes moved under 1%, is flagged: `benchmark_quality_flag` (schema v0.7)
+  and one sentence in `status_detail`, carried by the derived cost, with an issue opened. The
+  rate is never corrected, dropped or excluded, and the cost is still computed (CLAIMS H3, I14;
+  `scratch/round-12/plan-benchmark-quality-flag.md`). No existing definition, figure or stored
+  row changes.
 - v0.13 (2026-12-12) records in §2.3 that **which day's benchmark a quote is matched with can
   move its cost by more than the choice of benchmark source does**: 0.64–0.85 percentage
   points between consecutive NRBT days on 10–11 December 2026, against Round 4's 0.44-point
@@ -234,6 +241,38 @@ gets also depends on when our collector ran (CLAIMS G7). Before reading a day-to
 the same amount, and the benchmark rate and date the cost was computed against
 (`benchmark_source_date`). Evidence: `scratch/round-09/benchmark-day-decomposition.txt`,
 computed from the stored rows of the two runs (CLAIMS I9).
+
+**Benchmark quality flag — DECIDED, 2026-12-16 (v0.14), going forward only.** NRBT's history
+file has ten days on which its NZD row alone moved 3–11% while its AUD and USD rows were flat,
+each reversing on the next published day (CLAIMS H3, `scratch/round-12/nrbt-nzd-history.md`).
+These look like errors in one row of the bank's table rather than market moves, and one landing
+in the live series could move a day's cost by several points with nothing marking it. So each
+live benchmark connector checks every page it collects:
+
+- **Rule.** A benchmark row is *flagged* when its rate moved **3% or more** from that bank's
+  **last unflagged published day**, while **every other currency** the same bank publishes on
+  both days (US dollar included, read from the archived pages, not only the stored rows) moved
+  **under 1%**. Moves are log changes in percent on the figures as the bank publishes them.
+- **One bad day, one flag.** Comparing with the last *unflagged* day, not simply the previous
+  day, means the day a rate returns to its earlier level is compared with that level and is not
+  flagged. Its `status_detail` names the day it was compared with and why.
+- **Not checkable** (flag null, reason in `status_detail`): no earlier published day from the
+  same live connector is stored; the last unflagged published day is more than **7 calendar
+  days** earlier; that day's archived page cannot be read; or no other currency appears on both
+  days. History rows (the NRBT backfill) are never used as the earlier day.
+- **What a flag does.** `benchmark_quality_flag = true` and one sentence in `status_detail` on
+  the benchmark row; the derived cost and scenario results carry the matched benchmark row's
+  flag in `benchmark_quality_flag`; the health check opens an issue (not red). **What it never
+  does:** correct, drop, smooth or exclude the rate. `cost_pct` and `cost_status` are computed
+  exactly as before, with the flag beside them. Substituting another bank's rate would be
+  CLAUDE.md §6.5, and is not done.
+- **Known limit.** If one row stays wrong for more than 7 calendar days, the days after the
+  seventh are not checkable and become the comparison point, so the day the rate returns can be
+  flagged although it is the correct figure. On NRBT's history this would have happened once,
+  for 19 May – 4 June 2025 (12 published days). Each such flag still opens an issue, and the
+  page itself is archived, so a person can see it.
+- **Before v0.14** no row was checked: `benchmark_quality_flag` is empty on every earlier row,
+  which means *not checked*, never *clean*.
 
 ### 2.4 FX margin
 

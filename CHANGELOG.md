@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **Benchmark quality flag, going forward only** (maintainer decision 2026-12-16;
+  `docs/METHODOLOGY.md` v0.13 → v0.14 §2.3; `schema/observation.schema.json` v0.6 → v0.7). The
+  schema appends `benchmark_quality_flag` (boolean or null). `collect/benchmark_quality.py`
+  checks each page the three benchmark connectors collect (`benchmarks.nrbt` 0.2.0 → 0.3.0,
+  `benchmarks.rbf` 0.1.0 → 0.2.0, `benchmarks.cbs` 0.1.0 → 0.2.0): a rate that moved 3% or
+  more from the bank's last unflagged published day while every other currency it publishes
+  moved under 1% is flagged, with one sentence in `status_detail`; beyond 7 calendar days, or
+  with no earlier day stored, it is not checkable (null, with the reason). The rate is never
+  corrected or excluded. `normalise/reference/cost.py` and `scenarios.py` add
+  `benchmark_quality_flag`, copied from the matched benchmark row; `cost_pct` and `cost_status`
+  are unchanged (recomputed 2026-12-17: all 1,714 cost and 224 scenario results identical in
+  every existing column). `collect/report_failures.py` opens an issue for a flagged row without
+  turning the run red. **Migration:** additive. Existing rows stay valid with the new field
+  empty, meaning *not checked*; month files gain one trailing column on their next append.
 - **`docs/METHODOLOGY.md` v0.12 → v0.13 (§2.3): the benchmark day as a driver of cost
   changes.** Records that between consecutive NRBT days (10 and 11 December 2026) the
   benchmark alone moved OrbitRemit's new-customer cost to Tonga by 0.64–0.85 percentage points,

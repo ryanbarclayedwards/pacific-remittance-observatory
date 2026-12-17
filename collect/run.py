@@ -36,8 +36,8 @@ CONNECTORS: dict[str, dict] = {
         "provider_slug": "nrbt",
         "error_row": {
             "source_url": "https://www.reservebank.to/index.php/financial-system/financial-markets/exchange-rates",
-            "connector_version": "0.2.0",
-            "methodology_version": "0.2",
+            "connector_version": "0.3.0",
+            "methodology_version": "0.14",
             "collection_method": "published_tariff",
             "origin_country_iso3": "NZL",
             "origin_currency": "NZD",
@@ -71,8 +71,8 @@ CONNECTORS: dict[str, dict] = {
         "provider_slug": "rbf",
         "error_row": {
             "source_url": "https://www.rbf.gov.fj/",
-            "connector_version": "0.1.0",
-            "methodology_version": "0.9",
+            "connector_version": "0.2.0",
+            "methodology_version": "0.14",
             "collection_method": "published_tariff",
             "origin_country_iso3": "AUS",
             "origin_currency": "AUD",
@@ -89,8 +89,8 @@ CONNECTORS: dict[str, dict] = {
         "provider_slug": "cbs",
         "error_row": {
             "source_url": "https://www.cbs.gov.ws/daily-exchange-rates",
-            "connector_version": "0.1.0",
-            "methodology_version": "0.13",
+            "connector_version": "0.2.0",
+            "methodology_version": "0.14",
             "collection_method": "published_tariff",
             "origin_country_iso3": "AUS",
             "origin_currency": "AUD",

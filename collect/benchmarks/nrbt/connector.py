@@ -22,20 +22,21 @@ from __future__ import annotations
 
 import re
 import uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from selectolax.parser import HTMLParser
 
+from collect import benchmark_quality
 from collect.archive import ARCHIVE_ROOT, fetch_and_archive
 
 PROVIDER_ID = "nrbt"
 PROVIDER_NAME_RAW = "National Reserve Bank of Tonga"
 SOURCE_URL = "https://www.reservebank.to/index.php/financial-system/financial-markets/exchange-rates"
 CONNECTOR_ID = "benchmarks.nrbt"
-CONNECTOR_VERSION = "0.2.0"  # 0.2.0 (Round 9): source_last_updated is ISO 8601, not page text
-METHODOLOGY_VERSION = "0.2"
+CONNECTOR_VERSION = "0.3.0"  # 0.3.0 (Round 12): benchmark quality flag; 0.2.0 (Round 9): source_last_updated is ISO 8601
+METHODOLOGY_VERSION = "0.14"
 
 # Only the currency names this project currently needs to recognise. An unrecognised row is
 # skipped, not guessed at -- extend this map deliberately when a new currency is needed.
@@ -353,4 +354,8 @@ def run(collection_run_id: str) -> list[dict]:
                     origin_currency=origin_currency,
                 )
             )
-    return observations
+    published = last_updated_iso(last_updated)
+    return benchmark_quality.annotate(
+        observations, current_rates={k: v["mid"] for k, v in rates.items()},
+        today=date.fromisoformat(published[:10]) if published else None,
+        rates_from_body=lambda body: {k: v["mid"] for k, v in parse_rates(body).items()}, bank="NRBT")

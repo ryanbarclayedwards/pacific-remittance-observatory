@@ -126,6 +126,20 @@ class CostResult:
     benchmark_age_days: int | None = None
     benchmark_match_basis: str | None = None      # "time" | "date" (Round 9)
     benchmark_available_from: str | None = None   # time basis: when the matched rate counts as published
+    # METHODOLOGY v0.14 section 2.3: the matched benchmark row's own benchmark_quality_flag, copied
+    # as stored (True flagged, False checked and clean, None not checked). It never changes
+    # cost_pct or cost_status: a flagged benchmark still gives a computed cost, with this beside it.
+    benchmark_quality_flag: bool | None = None
+
+
+def benchmark_flags(df: pd.DataFrame) -> dict:
+    """observation_id -> benchmark_quality_flag for every benchmark row in a store frame (all
+    cells strings). Rows from before schema v0.7 have no such column or an empty cell: None."""
+    if "benchmark_quality_flag" not in df.columns:
+        return {}
+    b = df[df["connector_id"].fillna("").str.startswith("benchmarks.")]
+    conv = {"true": True, "false": False}
+    return {oid: conv.get(str(v).strip().lower()) for oid, v in zip(b["observation_id"], b["benchmark_quality_flag"])}
 
 
 def _blank(v) -> bool:
@@ -197,6 +211,7 @@ def compute_for_store(store_dir: Path = STORE_DIR, *, carry_forward: bool = True
     df = pd.concat(frames, ignore_index=True)
     providers = df[~df["provider_id"].isin(list(lookups))
                    & ~df["connector_id"].fillna("").str.startswith("benchmarks.")]
+    flags = benchmark_flags(df)
     rows = []
     for r in providers.to_dict("records"):
         dest = r.get("destination_currency")
@@ -207,8 +222,10 @@ def compute_for_store(store_dir: Path = STORE_DIR, *, carry_forward: bool = True
             rows.append(asdict(res))
             continue
         bid = BENCHMARK_BY_DESTINATION[dest][0]
-        rows.append(asdict(compute_for_observation(r, lookups[bid], carry_forward=carry_forward,
-                                                   benchmark_source=bid, match=match, publications=pubs[bid])))
+        res = compute_for_observation(r, lookups[bid], carry_forward=carry_forward,
+                                      benchmark_source=bid, match=match, publications=pubs[bid])
+        res.benchmark_quality_flag = flags.get(res.benchmark_observation_id)
+        rows.append(asdict(res))
     out = pd.DataFrame(rows, columns=list(CostResult.__dataclass_fields__))
     out["benchmark_age_days"] = out["benchmark_age_days"].astype("Int64")  # whole days: "1", not "1.0"
     return out

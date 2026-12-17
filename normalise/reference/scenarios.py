@@ -41,7 +41,7 @@ from collect.archive import read_archived_body
 from collect.benchmark_lookup import load_published_rates_from_store
 from collect.orbitremit.corridor import parse_promotion
 from collect.orbitremit.fee_statement import COUNTRY_PAGES, FIRST_TRANSFER_SENTENCE_RE, parse_fee_statement
-from normalise.reference.cost import BENCHMARK_BY_DESTINATION, STORE_DIR, compute_for_observation
+from normalise.reference.cost import BENCHMARK_BY_DESTINATION, STORE_DIR, benchmark_flags, compute_for_observation
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -84,13 +84,15 @@ class ScenarioResult:
     benchmark_age_days: int | None = None
     benchmark_match_basis: str | None = None
     benchmark_available_from: str | None = None
+    benchmark_quality_flag: bool | None = None  # the matched benchmark row's flag, as stored (METHODOLOGY v0.14 §2.3)
 
 
 def _blank(v) -> bool:
     return v is None or (isinstance(v, float) and pd.isna(v)) or str(v).strip() == ""
 
 
-def new_customer_scenario(row: dict, lookups: dict, pubs: dict, repo_root: Path = REPO_ROOT) -> ScenarioResult | None:
+def new_customer_scenario(row: dict, lookups: dict, pubs: dict, repo_root: Path = REPO_ROOT,
+                          flags: dict | None = None) -> ScenarioResult | None:
     """None when the row does not qualify (not OrbitRemit, not observed, no archived fee
     statement, or the archived evidence does not support the scenario)."""
     if row.get("provider_id") != "orbitremit" or row.get("availability_status") != "observed":
@@ -129,6 +131,7 @@ def new_customer_scenario(row: dict, lookups: dict, pubs: dict, repo_root: Path 
         benchmark_source_date=c.benchmark_source_date, benchmark_is_carried_forward=c.benchmark_is_carried_forward,
         benchmark_age_days=c.benchmark_age_days, benchmark_match_basis=c.benchmark_match_basis,
         benchmark_available_from=c.benchmark_available_from,
+        benchmark_quality_flag=(flags or {}).get(c.benchmark_observation_id),
     )
 
 
@@ -140,9 +143,10 @@ def compute_scenarios(store_dir: Path = STORE_DIR, repo_root: Path = REPO_ROOT) 
     df = pd.concat(frames, ignore_index=True)
     if "fee_statement_raw_payload_path" not in df.columns:
         return pd.DataFrame(columns=list(ScenarioResult.__dataclass_fields__))
+    flags = benchmark_flags(df)
     out = []
     for r in df[df["provider_id"] == "orbitremit"].to_dict("records"):
-        res = new_customer_scenario(r, lookups, pubs, repo_root)
+        res = new_customer_scenario(r, lookups, pubs, repo_root, flags)
         if res is not None:
             out.append(asdict(res))
     df_out = pd.DataFrame(out, columns=list(ScenarioResult.__dataclass_fields__))
