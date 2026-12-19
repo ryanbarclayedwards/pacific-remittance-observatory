@@ -13,8 +13,11 @@ mkdir -p "$OUT/store"
 cp "$ROOT"/store/observations/*.csv "$OUT/store/"
 cp "$ROOT/schema/observation.schema.json" "$OUT/"
 cp "$ROOT/docs/collection-outages.csv" "$OUT/"
+cp "$ROOT/docs/DATA-DICTIONARY.csv" "$OUT/data-dictionary.csv"
 (cd "$ROOT" && "$PY" -m normalise.reference.cost --out "$OUT/cost.csv")
 (cd "$ROOT" && "$PY" -m normalise.reference.scenarios --out "$OUT/scenarios.csv")
+# One combined download: every stored row with its cost joined, as CSV and Stata 14 .dta (Round 13)
+"$PY" "$ROOT/site/build_combined.py" "$ROOT" "$OUT"
 # manifest of store files (names only) and the commit this build was made from
 "$PY" - "$OUT" "$ROOT" <<'PYEOF'
 import json, subprocess, sys

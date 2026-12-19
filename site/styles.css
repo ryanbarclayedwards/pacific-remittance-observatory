@@ -23,3 +23,9 @@ details.more-detail { margin: 0.6em 0 1em; padding: 0.4em 0.8em; border-left: 3p
 details.more-detail > summary { cursor: pointer; font-weight: 600; }
 details.more-detail > div { margin-top: 0.5em; }
 .lead-line { font-size: 1.02em; }
+
+/* Long file names and commands wrap at phone width instead of widening the page. */
+main :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
+main a { overflow-wrap: anywhere; }
+/* Narrow tables (e.g. field + definition) wrap instead of scrolling. */
+@media (max-width: 767px) { .table-wrap table.obs-table.fit { min-width: 0; } }

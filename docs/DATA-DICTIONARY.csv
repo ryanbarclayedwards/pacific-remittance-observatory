@@ -1,0 +1,70 @@
+field,label,definition,part
+observation_id,Unique id of this observation,A unique identifier for the row. Corrections point to it through supersedes.,observation
+collection_run_id,Collection run that produced this row,"The run of the collector (or import) that wrote the row, e.g. run-20261218T223843Z-becfec7d. Rows from one daily run share it.",observation
+supersedes,"observation_id this row corrects, if any","If set, this row corrects the row with that observation_id; the earlier row is kept unchanged. Use the newest row in a chain.",observation
+correction_reason,Why this row corrects an earlier one,,observation
+collected_at,When the collector fetched the source (UTC),"When the source page was fetched, in UTC (ISO 8601). Collection times drift by hours from day to day; never assume a fixed time of day.",observation
+provider_quote_timestamp,"When the source says the price was set, if stated","When the source itself says the price or rate applies, if it says so; empty otherwise, never the fetch time. A source that states only a date is stored as 00:00 on that date: a storage convention, not an observed time.",observation
+source_last_updated,"When the source says the page last changed, if stated",,observation
+quote_validity_text,"How long the quote holds, source's own words",,observation
+collection_method,How the price was obtained,published_tariff and client_api: calculated from the provider's published exchange rate and fees (not a live quote); public_quote: returned by a public calculator; manual_audit: recorded by hand in the 2023 audit. Never mix methods without saying so.,observation
+source_system,System or site the row came from,,observation
+source_url,Page or endpoint the number was read from,,observation
+connector_id,Collector component that produced the row,,observation
+connector_version,Version of that collector component,,observation
+methodology_version,Methodology version in force when collected,,observation
+origin_country_iso3,"Sending country, ISO 3166-1 alpha-3",,observation
+origin_currency,"Currency sent, ISO 4217",The currency sent (AUD or NZD).,observation
+destination_country_iso3,"Receiving country, ISO 3166-1 alpha-3",,observation
+destination_currency,"Currency received, ISO 4217","The currency received (TOP Tonga, FJD Fiji, WST Samoa).",observation
+amount_sent,"Amount sent, in origin currency","The amount sent, in origin_currency. For central bank rows it is 1, so amount_received equals the rate.",observation
+amount_sent_includes_fee,Fee is taken out of amount_sent (as stated),,observation
+provider_id,Provider identifier (stable across sources),"A stable identifier for the provider (for central banks: nrbt, rbf, cbs). The same provider has the same id in the 2023 audit and the daily collection.",observation
+provider_name_raw,Provider name as shown by the source,,observation
+provider_name_canonical,"Provider name, standardised",,observation
+provider_type,"Provider type (bank, money transfer company, ...)",,observation
+option_id,Service option identifier,,observation
+option_name_raw,Service option as named by the source,"The way of sending, in the source's own words, where a provider offers more than one. Each option is its own row; options are never averaged.",observation
+funding_method,How the sender pays,,observation
+delivery_method,How the recipient receives the money,,observation
+amount_received,"Amount received, in destination currency","What arrives, in destination_currency, for amount_sent. The headline outcome. For central bank rows it is the rate for one unit.",observation
+fee,"Fee, as stated by the provider","The fee the provider states for this price, in fee_currency. Empty means no fee was stated: unknown, not zero.",observation
+fee_currency,Currency of the fee,,observation
+fee_is_promotional,Fee is a promotional or waived fee,,observation
+provider_fx_rate,Provider exchange rate: destination units per origin unit,"The provider's exchange rate, in destination currency per one unit of origin currency. For central bank rows, the bank's published rate in the same orientation.",observation
+benchmark_fx_rate,"Benchmark rate stored on the row by the collector, if any",,observation
+benchmark_source,"Benchmark source stored on the row, if any",,observation
+benchmark_observation_id,"Benchmark observation stored on the row, if any",,observation
+speed_text,"Delivery speed, source's own words",,observation
+speed_hours_min,"Delivery speed, minimum hours",,observation
+speed_hours_max,"Delivery speed, maximum hours",,observation
+availability_status,Whether a price was observed,"observed: a price was read. Otherwise (error, blocked, unobservable, no_service) the row records a failed or impossible observation, with the reason in status_detail, and has no price.",observation
+status_detail,Notes on this observation from the collector,"Plain-text notes the collector records: the source's own wording of dates, the reason a price could not be read, a carried-forward or flagged benchmark.",observation
+raw_payload_sha256,SHA-256 of the archived source page,"SHA-256 of the archived copy of the page this row was read from. Every row has one, and it resolves to a file in the repository's archive/ folder.",observation
+raw_payload_path,Path of the archived source page in the repository,Where that archived copy is: archive/<provider>/<YYYY>/<MM>/<DD>/<sha256>.json.gz in the repository.,observation
+notes,Other notes,,observation
+rate_is_promotional,Rate is a promotional rate,true: the source says the rate is promotional (e.g. OrbitRemit's new-customer rate). Empty: not stated.,observation
+promotion_detail,"Description of the promotion, as recorded",,observation
+benchmark_is_carried_forward,Benchmark rate on the row is from an earlier day,,observation
+benchmark_age_days,"Age of the benchmark rate on the row, days",,observation
+fee_schedule_date,"Fee schedule's own stated date, if any",,observation
+fee_source_url,"Page the fee was read from, if different",,observation
+fee_raw_payload_sha256,SHA-256 of the archived fee page,,observation
+fee_raw_payload_path,Path of the archived fee page,,observation
+fee_statement,"Provider's fee wording from another page, verbatim",,observation
+fee_statement_source_url,Page the fee wording was read from,,observation
+fee_statement_raw_payload_sha256,SHA-256 of the archived fee-wording page,,observation
+fee_statement_raw_payload_path,Path of the archived fee-wording page,,observation
+benchmark_quality_flag,Central bank rate flagged as a possible error,"Central bank rows only. true: the rate moved 3% or more from the bank's last unflagged day while its other currencies moved under 1%; shown as published, never corrected. false: checked, not flagged. Empty: not checked.",observation
+cost_pct,"Cost vs central bank rate, % of amount sent at that rate",(amount_sent × central bank rate − amount_received) ÷ (amount_sent × central bank rate) × 100. Includes the exchange-rate margin and any fee taken out of the amount sent; a fee charged on top is not included. Compare within one destination only.,cost (derived)
+cost_status,Whether cost could be calculated (computed or why not),"computed, or why not: fee_unknown, no_benchmark, amount_received_missing, not_observed.",cost (derived)
+cost_reason,"Why cost was not calculated, in words",,cost (derived)
+cost_bench_source,Central bank used for the cost,,cost (derived)
+cost_bench_rate,Central bank rate used for the cost,,cost (derived)
+cost_bench_obs_id,observation_id of the central bank row used,,cost (derived)
+cost_bench_date,Date the central bank gives for the rate used,The date the central bank gives for the rate used. Each price is matched with the most recent rate published at or before it was collected.,cost (derived)
+cost_bench_carried_fwd,Rate used is from an earlier day than the price,true when the rate used is from an earlier day than the price (e.g. a weekend or holiday); see cost_bench_age_days.,cost (derived)
+cost_bench_age_days,"Age of the rate used, in days",,cost (derived)
+cost_bench_match_basis,How price and rate were matched (time or date),,cost (derived)
+cost_bench_avail_from,First date this central bank's rates are available,,cost (derived)
+cost_bench_quality_flag,Central bank rate used is flagged (see quality flag),,cost (derived)

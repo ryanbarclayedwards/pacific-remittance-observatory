@@ -5,11 +5,11 @@ toc: true
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START} from "./common.js"
+import {load, num, fmtTs, fmtDate, fmtNum, AUTOMATED_START, isActiveIn, isProviderRow, isBenchmark, place,
+  BANK_NAME, moreDetail, sourceNote} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
-costById = common.costById
 openOutage = common.openOutage
 loadStore = common.loadStore
 ```
@@ -17,72 +17,154 @@ loadStore = common.loadStore
 ```{ojs}
 //| output: false
 schema = FileAttachment("_data/observation.schema.json").json()
+dictionary = FileAttachment("_data/data-dictionary.csv").csv()
 REPO = "https://github.com/ryanbarclayedwards/pacific-remittance-observatory"
 shortCommit = (manifest.commit || "unknown").slice(0, 7)
 ```
 
 ## Download
 
-Everything on this site comes from these files. They are copied unchanged from the repository
-at the commit this site was built from:
-
 ```{ojs}
-md`Built from commit [\`${shortCommit}\`](${REPO}/tree/${manifest.commit}) on ${fmtTs(manifest.built_at.replace("Z", ""))}.`
+md`One file holds **every observation**, with its cost (where one can be calculated) joined on.
+It is built from the repository at commit [\`${shortCommit}\`](${REPO}/tree/${manifest.commit}),
+on ${fmtTs(manifest.built_at)}.`
 ```
 
-- **Observations**: one CSV per calendar month of `collected_at`, append-only. Corrections
-  are added as new rows that point to the row they correct (`supersedes`); stored rows are
-  never edited.
-- **Raw source pages**: every observation's `raw_payload_path` points to the exact archived
-  page it was read from, in the repository's
-  [`archive/`](https://github.com/ryanbarclayedwards/pacific-remittance-observatory/tree/main/archive)
-  folder (Methodology §8).
-- [**`collection-outages.csv`**](_data/collection-outages.csv): periods when the collector
-  recorded nothing. These are gaps in collection, not periods without prices, and must not be
-  interpolated (Methodology §4).
-- [**`cost.csv`**](_data/cost.csv): a **derived** file, not part of the dataset. It holds
-  total cost (`cost_pct`) per provider observation, computed by the reference implementation.
-  Each quote is compared with the most recent benchmark rate published at or before the moment
-  it was collected (`benchmark_match_basis = time`); quotes recorded only as a date, from the
-  2023 audit, are compared with that date's rate (`date`). A rate from an earlier day than the
-  quote's own day in the benchmark's country is flagged as carried forward, with its age. The
-  file also gives the flag and reason for every row where cost could not be computed. Recompute it yourself with
-  `python -m normalise.reference.cost --out cost.csv`.
-- [**`observation.schema.json`**](_data/observation.schema.json): the schema every
-  observation is validated against.
+- [**`observations-with-costs.csv`**](_data/observations-with-costs.csv)
+- [**`observations-with-costs.dta`**](_data/observations-with-costs.dta): Stata 14 format,
+  with a label on every variable.
 
-**Releases:** none yet. No versioned release (with Stata, CSV and Parquet files) has been made.
-Until one exists, cite a commit (below).
+Each row is one price (or one failed attempt to read a price) for one provider, one way of
+sending, one amount and one moment, or one central bank rate. The observation columns are
+copied unchanged from the stored data. The cost columns start with `cost_` and are empty where
+no cost can be calculated, with the reason in `cost_status`. The 2023 audit, the daily
+collection and the central bank rates are all in the file. Use `collection_method` and
+`provider_id` to keep them apart.
+
+OrbitRemit's first-transfer prices are a scenario built from its own statements, not an
+observation, so they are a separate file:
+[**`scenarios.csv`**](_data/scenarios.csv).
+
+**Releases:** none yet. No versioned release has been made. Until one exists, cite a commit
+(see [How to cite](#how-to-cite)).
 
 **Licence:** the observations, derived data and documentation are licensed
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code is MIT; both are held by
-Ryan Barclay Edwards. The raw source pages in `archive/` are copies of third-party pages,
+Ryan Barclay Edwards. The archived copies of source pages are copies of third-party pages,
 **not** covered by this licence, and are kept for verification only. See
 [`LICENSE`](https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/LICENSE).
 
 ```{ojs}
-html`<details><summary>All ${manifest.store_files.length} monthly observation files</summary><ul>${manifest.store_files.map(f =>
-  html`<li><a href="_data/store/${f}">${f}</a> (<a href="${REPO}/blob/${manifest.commit}/store/observations/${f}">in the repository</a>)</li>`)}</ul></details>`
+moreDetail(html, "The underlying files", html`
+<ul>
+<li><strong>Monthly observation files.</strong> The stored data is one CSV per calendar month of
+collection, append-only. Corrections are added as new rows that point to the row they correct
+(<code>supersedes</code>); stored rows are never edited.
+<details><summary>All ${manifest.store_files.length} monthly files</summary><ul>${manifest.store_files.map(f =>
+  html`<li><a href="_data/store/${f}">${f}</a> (<a href="${REPO}/blob/${manifest.commit}/store/observations/${f}">in the repository</a>)</li>`)}</ul></details></li>
+<li><a href="_data/cost.csv"><strong><code>cost.csv</code></strong></a>: the cost of each
+price, calculated by the project's reference code. It is derived, not part of the stored data.
+Recompute it with <code>python -m normalise.reference.cost --out cost.csv</code>.</li>
+<li><strong>Archived source pages.</strong> Every row's <code>raw_payload_path</code> points to
+the exact archived page it was read from, in the repository's
+<a href="${REPO}/tree/main/archive"><code>archive/</code></a> folder.</li>
+<li><a href="_data/collection-outages.csv"><strong><code>collection-outages.csv</code></strong></a>:
+periods when the collector recorded nothing (see below).</li>
+<li><a href="_data/observation.schema.json"><strong><code>observation.schema.json</code></strong></a>:
+the schema every observation is checked against.</li>
+<li><a href="_data/data-dictionary.csv"><strong><code>data-dictionary.csv</code></strong></a>:
+the labels and definitions below.</li>
+</ul>`)
 ```
 
 ## Data dictionary
 
-Generated from the schema at build time. The schema defines each field's type, whether it can
-be empty and, for some fields, its allowed values. **Written definitions exist for only a few
-fields so far**; the full meaning of most fields is set out in the
-[Methodology](methodology.qmd). An empty value always means "not known or not stated", never
-zero.
+The fields most analyses need. An empty value always means "not known or not stated", never
+zero. Times are in UTC in the data. The site shows them in Sydney and Auckland time.
 
 ```{ojs}
-dict = Object.entries(schema.properties).map(([name, p]) => {
-  const types = [].concat(p.type || [])
-  return {Field: name, Type: types.filter(t => t !== "null").join(", "),
-    Required: (schema.required || []).includes(name) ? "yes" : "",
-    "Can be empty": types.includes("null") ? "yes" : "",
-    "Allowed values": p.enum ? p.enum.filter(v => v != null).join(", ") : "",
-    Definition: p.description || ""}
-})
-Inputs.table(dict, {rows: 50, layout: "auto"})
+html`<div class="table-wrap"><table class="obs-table fit table table-sm">
+<thead><tr><th>Field</th><th>Definition</th></tr></thead>
+<tbody>${dictionary.filter(d => d.definition).map(d => html`<tr><td><code>${d.field}</code></td><td>${d.definition}</td></tr>`)}</tbody></table></div>`
+```
+
+```{ojs}
+moreDetail(html, `All ${dictionary.length} fields, with labels and types`, html`
+<p class="status-note">Labels are the Stata variable labels. Types, whether a field can be empty and
+allowed values come from the schema. Cost fields are derived and are not in the schema.</p>
+<div class="table-wrap"><table class="obs-table table table-sm">
+<thead><tr><th>Field</th><th>Label</th><th>Type</th><th>Can be empty</th><th>Allowed values</th></tr></thead>
+<tbody>${dictionary.map(d => {
+  const p = schema.properties[d.field]
+  const types = p ? [].concat(p.type || []) : []
+  return html`<tr><td><code>${d.field}</code></td><td>${d.label}</td>
+    <td>${p ? types.filter(t => t !== "null").join(", ") : "derived"}</td>
+    <td>${p ? (types.includes("null") ? "yes" : "") : "yes"}</td>
+    <td>${p && p.enum ? p.enum.filter(v => v != null).join(", ") : ""}</td></tr>`
+})}</tbody></table></div>`)
+```
+
+## Is collection working? {#is-collection-working}
+
+```{ojs}
+//| output: false
+rows = loadStore(f => f.slice(0, 7) >= AUTOMATED_START)
+active = isActiveIn(manifest)
+builtAt = new Date(manifest.built_at)
+ageDays = ts => Math.floor((builtAt - new Date(ts)) / 86400000)
+live = rows.filter(d => active(d) && (isProviderRow(d) || isBenchmark(d)))
+corridorKey = d => `${d.connector_id}|${d.origin_currency}|${d.destination_currency}`
+latestAttempt = Array.from(d3.rollup(live, v => d3.greatest(v, d => d.collected_at), corridorKey).values())
+  .sort((a, b) => d3.ascending(isBenchmark(a), isBenchmark(b)) || d3.ascending(a.provider_name_raw, b.provider_name_raw)
+    || d3.ascending(a.origin_currency + a.destination_currency, b.origin_currency + b.destination_currency))
+runs = d3.rollups(rows.filter(d => d.collection_run_id.startsWith("run-")), v => ({
+    first: d3.min(v, d => d.collected_at), n: v.length,
+    observed: v.filter(d => d.availability_status === "observed").length}), d => d.collection_run_id)
+  .map(([id, r]) => ({id, ...r})).sort((a, b) => d3.descending(a.first, b.first))
+STATUS_PLAIN = ({observed: "Price read", error: "Failed", blocked: "Blocked", unobservable: "Not observable", no_service: "Route not offered"})
+```
+
+```{ojs}
+md`The newest collection run started **${fmtTs(runs[0].first)}** and recorded
+${runs[0].observed} of ${runs[0].n} rows as prices read. The collector is meant to run once a
+day, but its start time drifts by hours from day to day.`
+```
+
+### By provider and route
+
+```{ojs}
+html`<div class="table-wrap"><table class="obs-table table table-sm">
+<thead><tr><th>Provider</th><th>Route</th><th>Last attempt</th><th>Result</th><th>Newest price</th></tr></thead>
+<tbody>${latestAttempt.map(d => {
+  const newest = d3.max(live.filter(r => corridorKey(r) === corridorKey(d) && r.availability_status === "observed"), r => r.collected_at)
+  const age = newest ? ageDays(newest) : null
+  return html`<tr><td>${isBenchmark(d) ? (BANK_NAME[d.provider_id] ?? d.provider_name_raw) : d.provider_name_raw}</td>
+    <td>${place(d.origin_currency)} → ${place(d.destination_currency)}</td><td>${fmtTs(d.collected_at)}</td>
+    <td>${STATUS_PLAIN[d.availability_status] ?? d.availability_status}${d.availability_status !== "observed" ? html`<br><span class="status-note">${d.status_detail}</span>` : ""}</td>
+    <td>${newest ? fmtTs(newest) : "None"}${age != null && age > 3 ? html`<br><strong>${age} days old</strong>` : ""}</td></tr>`
+})}</tbody></table></div>`
+```
+
+### Recent runs
+
+```{ojs}
+html`<div class="table-wrap"><table class="obs-table table table-sm">
+<thead><tr><th>Started</th><th>Rows</th><th>Prices read</th></tr></thead>
+<tbody>${runs.slice(0, 10).map(r => html`<tr><td>${fmtTs(r.first)}</td><td class="num">${r.n}</td><td class="num">${r.observed}</td></tr>`)}</tbody></table></div>
+<p class="status-note">The ten most recent runs, by the time of their first fetch. A run that wrote nothing does not appear here; see outages below.</p>`
+```
+
+### Outages
+
+```{ojs}
+html`<p>Periods when the collector recorded nothing. They are gaps in collection, not periods
+without prices, and are never filled in.</p>
+<div class="table-wrap"><table class="obs-table table table-sm">
+<thead><tr><th>First missed run</th><th>Last missed run</th></tr></thead>
+<tbody>${outages.map(o => html`<tr><td>${fmtTs(o.first_missed_slot_utc)}</td>
+  <td>${o.last_missed_slot_utc ? fmtTs(o.last_missed_slot_utc) : html`<strong>still open</strong>`}</td></tr>`)}</tbody></table></div>
+${moreDetail(html, "Recorded causes", html`${outages.map(o => html`<p><strong>${fmtDate(o.first_missed_slot_utc)}:</strong> ${o.cause}</p>`)}
+<p class="status-note">As recorded in <a href="_data/collection-outages.csv"><code>collection-outages.csv</code></a>.</p>`)}`
 ```
 
 ## How to cite
