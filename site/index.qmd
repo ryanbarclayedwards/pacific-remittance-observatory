@@ -5,7 +5,7 @@ toc: false
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START, collectingNow, corridorLabel, isActiveIn} from "./common.js"
+import {load, num, fmtTs, fmtNum, AUTOMATED_START, collectingNow, corridorLabel, isActiveIn, moreDetail} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -28,13 +28,15 @@ open, append-only dataset. Every number on this site can be traced back to the p
 from.
 
 ```{ojs}
-md`**Last updated:** newest record in the data ${fmtTs(lastCollected)}; newest actual price observation ${fmtTs(lastObserved)}. Site built ${fmtTs(manifest.built_at.replace("Z",""))} from commit \`${(manifest.commit || "unknown").slice(0, 7)}\`.`
+md`**Newest prices checked:** ${fmtTs(lastObserved)}. Site built ${fmtTs(manifest.built_at)}.`
 ```
 
 ```{ojs}
+// Outage dates as Sydney dates (the stored slots are UTC).
+sydDate = ts => new Date(ts).toLocaleDateString("en-AU", {timeZone: "Australia/Sydney", day: "numeric", month: "long", year: "numeric"})
 html`<div class="outage-banner">${openOutage
-  ? "Collection outage: from 3 October 2026 the collector ran every day but recorded no prices, because a software update broke it, and it has not resumed as of the newest data here; this site shows that period as a gap and never fills it in."
-  : `Collection outage: from 3 October 2026 to ${outages[0].last_missed_slot_utc.slice(0, 10)} the collector ran every day but recorded no prices, because a software update broke it; this site shows that period as a gap and never fills it in.`
+  ? html`<strong>Collection has stopped</strong> since ${sydDate(openOutage.first_missed_slot_utc)}. No prices are being recorded, and the gap is never filled in. See <a href="data.html#is-collection-working">Is collection working?</a>`
+  : html`No prices were collected from ${sydDate(outages[0].first_missed_slot_utc)} to ${sydDate(outages[0].last_missed_slot_utc)}, because a software update broke the collector. That period is shown as a gap, never filled in (<a href="data.html#outages">details</a>).`
 }</div>`
 ```
 
@@ -59,24 +61,24 @@ md`- **It is not a remittance service.** You cannot send money here, and nothing
 - **It is not comprehensive.** It covers only the providers whose prices can be read from a
   public page without an account, a login or getting past a block. At the moment that is very
   few: ${coverageNow.list}, plus the published exchange rates of ${coverageNow.banks} as
-  reference points. Almost all of the providers that were cheapest in our 2023 audit cannot
-  currently be observed at all; the one exception, ANZ (Australia), appears only as a price
-  reconstructed from its published rate and fees. See [Coverage](coverage.qmd) for what that means for the figures shown.
-- **It is not real-time.** Prices are read once a day, at a time that varies (see
-  [Methodology](methodology.qmd) §4), and every figure shows when it was collected.`
+  reference points. Almost all of the providers that were cheapest in the 2023 audit cannot
+  be observed now. See [Coverage](coverage.qmd) for what that means for the figures shown.
+- **It is not real-time.** Prices are read once a day, at a time that varies, and every
+  figure shows when it was checked.`
 ```
 
 ## What you can find here
 
-- [**Latest prices**](latest.qmd): the most recent price recorded for each provider and
-  amount, with how old it is.
+- [**Latest prices**](latest.qmd): what your family would receive from each provider, from the
+  most recent prices, with how old each one is.
 - [**Over time**](over-time.qmd): the 2023 manual audit and the automated series since
   September 2026, shown separately because they were collected in different ways, for each
   destination collected.
 - [**Coverage**](coverage.qmd): which providers can and cannot be observed, and why.
-- [**Data**](data.qmd): download everything, the data dictionary, and how to cite it.
-- [**Methodology**](methodology.qmd): definitions, rendered from the project's own
-  methodology document.
+- [**Data**](data.qmd): download everything in one file (CSV or Stata), the data dictionary,
+  whether collection is working, and how to cite it.
+- [**Methodology**](methodology.qmd): how prices and costs are defined, in short, with a
+  glossary and a link to the full document.
 
 The observatory is a personal project by Ryan Barclay Edwards. Its code, data and complete
 archive of raw source pages are public on
