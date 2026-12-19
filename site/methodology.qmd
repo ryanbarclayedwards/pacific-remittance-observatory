@@ -3,11 +3,150 @@ title: "Methodology"
 toc: true
 ---
 
-::: {.status-note}
-This page is rendered directly from [`docs/METHODOLOGY.md`](https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/docs/METHODOLOGY.md)
-in the repository each time the site is built. It is not a copy, so it cannot drift from the
-version the data was collected under. Section references below (for example §2.2) are to that
-document.
-:::
+```{ojs}
+//| output: false
+import {load} from "./common.js"
+common = load(d3)
+manifest = common.manifest
+// The summary below was written for this version of docs/METHODOLOGY.md. If the full document
+// has moved on, the page says so (Round 13 drift guard).
+SUMMARY_VERSION = "0.14"
+FULL = "https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/docs/METHODOLOGY.md"
+```
 
-{{< include ../docs/METHODOLOGY.md >}}
+```{ojs}
+manifest.methodology_version && manifest.methodology_version !== SUMMARY_VERSION
+  ? html`<div class="outage-banner"><strong>The full methodology has been updated since this summary was
+    written</strong> (version ${SUMMARY_VERSION} → ${manifest.methodology_version}). Where they differ, the
+    <a href="${FULL}">full document</a> is authoritative.</div>`
+  : html``
+```
+
+This is a short summary for readers. The full methodology, with every decision, its date and
+its reasoning, is
+[`docs/METHODOLOGY.md`](https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/docs/METHODOLOGY.md)
+in the repository. This summary was written for version 0.14 of that document.
+
+## What is collected
+
+Once a day, an automated collector reads the public web pages of money transfer providers and
+of three central banks. It covers sending from **Australia and New Zealand** to **Tonga, Fiji
+and Samoa**. Each page is saved exactly as it was received, and every number in the data can be
+traced to the saved copy it was read from. Nothing in the daily collection is typed in by hand,
+and no price is ever estimated or filled in. The data also holds an earlier, hand-recorded audit
+of prices to Tonga from 2023, marked as such. When a price could not be read, the data says so and gives the reason.
+
+Each price is recorded for one provider, one way of sending, one amount and one moment. A
+provider that offers several ways of sending has one price for each, and they are never
+averaged together.
+
+## What your family receives comes first
+
+For a fixed amount sent, the figure that matters most is **how much arrives**. That is the
+headline on this site. Comparing it needs no assumptions: within one destination, more is better.
+
+## Cost, compared with the central bank's rate
+
+The cost figure shows how much less arrives than the receiving country's central bank rate would
+give for the same amount:
+
+> cost (%) = (amount sent × central bank rate − amount received) ÷ (amount sent × central bank rate) × 100
+
+It includes the exchange-rate margin and any fee taken out of the amount sent. A fee charged on
+top of the amount sent is not in the figure, so the site shows the fee separately, beside the
+cost. **A fee of zero is not a low cost:**
+most of the cost is usually in the exchange rate. Where a provider does not state its fee for a
+price, the fee is unknown, not zero, and no cost is calculated. (Full document, sections 2.2 and
+2.5.)
+
+## The central bank rates
+
+Each destination's prices are compared with **its own central bank's published daily rate**:
+the National Reserve Bank of Tonga, the Reserve Bank of Fiji and the Central Bank of Samoa. These
+are reference rates set by each bank, not live market rates, and they are not the same kind of
+figure from bank to bank. **Costs therefore compare within one destination, not across
+destinations.** No other rate is ever substituted when a bank's rate is unavailable.
+
+Each price is compared with the most recent rate the bank had published when the price was
+collected. On weekends and public holidays, when a bank publishes nothing, the rate from its
+last published day is used, and the cost is marked with how old that rate is. (Full document,
+section 2.3.)
+
+A bank's rate is **flagged** when it moved 3% or more from its last unflagged day while every
+other currency on the bank's page moved less than 1%. That pattern suggests an error in the
+published figure. A flagged rate is shown and used exactly as published, never corrected or
+removed, and every cost that depends on it carries the flag.
+
+## Quotes and calculated prices
+
+A price is collected in one of two ways, and the site always says which:
+
+- **a quote** from a public calculator on the provider's website; or
+- **a calculated price**, worked out from the provider's published exchange rate and fee table.
+  It is not a live quote, and it may leave out fees charged elsewhere in the transfer.
+
+The two are never mixed without saying so. (Full document, section 3.)
+
+## Times, freshness and gaps
+
+Every price records when it was collected. The collector is meant to run once a day, but the
+service it runs on starts it late by varying amounts, so collection times drift. When the
+collector did not run, there is simply no data for that period. It is never treated as "no
+change", and no line is ever drawn across it. Known gaps are listed on the
+[Data](data.qmd) page. (Full document, section 4.)
+
+## What this project never does
+
+- It never estimates, fills in or carries forward a provider's price.
+- It never uses an account, a login, a key or a paid service to collect a price.
+- It never gets round anything built to stop automated access. A provider that cannot be read
+  openly is recorded as not observable, with the reason. That is a finding.
+- It never presents a calculated price as a live quote.
+- It does not yet rank providers. Prices are listed alphabetically.
+
+## What the data can't tell you
+
+- **What a well-informed sender pays.** In the 2023 audit, the providers that delivered the most
+  were almost all ones that [cannot be observed now](coverage.qmd), so the figures here likely
+  overstate what a well-informed sender pays.
+- **A continuous series since 2023.** The 2023 audit was recorded by hand and the daily
+  collection is automated, so they are shown as separate series and never joined.
+- **An exact cost from New Zealand to Tonga.** Costs on that route may be overstated by about
+  1.2 points because of the National Reserve Bank of Tonga's New Zealand dollar rate (see
+  [Latest prices](latest.qmd#reference-rates-from-the-central-banks)).
+
+## Glossary {#glossary}
+
+Amount received
+: What arrives in the destination currency for the amount sent, after all fees the provider
+  states.
+
+Central bank rate (benchmark)
+: The receiving country's central bank's published daily exchange rate, used as the reference
+  point for cost. It is not a price anyone can send at.
+
+Calculated price
+: A price worked out from a provider's published exchange rate and fee table, rather than quoted
+  by the provider. It is not a live quote.
+
+Quote
+: A price returned by a public calculator on the provider's website for a fixed amount.
+
+Carried forward
+: A central bank rate from an earlier day, used because the bank published nothing on the day
+  of the price (a weekend or holiday). It is always marked with its age.
+
+Flagged rate
+: A central bank rate that moved sharply while the bank's other currencies did not. It is shown
+  as published, and the flag travels with every cost that uses it.
+
+Observable / not observable
+: Whether a provider's price can be read from a public page without an account and without
+  getting past anything built to stop automated access.
+
+Promotional rate
+: An exchange rate the provider offers only under a condition, such as to new customers.
+
+First-transfer price
+: OrbitRemit's price for a new customer's first transfer, which it states is fee-free. It is a
+  one-off promotional price, not OrbitRemit's usual price.

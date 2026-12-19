@@ -41,6 +41,9 @@ except Exception:
     "active_connectors": active,
     "commit": commit,
     "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    # The Methodology page's summary is hand-written for one version; the page warns if this differs.
+    "methodology_version": (lambda m: m.group(1) if m else None)(
+        __import__("re").search(r"METHODOLOGY v(\d+\.\d+)", (root / "docs" / "METHODOLOGY.md").read_text().splitlines()[0])),
 }, indent=1))
 print(f"prep.sh: {len(files)} store files, {len(active)} active connectors, commit {commit}")
 PYEOF
