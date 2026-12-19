@@ -142,7 +142,7 @@ collected now, it is the date of the newest price.
 //| output: false
 providers = FileAttachment("_data/providers.json").json()
 ORDER = ["Collected now", "Observable; not collected yet", "Probably observable; not collected",
-  "Not collected: unresolved", "Probably cannot be observed", "Cannot be observed", "Not classified"]
+  "Not collected: unresolved", "Not yet established", "Probably cannot be observed", "Cannot be observed"]
 TYPES = ["Bank", "Money transfer company", "Pacific specialist"]
 sydDate = ts => new Date(ts).toLocaleDateString("en-AU", {timeZone: "Australia/Sydney", day: "numeric", month: "long", year: "numeric"})
 ```
@@ -167,8 +167,8 @@ whether an account is required, whether automated access is blocked, what the si
 provider is "collected now" comes from the collector itself, not from the register.</p>
 <p>"Probably" means the evidence points that way but was not fully tested: for example, a
 calculator was seen on the page but no quote was read back from it. "Sends from" marks a country as
-unconfirmed where the register does. Where the register's status does not fit a simple rule, the
-row says "Not classified" or "see the full register", and the full register gives the detail.</p>
+unconfirmed where the register does. "Not yet established" means the evidence recorded so far does not settle
+the question; it is cleared only by a new check.</p>
 <p>Providers are re-checked roughly every quarter. Their status is a dated observation, not a
 permanent property.</p>
 ${sourceNote(html, "C5, I10, B13")}`)

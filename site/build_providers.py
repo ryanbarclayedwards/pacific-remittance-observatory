@@ -45,7 +45,8 @@ def tables(md):
         if not line.startswith("|"):
             header = None
             continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        # Split on unescaped pipes only: a cell may contain "\|" (e.g. a quoted page title).
+        cells = [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
         if header is None:
             header = cells
         elif set("".join(cells)) <= set("-: "):
@@ -69,8 +70,9 @@ def cap(s):
     return s[:1].upper() + s[1:]
 
 
-def reasons(acct, captcha, robots):
+def reasons(acct, captcha, robots, fx_table="", calculator=""):
     acct, captcha, robots = clean(acct).lower(), clean(captcha).lower(), clean(robots).lower()
+    fx_table, calculator = clean(fx_table).lower(), clean(calculator).lower()
     out = []
     if captcha.startswith("y") or "403" in captcha:
         out.append("blocks automated access")
@@ -82,19 +84,24 @@ def reasons(acct, captcha, robots):
         out.append("an account is needed to see prices")
     if acct.startswith("de facto"):
         out.append("sending is arranged by hand, with no public price")
+    # Only when no other reason is recorded: no FX table and no calculator on the pages checked.
+    if not out and re.match(r"n\b(?!/)", fx_table) and re.match(r"n\b(?!/)", calculator):
+        out.append("no public price found on the pages checked")
     return out
 
 
-def classify(tier, acct, captcha, robots):
+def classify(tier, acct, captcha, robots, fx_table="", calculator=""):
     """(observable, reason, placed) from the register's tier text and fixed columns."""
     t = clean(tier)
+    if t.lower().startswith("not yet established"):
+        return "Not yet established", "The evidence recorded so far does not settle it", True
     unconfirmed = bool(re.search(r"provisional|probable|borderline", t, re.I))
     if t.upper().startswith("UNRESOLVED"):
-        r = reasons(acct, captcha, robots)
-        return "Not collected: unresolved", (cap("; ".join(r)) if r else "See the full register"), bool(r)
+        r = reasons(acct, captcha, robots, fx_table, calculator)
+        return "Not collected: unresolved", (cap("; ".join(r)) if r else "Not yet established"), bool(r)
     m = re.match(r"(\d)(?!/)", t)
     if not m:
-        return "Not classified", "See the full register", False
+        return "Not yet established", "Not yet established", False
     lead = m.group(1)
     if lead in ("1", "2"):
         why = METHOD_PLAIN["public_quote"] if lead == "2" else METHOD_PLAIN["published_tariff"]
@@ -102,13 +109,13 @@ def classify(tier, acct, captcha, robots):
             why = why.replace(" gives a quote", " probably gives a quote").replace(" can be read", " can probably be read")
         return ("Probably observable; not collected" if unconfirmed else "Observable; not collected yet"), why, True
     # lead == "3"
-    r = reasons(acct, captcha, robots)
+    r = reasons(acct, captcha, robots, fx_table, calculator)
     if re.search(r"\bWas [12]\b", t):
         r = ["was collected; reclassified on 13 December 2026 (see above)"] + r
     label = "Probably cannot be observed" if unconfirmed else "Cannot be observed"
     if r:
         return label, cap("; ".join(r)), True
-    return label, "Reason not summarised here: see the full register", False
+    return label, "Not yet established", False
 
 
 def main(root, out):
@@ -149,7 +156,8 @@ def main(root, out):
             last_collected = last
         else:
             obs, why, placed = classify(tier, get("Account required?"), get("CAPTCHA/bot wall?"),
-                                        get("robots.txt permits?"))
+                                        get("robots.txt permits?"), get("Public FX table?"),
+                                        get("Public calculator?"))
         if not placed:
             warnings.append(f"{name}: tier cell {clean(tier)[:70]!r}")
         type_key = next((k for k in TYPE_PLAIN if typ.lower().startswith(k)), None)
