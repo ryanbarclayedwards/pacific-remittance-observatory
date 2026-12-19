@@ -5,7 +5,8 @@ toc: true
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, ACROSS_DESTINATIONS, NZD_TOP_OFFSET, isFlagged, FLAG_NOTE} from "./common.js"
+import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, ACROSS_DESTINATIONS, NZD_TOP_OFFSET, isFlagged, FLAG_NOTE,
+  BANK_NAME, BANK_SHORT, moreDetail, sourceNote} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -20,9 +21,9 @@ Two different kinds of data, shown as two visibly different series and never joi
   websites over 43 days in March–April and July–August 2023, for A$200 or NZ$200 sent to Tonga.
   The audit covered Tonga only, so Fiji and Samoa have no 2023 series.
 - **Automated collection** (filled marks, one colour per provider): prices the collector read
-  from providers' public pages each day, from September 2026. A square marks a quote
-  reconstructed from a bank's published rate table and fee schedule, and a triangle one
-  reconstructed from the public rate feed behind a bank's page. Neither is a live quote.
+  from providers' public pages each day, from September 2026. A circle is a quote from the
+  provider's website. A square or triangle is a price calculated from a bank's published rate
+  and fees (from its rate table or its public rate feed), not a live quote.
 
 The change from one to the other is a **methodological break**. The two series differ in how
 prices were collected, which providers are included, the amounts sent, and which comparison
@@ -58,8 +59,7 @@ autoOrder = Array.from(d3.rollup(observed.filter(isProviderRow), v => d3.min(v, 
   .sort((a, b) => d3.ascending(a[1], b[1])).map(([name]) => name)
 SLOTS = ["#f47230", "#00b894", "#f2a600", "#ee7fac"]  // categorical slots 2-5 (slot 1, blue, is the 2023 audit); validated light and dark, 2026-12-14
 autoLabel = name => autoOrder.indexOf(name) < SLOTS.length ? `Automated: ${name}` : "Automated: other providers"
-BENCH_SHORT = ({nrbt: "NRBT", rbf: "RBF", cbs: "CBS"})
-benchLabel = d => `${BENCH_SHORT[d.provider_id] ?? d.provider_name_raw} benchmark`
+benchLabel = d => `${BANK_SHORT[d.provider_id] ?? d.provider_name_raw} rate`
 ```
 
 ## Quoted exchange rate
@@ -81,7 +81,11 @@ amounts = Array.from(new Set(auto.map(d => num(d.amount_sent)))).sort((a, b) => 
 ```
 
 ```{ojs}
-html`${benchmarkNotes(html, bench, dest).map(n => callout(html, n))}`
+{
+  const notes = benchmarkNotes(html, bench, dest)
+  return notes.length ? moreDetail(html, `About ${BANK_SHORT[bench[0]?.provider_id] ?? "the central bank"}'s rates (${notes.length} note${notes.length === 1 ? "" : "s"})`,
+    html`${notes.map(n => callout(html, n))}${sourceNote(html, "I2, I13, I14, H3")}`) : html``
+}
 ```
 
 ```{ojs}
@@ -103,9 +107,9 @@ benchLabels = Array.from(new Set(bench.map(benchLabel)))
 colourDomain = [...(audit.length ? ["2023 manual audit"] : []), ...autoLabels, ...benchLabels]
 colourRange = colourDomain.map(l => l === "2023 manual audit" ? "#257de0" : l.startsWith("Automated: other") ? "#999999"
   : l.startsWith("Automated: ") ? SLOTS[autoOrder.indexOf(l.slice(11))] : "#666666")
-TARIFF = "Reconstructed from published rate table"
-FEED = "Reconstructed from public rate feed"
-LIVE = "Read from the provider's own page"
+TARIFF = "Calculated: published rate table"
+FEED = "Calculated: public rate feed"
+LIVE = "Quote from the provider's website"
 // client_api is reconstructed too, but flagged distinctly from published_tariff (CLAUDE.md section 3)
 methodLabel = d => d.collection_method === "published_tariff" ? TARIFF : d.collection_method === "client_api" ? FEED
   : d.collection_method === "manual_audit" ? "2023 manual audit" : LIVE
@@ -122,30 +126,36 @@ Plot.plot({
     period === "all" ? Plot.text([AUTO_START], {x: d => d, frameAnchor: "bottom", dx: -4, dy: -6, textAnchor: "end", text: () => "Methodological break: manual audit → automated collection", fill: "currentColor"}) : null,
     Plot.line(benchSeg, {x: day, y: d => num(d.provider_fx_rate), z: "seg", fy: "origin_currency", stroke: benchLabel, strokeWidth: 1.5}),
     Plot.dot(benchSeg, {x: day, y: d => num(d.provider_fx_rate), fy: "origin_currency", fill: benchLabel, r: 1.5,
-      channels: {Benchmark: "provider_name_raw", Date: d => day(d).toISOString().slice(0, 10)}, tip: true}),
+      channels: {"Central bank": d => BANK_NAME[d.provider_id] ?? d.provider_name_raw, Date: d => day(d).toISOString().slice(0, 10)}, tip: true}),
     Plot.dot(auditIn, {x: day, y: d => num(d.provider_fx_rate), fy: "origin_currency", stroke: () => "2023 manual audit", r: 3, strokeWidth: 1.2,
       channels: {Provider: "provider_name_raw", Platform: "source_url", Date: d => d.collected_at.slice(0, 10)}, tip: true}),
     Plot.line(autoSeg, {x: day, y: d => num(d.provider_fx_rate), z: "seg", fy: "origin_currency", stroke: d => autoLabel(d.provider_name_raw), strokeWidth: 2}),
     Plot.dot(autoSeg, {x: day, y: d => num(d.provider_fx_rate), fy: "origin_currency", fill: d => autoLabel(d.provider_name_raw), r: 4,
       symbol: methodLabel,
       channels: {Provider: "provider_name_raw", "Amount sent": d => `${d.amount_sent} ${d.origin_currency}`, "Amount received": d => `${fmtNum(num(d.amount_received))} ${d.destination_currency}`,
-        Method: methodLabel, "Collected at": "collected_at"}, tip: true}),
+        Method: methodLabel, "Checked": d => fmtTs(d.collected_at)}, tip: true}),
   ]
 })
 ```
 
 ::: {.status-note}
-OrbitRemit's rates include a promotional rate for new customers on the first $500 sent (in the
-currency sent), so the rate shown depends on the amount chosen. A bank's reconstructed rate is
-its published telegraphic-transfer selling rate. **Grey shading is a collection outage**, when
-the collector recorded nothing; choose "2026 automated" to see it labelled. Weekend values of
-a benchmark repeat the bank's last business-day rate, as published on its page.
+**Grey shading is a collection outage**, when the collector recorded nothing. OrbitRemit's
+rate depends on the amount chosen, because of a new-customer promotion.
 :::
 
 ```{ojs}
+moreDetail(html, "More about this chart", html`
+<p>OrbitRemit's rates include a promotional rate for new customers on the first $500 sent (in the
+currency sent), so the rate shown depends on the amount chosen. A bank's calculated rate is its
+published telegraphic-transfer selling rate. Choose "2026 automated" to see the collection outage
+labelled. Weekend values of a central bank rate repeat the bank's last business-day rate, as
+published on its page.</p>`)
+```
+
+```{ojs}
 html`<details><summary>Table view of the plotted provider quotes</summary>${Inputs.table(
-  auditIn.concat(autoSeg).map(d => ({Series: d.collection_method === "manual_audit" ? "2023 manual audit" : "Automated", Date: d.collected_at.slice(0, 10),
-    Provider: d.provider_name_raw, Corridor: `${d.origin_currency} → ${d.destination_currency}`, "Amount sent": num(d.amount_sent),
+  auditIn.concat(autoSeg).map(d => ({Series: d.collection_method === "manual_audit" ? "2023 manual audit" : "Automated", Checked: d.collection_method === "manual_audit" ? d.collected_at.slice(0, 10) : fmtTs(d.collected_at),
+    Provider: d.provider_name_raw, Route: `${place(d.origin_currency)} → ${place(d.destination_currency)}`, "Amount sent": num(d.amount_sent),
     "Amount received": num(d.amount_received), "Quoted rate": num(d.provider_fx_rate),
     Method: methodLabel(d),
     "observation_id": d.observation_id})), {rows: 15})}</details>`
@@ -153,23 +163,31 @@ html`<details><summary>Table view of the plotted provider quotes</summary>${Inpu
 
 ## Total cost
 
-Total cost as a percentage of what the benchmark rate would have delivered (Methodology §2.2),
-computed by the project's
-[reference implementation](https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/normalise/reference/cost.py).
-It is shown only where it can be closed: the fee must be known. Each quote is compared with
-the latest benchmark rate published at or before the moment it was collected. Hollow marks
-are quotes compared with an earlier day's rate, because the bank had not yet published one
-for the quote's own day (including weekends and holidays).
+How much less arrives than the receiving country's central bank rate would give for the same
+amount, as a percentage ([how it is defined](methodology.qmd#cost-compared-with-the-central-banks-rate)).
+It is shown only where the fee is known. Hollow marks are compared with an earlier day's
+central bank rate, because the bank had not published one for that day (for example, a weekend).
 
-**A change in cost from one day to the next is not necessarily a change in the provider's
-price.** The benchmark moves too. On 10–11 December 2026, the move from one day's NRBT rate to
-the next alone shifted OrbitRemit's cost to Tonga by 0.64–0.85 percentage points. That is more
-than the 0.44-point average gap between two different benchmarks (Methodology §2.3). To see
-whether the provider changed its price, compare the amount received for the same amount sent,
-and check the benchmark date shown on each point.
+**A change in cost is not necessarily a change in price**, because the central bank's rate
+moves too. To see whether a provider changed its price, compare the amount received.
 
 ```{ojs}
-md`**${ACROSS_DESTINATIONS}** (\`CLAIMS.md\` I14.)${dest === "TOP" ? `\n\n**New Zealand → Tonga:** ${NZD_TOP_OFFSET}` : ""}`
+md`Costs compare within one destination, not across destinations.${dest === "TOP" ? " Costs from New Zealand to Tonga may be overstated by about 1.2 points." : ""}`
+```
+
+```{ojs}
+moreDetail(html, "More about cost over time", html`
+<p>Cost is calculated by the project's
+<a href="https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/normalise/reference/cost.py">reference code</a>.
+Each quote is compared with the latest central bank rate published at or before the moment it
+was collected.</p>
+<p>On 10–11 December 2026, the move from one day's rate of the National Reserve Bank of Tonga
+to the next alone shifted OrbitRemit's cost to Tonga by 0.64–0.85 percentage points. That is
+more than the 0.44-point average gap between two different benchmarks compared in the full
+methodology (section 2.3).</p>
+<p>${ACROSS_DESTINATIONS}</p>
+${dest === "TOP" ? html`<p>${NZD_TOP_OFFSET}</p>` : ""}
+${sourceNote(html, "I14")}`)
 ```
 
 ```{ojs}
@@ -178,7 +196,7 @@ costNote = {
     const cs = v.map(d => costById.get(d.observation_id)).filter(Boolean)
     return cs.some(c => c.cost_status === "computed") ? null : (cs.find(c => c.cost_status === "fee_unknown") ? "the provider's page does not state a fee" : "no benchmark for those dates")
   }, d => d.provider_name_raw).filter(([, w]) => w)
-  return why.length ? md`Not shown for ${place(dest)}: ${why.map(([n, w]) => `**${n}** (${w})`).join("; ")}.` : md``
+  return why.length ? md`Not shown for ${place(dest)}: ${why.map(([n, w]) => `**${n}** (${w}${n === "OrbitRemit" ? "; its price for a new customer's first transfer is on [Latest prices](latest.qmd)" : ""})`).join("; ")}.` : md``
 }
 ```
 
@@ -192,26 +210,26 @@ costRows = auditCost.concat(autoCost)
 costDomain = colourDomain.filter(l => costRows.some(d => costLabel(d) === l))
 costRows.length === 0 ? md`*No total cost can be computed for ${place(dest)} yet.*` : Plot.plot({
   width, height: 420,
-  x: {label: null}, y: {label: "Total cost, % (cost_pct)", grid: true},
+  x: {label: null}, y: {label: "Cost compared with the central bank's rate, %", grid: true},
   fx: {label: null, tickFormat: c => `${c} → ${dest}`},
   color: {legend: true, domain: costDomain, range: costDomain.map(l => colourRange[colourDomain.indexOf(l)])},
-  symbol: {legend: true, domain: ["Same-day benchmark", "Benchmark carried forward"], range: ["circle", "diamond"]},
+  symbol: {legend: true, domain: ["Same-day central bank rate", "Earlier day's rate"], range: ["circle", "diamond"]},
   marks: [
     Plot.ruleY([0], {stroke: "currentColor", strokeOpacity: 0.4}),
-    Plot.dot(costRows, {x: day, y: "cost", fx: "origin_currency", symbol: d => d.carried ? "Benchmark carried forward" : "Same-day benchmark",
+    Plot.dot(costRows, {x: day, y: "cost", fx: "origin_currency", symbol: d => d.carried ? "Earlier day's rate" : "Same-day central bank rate",
       stroke: costLabel, fill: d => d.carried ? "none" : costLabel(d), fillOpacity: 0.5, r: 3,
-      channels: {Provider: "provider_name_raw", Source: "source_url", Benchmark: d => d.c.benchmark_source, "Benchmark from": d => d.c.benchmark_source_date, "Days carried forward": d => d.c.benchmark_age_days, "Benchmark flagged": d => isFlagged(d.c.benchmark_quality_flag) ? "yes (Methodology §2.3)" : "no"}, tip: true})
+      channels: {Provider: "provider_name_raw", Source: "source_url", "Central bank": d => BANK_NAME[d.c.benchmark_source] ?? d.c.benchmark_source, "Rate dated": d => d.c.benchmark_source_date, "Days old": d => d.c.benchmark_age_days, "Rate flagged": d => isFlagged(d.c.benchmark_quality_flag) ? "yes" : "no"}, tip: true})
   ]
 })
 ```
 
 ```{ojs}
 flaggedCosts = costRows.filter(d => isFlagged(d.c.benchmark_quality_flag))
-flaggedCosts.length === 0 ? md`` : md`**${flaggedCosts.length} point${flaggedCosts.length === 1 ? "" : "s"} above use a flagged benchmark** (${Array.from(new Set(flaggedCosts.map(d => d.c.benchmark_source_date))).sort().join(", ")}). ${FLAG_NOTE}`
+flaggedCosts.length === 0 ? md`` : md`**${flaggedCosts.length} point${flaggedCosts.length === 1 ? "" : "s"} above use a flagged central bank rate** (${Array.from(new Set(flaggedCosts.map(d => d.c.benchmark_source_date))).sort().join(", ")}). ${FLAG_NOTE}`
 ```
 
 ```{ojs}
-html`<details><summary>Table view of total cost</summary>${Inputs.table(costRows.map(d => ({Date: d.collected_at.slice(0, 10), Provider: d.provider_name_raw,
-  Corridor: `${d.origin_currency} → ${d.destination_currency}`, "Amount sent": num(d.amount_sent), Source: d.source_url, Benchmark: d.c.benchmark_source, "cost_pct": d.cost,
-  "Benchmark carried forward": d.carried, "Days carried forward": num(d.c.benchmark_age_days), observation_id: d.observation_id})), {rows: 15})}</details>`
+html`<details><summary>Table view of cost</summary>${Inputs.table(costRows.map(d => ({Checked: d.collection_method === "manual_audit" ? d.collected_at.slice(0, 10) : fmtTs(d.collected_at), Provider: d.provider_name_raw,
+  Route: `${place(d.origin_currency)} → ${place(d.destination_currency)}`, "Amount sent": num(d.amount_sent), Source: d.source_url, "Central bank": BANK_NAME[d.c.benchmark_source] ?? d.c.benchmark_source, "Cost, %": d.cost,
+  "Earlier day's rate": d.carried, "Days old": num(d.c.benchmark_age_days), observation_id: d.observation_id})), {rows: 15})}</details>`
 ```
