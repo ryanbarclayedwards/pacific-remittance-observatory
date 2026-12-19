@@ -6,237 +6,201 @@ page-layout: full
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, isActiveIn, RETIRED, RETIRED_FALLBACK, ACROSS_DESTINATIONS, nzdTopFlag, flagNote, isFlagged, FLAG_NOTE} from "./common.js"
+import {load, num, fmtTs, fmtDate, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout,
+  isActiveIn, RETIRED, RETIRED_FALLBACK, ACROSS_DESTINATIONS, nzdTopFlag, flagNote, isFlagged, FLAG_NOTE,
+  METHOD_PLAIN, BANK_NAME, DESTINATION_ORDER, ORIGIN_ORDER, MONEY, moreDetail, sourceNote} from "./common.js"
 common = load(d3)
 manifest = common.manifest
-outages = common.outages
 costById = common.costById
 scenarios = common.scenarios
-openOutage = common.openOutage
 loadStore = common.loadStore
 ```
-
-The most recent price the collector recorded for each provider and amount. **Amount received**
-is the headline: it is what the recipient actually gets for the amount sent. Prices from the
-2023 manual audit are not "latest" and appear on [Over time](over-time.qmd) instead.
 
 ```{ojs}
 //| output: false
 rows = loadStore(f => f.slice(0, 7) >= AUTOMATED_START)
-allProviderRows = rows.filter(isProviderRow)
 active = isActiveIn(manifest)
-// Live tables show only connectors still in the collector's registry. A retired connector's
-// rows are listed separately below the live table, never as a current price.
+// Live tables show only connectors still in the collector's registry; a retired connector's
+// rows are listed separately at the bottom, never as a current price.
+allProviderRows = rows.filter(isProviderRow)
 providerRows = allProviderRows.filter(active)
 retiredRows = allProviderRows.filter(d => !active(d))
 builtAt = new Date(manifest.built_at)
 ageDays = ts => Math.floor((builtAt - new Date(ts)) / 86400000)
-METHOD = ({
-  public_quote: "Public quote: read from the provider's own public page",
-  published_tariff: "Reconstructed from a published rate table and fee schedule; not a live quote",
-  client_api: "Reconstructed from the public rate feed and fee table behind the provider's own page; not a live quote",
-  manual_audit: "2023 manual audit",
-})
-promo = d => d.rate_is_promotional === "" ? "Not recorded"
-  : /^true$/i.test(d.rate_is_promotional) ? "Yes: promotional rate" : "No"
+ageText = ts => { const a = ageDays(ts); return a <= 0 ? "less than a day old" : a === 1 ? "1 day old" : `${a} days old` }
+HEADLINE = 1000
 groupKey = d => [d.provider_id, d.origin_currency, d.destination_currency, d.amount_sent,
                  d.option_id || d.option_name_raw || "", d.collection_method].join("|")
 latestOf = arr => Array.from(
-  d3.rollup(arr.filter(d => d.availability_status === "observed"), v => d3.greatest(v, d => d.collected_at), groupKey).values()
-).sort((a, b) => d3.ascending(a.provider_name_raw, b.provider_name_raw)
-  || d3.ascending(a.origin_currency + a.destination_currency, b.origin_currency + b.destination_currency)
-  || d3.ascending(num(a.amount_sent), num(b.amount_sent)))
-latestObserved = latestOf(providerRows)
-retiredLatest = latestOf(retiredRows)
-fmtDay = s => d3.utcFormat("%-d %B %Y")(new Date(s))
-// One line per connector and corridor (a connector can cover several corridors), in name then corridor order.
-corridorKey = d => `${d.connector_id}|${d.origin_currency}|${d.destination_currency}`
-latestAttempt = Array.from(d3.rollup(providerRows, v => d3.greatest(v, d => d.collected_at), corridorKey).values())
-  .sort((a, b) => d3.ascending(a.provider_name_raw, b.provider_name_raw) || d3.ascending(a.origin_currency + a.destination_currency, b.origin_currency + b.destination_currency))
-SHORT = ({fee_unknown: "fee not stated", no_benchmark: "no benchmark for this date", amount_received_missing: "amount received missing", not_observed: "not a price observation"})
-costCell = d => {
-  const c = costById.get(d.observation_id)
-  if (!c) return html`<span class="status-note">Not computed: no result from the reference implementation</span>`
-  if (c.cost_status === "fee_unknown" && d.fee_statement) return html`<span class="status-note">Not computed: the stated fee is for a different customer than this rate (see <a href="#orbitremits-fee">OrbitRemit's fee</a>)</span>`
-  if (c.cost_status !== "computed") return html`<span class="status-note" title="${c.cost_reason}">Not computed: ${SHORT[c.cost_status] ?? c.cost_status}</span>`
+  d3.rollup(arr.filter(d => d.availability_status === "observed"), v => d3.greatest(v, d => d.collected_at), groupKey).values())
+// Alphabetical by provider, then amount: never by amount received or cost (maintainer decision,
+// at least until the fortnight of scheduled runs ends, about 30 December 2026).
+byName = (a, b) => d3.ascending(a.provider_name_raw, b.provider_name_raw) || d3.ascending(num(a.amount_sent), num(b.amount_sent))
+latestObserved = latestOf(providerRows).sort(byName)
+retiredLatest = latestOf(retiredRows).sort(byName)
+scenarioById = new Map(scenarios.map(s => [s.observation_id, s]))
+newest = d3.max(latestObserved, d => d.collected_at)
+destinations = DESTINATION_ORDER.filter(c => latestObserved.some(d => d.destination_currency === c))
+SHORT = ({fee_unknown: "fee not published", no_benchmark: "no central bank rate for this date",
+          amount_received_missing: "amount received missing", not_observed: "not a price"})
+isOrbitScenario = d => d.provider_id === "orbitremit" && scenarioById.has(d.observation_id)
+laterFee = d => (/(\$\d+(?:\.\d+)?) per transaction/.exec(d.fee_statement || "") || [])[1]
+providerCell = d => isOrbitScenario(d)
+  ? html`<strong>OrbitRemit</strong><br><span class="status-note">New customers' first transfer (fee-free promotion)</span>`
+  : html`<strong>${d.provider_name_raw}</strong>${d.option_name_raw && d.option_name_raw !== d.provider_name_raw ? html`<br><span class="status-note">${d.option_name_raw}</span>` : ""}`
+feeCell = d => isOrbitScenario(d) ? html`0 <span class="status-note">on the first transfer</span>`
+  : d.fee !== "" ? `${fmtNum(num(d.fee))} ${d.fee_currency}`
+  : html`<span class="status-note">Not published</span>`
+costText = c => {
+  if (!c) return html`<span class="status-note">Not calculated</span>`
+  if (c.cost_status !== "computed") return html`<span class="status-note">Not calculated: ${SHORT[c.cost_status] ?? c.cost_status}</span>`
   const cf = /^true$/i.test(c.benchmark_is_carried_forward)
-  return html`${fmtNum(num(c.cost_pct))}%${cf ? html`<br><span class="status-note">benchmark carried forward ${c.benchmark_age_days} day(s), from ${c.benchmark_source_date}</span>` : ""}${flagNote(html, c.benchmark_quality_flag)}${nzdTopFlag(html, d)}`
+  return html`${fmtNum(num(c.cost_pct))}%${cf ? html`<br><span class="status-note">against the central bank's rate from ${fmtDate(c.benchmark_source_date)}</span>` : ""}${flagNote(html, c.benchmark_quality_flag)}`
 }
+costCell = d => {
+  const c = isOrbitScenario(d) ? scenarioById.get(d.observation_id) : costById.get(d.observation_id)
+  return html`${costText(c)}${c && c.cost_status === "computed" ? nzdTopFlag(html, d) : ""}`
+}
+howCell = d => html`${METHOD_PLAIN[d.collection_method] ?? d.collection_method}${d.provider_id === "anz-australia"
+  ? html`<br><span class="status-note">Excludes any fee the recipient's bank charges.</span>` : ""}`
+whenCell = d => html`${fmtTs(d.collected_at)}<br><span class="status-note">${ageText(d.collected_at)}</span>`
+priceTable = (rs, {withAmount = false} = {}) => html`<div class="table-wrap"><table class="obs-table table table-sm">
+<thead><tr><th>Provider</th>${withAmount ? html`<th>Amount sent</th>` : ""}<th>Your family receives</th><th>Fee</th>
+<th>Cost compared with the central bank's rate</th><th>How we got this price</th><th>When we checked</th></tr></thead>
+<tbody>${rs.map(d => html`<tr><td>${providerCell(d)}</td>
+  ${withAmount ? html`<td class="num">${MONEY[d.origin_currency] ?? ""}${fmtNum(num(d.amount_sent), 0)}</td>` : ""}
+  <td class="headline-num">${fmtNum(num(d.amount_received))} ${d.destination_currency}</td>
+  <td>${feeCell(d)}</td><td>${costCell(d)}</td><td>${howCell(d)}</td><td>${whenCell(d)}</td></tr>`)}</tbody></table></div>
+${rs.filter(isOrbitScenario).slice(0, 1).map(d => html`<p class="status-note table-foot">OrbitRemit, later transfers: ${laterFee(d) ? `a fee OrbitRemit states as "${laterFee(d)} per transaction"` : "a per-transaction fee"}, at an exchange rate it does not publish, so no price is shown for returning customers.</p>`)}`
 ```
 
 ```{ojs}
-html`<h2>Collection status by provider</h2>
-<table class="obs-table table table-sm">
-<thead><tr><th>Provider</th><th>Corridor</th><th>Last collection attempt</th><th>Result</th><th>Newest price</th></tr></thead>
-<tbody>${latestAttempt.map(d => {
-  const newest = d3.max(providerRows.filter(r => corridorKey(r) === corridorKey(d) && r.availability_status === "observed"), r => r.collected_at)
-  const age = newest ? ageDays(newest) : null
-  return html`<tr><td>${d.provider_name_raw}</td><td>${d.origin_currency} → ${d.destination_currency}</td><td>${fmtTs(d.collected_at)}</td>
-    <td>${d.availability_status}${d.availability_status !== "observed" ? html`<br><span class="status-note">${d.status_detail}</span>` : ""}</td>
-    <td>${fmtTs(newest)}${age != null && age > 3 ? html`<br><strong>${age} days old at build time</strong>${openOutage ? " (collection outage, see Home)" : ""}` : ""}</td></tr>`
-})}</tbody></table>`
+md`<p class="lead-line">The most recent price recorded for each provider. The figure to compare is
+**what your family receives**: the amount that arrives for the amount you send. Newest prices
+checked **${fmtTs(newest)}**.</p>`
 ```
 
-## Prices
+The main tables show **1,000 Australian or New Zealand dollars sent**, because that is the only
+amount every provider is collected at. Many transfers are smaller: Send Money Pacific, the
+regional comparison site, compared prices for $200 and $500. Smaller amounts are shown under
+"Other amounts sent" for the providers that have them. Providers are listed **alphabetically,
+not ranked**.
 
 ```{ojs}
-html`<table class="obs-table table table-sm">
-<thead><tr>
-  <th>Provider</th><th>Corridor</th><th>Amount sent</th>
-  <th class="headline">Amount received</th><th>Fee</th><th>Total cost (cost_pct)</th>
-  <th>Collection method</th><th>Collected at</th><th>Promotional?</th>
-</tr></thead>
-<tbody>${latestObserved.map(d => html`<tr>
-  <td>${d.provider_name_raw}${d.option_name_raw ? html`<br><span class="status-note">${d.option_name_raw}</span>` : ""}</td>
-  <td>${d.origin_currency} → ${d.destination_currency}</td>
-  <td class="num">${fmtNum(num(d.amount_sent))} ${d.origin_currency}</td>
-  <td class="num headline">${fmtNum(num(d.amount_received))} ${d.destination_currency}</td>
-  <td>${d.fee !== "" ? `${fmtNum(num(d.fee))} ${d.fee_currency}` : d.fee_statement ? html`<span class="status-note">Not applied: see <a href="#orbitremits-fee">OrbitRemit's fee</a></span>` : html`<span class="status-note">Not stated by source</span>`}</td>
-  <td>${costCell(d)}</td>
-  <td>${METHOD[d.collection_method] ?? d.collection_method}</td>
-  <td>${fmtTs(d.collected_at)}<br><span class="status-note">${ageDays(d.collected_at)} days old at build time</span></td>
-  <td>${promo(d)}</td>
-</tr>`)}</tbody></table>`
-```
-
-::: {.status-note}
-**Reading this table.** Total cost is comparable within one destination, not across
-destinations: each is measured against a different central bank (see
-[Benchmarks](#benchmarks-receiving-country-central-banks)). A fee shown as "Not stated by source" is unknown, not zero, and total
-cost is not computed for that row: the cost formula (Methodology §2.2) only includes a fee if
-it was taken out before the amount received, so with the fee unknown it could understate the
-cost. OrbitRemit's rates are **new-customer rates**: a promotional rate on the first $500 of a
-transfer (in the currency sent), and above that a blend of the promotional and standard rates.
-Why its total cost is not shown is explained under [OrbitRemit's fee](#orbitremits-fee). For OrbitRemit Australia → Tonga, the promotion's own description stored in the
-data quotes figures that were never updated after 10 September 2026 (a known defect,
-`CLAIMS.md` H2), so it is not reproduced here. A **reconstructed** price is calculated from a
-bank's published exchange rate and fee schedule, and is not a live quote. A fee of zero is not
-a low cost: the bank's margin is in its exchange rate, which total cost captures.
-**ANZ's reconstructed figure excludes any fee charged by the recipient's bank.** ANZ publishes
-its own transfer fee and an "estimated correspondent fee", and both are applied as ANZ's own
-converter applies them. The correspondent fee covers only an intermediary bank between ANZ and
-the recipient's bank. A fee the recipient's bank charges on arrival is not published by ANZ, so
-the recipient may receive less than shown.
-:::
-
-```{ojs}
-retiredLatest.length === 0 ? html`` : html`<h2>No longer collected automatically</h2>
-<p class="status-note">These prices are <strong>not current</strong> and are not comparable with the
-live table above. They remain in the data and on <a href="over-time.qmd">Over time</a> as dated points.</p>
-${Array.from(d3.group(retiredLatest, d => d.connector_id)).map(([cid, rs]) => {
-  const r = RETIRED[cid] ?? RETIRED_FALLBACK
-  const d0 = rs[0]
-  const last = d3.max(rs, d => d.collected_at)
-  return html`<h3>${d0.provider_name_raw}, ${place(d0.origin_currency)} → ${place(d0.destination_currency)}: last collected ${fmtDay(last)}</h3>
-  <p class="status-note">${r.since ? `Not collected automatically since ${r.since}. ` : ""}${r.why}</p>
-  <table class="obs-table table table-sm"><thead><tr><th>Amount sent</th><th>Amount received</th><th>Fee</th>
-    <th>Total cost (cost_pct)</th><th>Collection method</th><th>Collected at</th></tr></thead>
-  <tbody>${rs.map(d => html`<tr><td class="num">${fmtNum(num(d.amount_sent))} ${d.origin_currency}</td>
-    <td class="num">${fmtNum(num(d.amount_received))} ${d.destination_currency}</td>
-    <td>${d.fee !== "" ? `${fmtNum(num(d.fee))} ${d.fee_currency}` : html`<span class="status-note">Not stated by source</span>`}</td>
-    <td>${costCell(d)}</td><td>${METHOD[d.collection_method] ?? d.collection_method}</td>
-    <td>${fmtTs(d.collected_at)}<br><span class="status-note">${ageDays(d.collected_at)} days old at build time</span></td></tr>`)}</tbody></table>`
+html`${destinations.map(dst => {
+  const here = latestObserved.filter(d => d.destination_currency === dst)
+  const origins = ORIGIN_ORDER.filter(o => here.some(d => d.origin_currency === o))
+  const others = here.filter(d => num(d.amount_sent) !== HEADLINE)
+  return html`<h2 id="to-${dst.toLowerCase()}">Sending to ${place(dst)}</h2>
+  ${origins.map(o => {
+    const main = here.filter(d => d.origin_currency === o && num(d.amount_sent) === HEADLINE)
+    return html`<h3>From ${place(o)}: ${MONEY[o]}1,000 sent</h3>
+    ${main.length ? priceTable(main) : html`<p class="status-note">No provider has a recorded price for ${MONEY[o]}1,000 on this route.</p>`}`
+  })}
+  ${others.length ? moreDetail(html, `Other amounts sent to ${place(dst)}`, html`
+    <p class="status-note">Only providers collected at these amounts are shown. ANZ is collected at 200, 500 and 1,000;
+    OrbitRemit from 200 to 10,000; Wise at 1,000 only.</p>
+    ${ORIGIN_ORDER.filter(o => others.some(d => d.origin_currency === o)).map(o => html`<h4>From ${place(o)}</h4>
+      ${priceTable(others.filter(d => d.origin_currency === o), {withAmount: true})}`)}`) : ""}`
 })}`
 ```
 
-## OrbitRemit's fee {#orbitremits-fee}
-
-OrbitRemit's exchange-rate page states no fee. Its country pages do, and the collector archives
-the relevant country page on every run and records the wording exactly as published:
+```{ojs}
+moreDetail(html, "How to read these tables", html`
+<p><strong>A fee of zero is not a low cost.</strong> Most of what a transfer costs is usually in the
+exchange rate, which the "cost" column captures. It compares what your family receives with what
+the receiving country's central bank rate would give for the same amount sent.</p>
+<p><strong>Costs compare within one destination, not across destinations.</strong> ${ACROSS_DESTINATIONS}</p>
+<p><strong>"Not published"</strong> means the provider's page states no fee for that price. The
+fee is unknown, not zero, so no cost is calculated for that row.</p>
+<p><strong>Calculated prices</strong> (ANZ) come from the bank's published exchange rate and fee
+table. They are not live quotes. ANZ publishes its own transfer fee and an "estimated
+correspondent fee" for an intermediary bank, and both are applied as ANZ's own converter applies
+them. A fee the recipient's bank charges on arrival is not published by ANZ, so the recipient may
+receive less than shown.</p>
+<p><strong>OrbitRemit's rates are new-customer rates:</strong> a promotional rate on the first
+$500 of a transfer, and above that a blend of the promotional and standard rates. The
+description of the promotion stored with OrbitRemit's Australia → Tonga rows quotes figures that
+were never updated after 10 September 2026, so it is not shown.</p>
+${sourceNote(html, "I5, I6, H2, I14")}`)
+```
 
 ```{ojs}
 //| output: false
 orbitStatements = Array.from(d3.rollup(
   providerRows.filter(d => d.provider_id === "orbitremit" && d.availability_status === "observed" && d.fee_statement),
   v => d3.greatest(v, d => d.collected_at), d => d.destination_currency).values())
-  .sort((a, b) => d3.ascending(a.destination_currency, b.destination_currency))
+  .sort((a, b) => DESTINATION_ORDER.indexOf(a.destination_currency) - DESTINATION_ORDER.indexOf(b.destination_currency))
 ```
 
 ```{ojs}
-orbitStatements.length === 0
-  ? html`<p class="status-note">No collected row carries OrbitRemit's fee statement yet. It is recorded from the
-    first collection run after 11 December 2026, and is never applied to earlier rows.</p>`
-  : html`${orbitStatements.map(d => html`<blockquote><p><strong>Sending to ${place(d.destination_currency)}</strong>
-      (<a href="${d.fee_statement_source_url}">${d.fee_statement_source_url}</a>, collected ${fmtTs(d.collected_at)}):</p>
-      ${d.fee_statement.split(" | ").map(t => html`<p>“${t}”</p>`)}</blockquote>`)}`
+moreDetail(html, "Why OrbitRemit is shown only for a first transfer", html`
+<p>OrbitRemit's exchange-rate page states no fee. Its country pages do. The collector keeps a copy
+of each on every run and records the wording exactly:</p>
+${orbitStatements.map(d => html`<blockquote><p><strong>Sending to ${place(d.destination_currency)}</strong>
+  (<a href="${d.fee_statement_source_url}">${d.fee_statement_source_url}</a>, checked ${fmtTs(d.collected_at)}):</p>
+  ${d.fee_statement.split(" | ").map(t => html`<p>“${t}”</p>`)}</blockquote>`)}
+<p>The rates on the exchange-rate page are for <strong>new customers</strong>, and a new
+customer's first transfer is fee-free when paid by bank transfer or PayID. The per-transaction
+fee is what customers pay on later transfers. OrbitRemit does not say what exchange rate those
+customers get, which currency "$" is, or which payment methods it covers. Putting the fee
+together with the new-customer rate would give a price nobody actually pays, so it is not done.
+The row shown is therefore the price of a <strong>first transfer only</strong>. It uses the rate
+exactly as published and a fee of zero, based on OrbitRemit's own statement. It is a one-off
+promotional price, not OrbitRemit's usual price.</p>
+${sourceNote(html, "I5, I6, I7")}`)
 ```
 
-**Why OrbitRemit's total cost is not shown.** The rates in the table above are rates for **new
-customers**, and a new customer's first transfer is fee-free when paid by bank transfer or
-PayID. The stated per-transaction fee ($4 to Tonga, $1 to Fiji, $2 to Samoa) is what customers pay on later
-transfers, and OrbitRemit's pages do not say what exchange rate those customers get: above
-$500, its terms say the table shows "an Effective Rate", "the blended average of the Promo Rate
-(applied to the first $500 AUD/NZD) and the Standard Rate (applied to the remaining amount)".
-The pages also do not say which currency "$4" is in, or which payment methods it covers.
-Combining the fee with these rates would give a price no customer actually pays, so it is not
-done. **For the same reason no returning-customer price is shown:** there is no published
-rate to pair the fee with.
-
-**One labelled scenario is shown instead: a new customer's first transfer**, paid by bank
-transfer or PayID. It uses the rate exactly as published and a fee of zero, on OrbitRemit's own
-archived statement. It is a promotional price that a customer gets once. It is not OrbitRemit's
-usual price, and it is not a ranking.
+## Reference rates from the central banks
 
 ```{ojs}
 //| output: false
-scenLatest = Array.from(d3.rollup(scenarios, v => d3.greatest(v, d => d.collected_at),
-  d => [d.origin_currency, d.destination_currency, d.amount_sent].join("|")).values())
-scenCorridors = Array.from(new Set(scenLatest.map(d => `${d.origin_currency}|${d.destination_currency}`))).sort()
-scenCost = c => c.cost_status !== "computed"
-  ? html`<span class="status-note" title="${c.cost_reason}">Not computed: ${SHORT[c.cost_status] ?? c.cost_status}</span>`
-  : html`${fmtNum(num(c.cost_pct))}%${/^true$/i.test(c.benchmark_is_carried_forward) ? html`<br><span class="status-note">benchmark from ${c.benchmark_source_date} (${c.benchmark_age_days} day(s) earlier)</span>` : ""}${flagNote(html, c.benchmark_quality_flag)}`
-```
-
-```{ojs}
-scenLatest.length === 0
-  ? html`<p class="status-note">No scenario rows yet: they need a collected row with the archived fee statement.</p>`
-  : html`${scenCorridors.map(k => {
-      const [o, dst] = k.split("|")
-      const sc = scenLatest.filter(d => d.origin_currency === o && d.destination_currency === dst)
-        .sort((a, b) => d3.ascending(num(a.amount_sent), num(b.amount_sent)))
-      return html`<h3>${place(o)} → ${place(dst)}</h3>
-      <table class="obs-table table table-sm"><thead><tr><th>Price</th><th>Amount sent</th><th class="headline">Amount received</th>
-        <th>Fee</th><th>Total cost (cost_pct)</th><th>Basis</th><th>Collected at</th></tr></thead><tbody>
-      ${sc.map(d => html`<tr><td><strong>OrbitRemit: scenario</strong><br><span class="status-note">${d.scenario_label}</span></td>
-        <td class="num">${fmtNum(num(d.amount_sent))} ${o}</td><td class="num headline">${fmtNum(num(d.amount_received))} ${dst}</td>
-        <td>0 <span class="status-note">(first transfer only)</span></td><td>${scenCost(d)}${d.cost_status === "computed" ? nzdTopFlag(html, d) : ""}</td>
-        <td><span class="status-note">${d.rate_basis === "promotional" ? "Promotional rate on the whole amount" : "Blend: promotional rate on the first $500, standard rate on the rest"}</span></td>
-        <td>${fmtTs(d.collected_at)}</td></tr>`)}
-      </tbody></table>`
-    })}`
-```
-
-## Benchmarks: receiving-country central banks
-
-Reference rates, not providers. Cost figures compare what a provider delivers with what the
-receiving country's central bank rate would deliver (Methodology §2.3). Each corridor is
-compared only with its own country's bank, never another's.
-
-```{ojs}
-md`**${ACROSS_DESTINATIONS}** Comparing the three central banks' rates through their US dollar
-rates shows they agree on the Australian dollar, but not on how each values its own currency
-(\`CLAIMS.md\` I14).`
-```
-
-```{ojs}
-//| output: false
-// "Date the bank says it applies": provider_quote_timestamp first (RBF, CBS: the stated date,
-// date-only convention), then source_last_updated (NRBT stores its stated date there). CBS's
-// source_last_updated is its CMS update time in UTC, which falls on the previous UTC day.
+// "Date the bank gives": provider_quote_timestamp first (RBF, CBS: the stated date,
+// date-only convention), then source_last_updated (NRBT stores its stated date there).
 benchAll = rows.filter(d => isBenchmark(d) && d.availability_status === "observed")
 benchRows = Array.from(d3.rollup(benchAll, v => d3.greatest(v, d => d.collected_at), d => d.provider_id, d => d.origin_currency))
   .flatMap(([, m]) => Array.from(m.values()))
-  .sort((a, b) => d3.ascending(a.destination_currency, b.destination_currency) || d3.ascending(a.origin_currency, b.origin_currency))
+  .sort((a, b) => DESTINATION_ORDER.indexOf(a.destination_currency) - DESTINATION_ORDER.indexOf(b.destination_currency)
+    || ORIGIN_ORDER.indexOf(a.origin_currency) - ORIGIN_ORDER.indexOf(b.origin_currency))
+stated = d => d.provider_quote_timestamp || (/^\d{4}-\d{2}-\d{2}T/.test(d.source_last_updated || "") ? d.source_last_updated : "")
+```
+
+The cost column compares each price with the receiving country's own central bank rate, never
+another country's. These are reference rates, not prices anyone can send at.
+
+```{ojs}
+html`<div class="table-wrap"><table class="obs-table table table-sm">
+<thead><tr><th>Central bank</th><th>Rate</th><th>Value</th><th>Date the bank gives for it</th><th>When we checked</th></tr></thead>
+<tbody>${benchRows.map(d => html`<tr><td>${BANK_NAME[d.provider_id] ?? d.provider_name_raw}</td><td>1 ${d.origin_currency} in ${d.destination_currency}</td>
+  <td class="num">${fmtNum(num(d.provider_fx_rate), 4)}${isFlagged(d.benchmark_quality_flag) ? html`<br><span class="status-note">${FLAG_NOTE}</span>` : ""}</td>
+  <td>${stated(d) ? fmtDate(stated(d)) : "—"}</td>
+  <td>${fmtTs(d.collected_at)}<br><span class="status-note">${ageText(d.collected_at)}</span></td></tr>`)}</tbody></table></div>`
+```
+
+Each destination's costs are measured against a different central bank, so they compare within
+a destination, not across destinations. Costs from New Zealand to Tonga may be overstated by
+about 1.2 points (details below).
+
+```{ojs}
+moreDetail(html, "More about the central bank rates", html`
+<p>${ACROSS_DESTINATIONS} Comparing the three banks through their US dollar rates shows that they
+agree on the Australian dollar, but not necessarily on how each values its own currency.</p>
+${Array.from(new Set(benchRows.map(d => d.destination_currency))).flatMap(c => benchmarkNotes(html, benchAll.filter(d => d.destination_currency === c), c)).map(n => callout(html, n))}
+${sourceNote(html, "I1, I13, I14, H3")}`)
 ```
 
 ```{ojs}
-html`${Array.from(new Set(benchRows.map(d => d.destination_currency))).flatMap(c => benchmarkNotes(html, benchAll.filter(d => d.destination_currency === c), c)).map(n => callout(html, n))}`
+retiredLatest.length === 0 ? html`` : moreDetail(html, "Providers no longer collected", html`
+<p class="status-note">These prices are <strong>not current</strong> and are not comparable with the tables
+above. They remain in the data and on <a href="over-time.qmd">Over time</a> as dated points.</p>
+${Array.from(d3.group(retiredLatest, d => d.connector_id)).map(([cid, rs]) => {
+  const r = RETIRED[cid] ?? RETIRED_FALLBACK
+  const d0 = rs[0]
+  return html`<h4>${d0.provider_name_raw}, ${place(d0.origin_currency)} → ${place(d0.destination_currency)}: last checked ${fmtTs(d3.max(rs, d => d.collected_at))}</h4>
+  <p class="status-note">${r.since ? `Not collected automatically since ${r.since}. ` : ""}${r.why}</p>
+  ${priceTable(rs, {withAmount: true})}`
+})}`)
 ```
 
-```{ojs}
-html`<table class="obs-table table table-sm">
-<thead><tr><th>Bank</th><th>Rate</th><th>Value</th><th>Date the bank says it applies</th><th>Collected at</th></tr></thead>
-<tbody>${benchRows.map(d => html`<tr><td>${d.provider_name_raw}</td><td>1 ${d.origin_currency} in ${d.destination_currency}</td>
-  <td class="num">${fmtNum(num(d.provider_fx_rate), 4)}${isFlagged(d.benchmark_quality_flag) ? html`<br><span class="status-note">${FLAG_NOTE}</span>` : ""}</td><td>${(d.provider_quote_timestamp || "").slice(0, 10) || (/^\d{4}-\d{2}-\d{2}T/.test(d.source_last_updated || "") ? d.source_last_updated.slice(0, 10) : d.source_last_updated) || "—"}</td>
-  <td>${fmtTs(d.collected_at)}<br><span class="status-note">${ageDays(d.collected_at)} days old at build time</span></td></tr>`)}</tbody></table>`
-```
+Whether each provider was collected on the latest run is shown on the
+[Data](data.qmd#is-collection-working) page.

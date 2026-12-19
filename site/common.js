@@ -23,9 +23,41 @@ export async function load(d3) {
 }
 
 export const num = v => (v === "" || v == null) ? null : +v;
-export const fmtTs = s => s ? s.replace("T", " ").slice(0, 16) + " UTC" : "—";
+// Reader-facing times: Sydney and Auckland local time, never UTC (Round 13). The NZ date is
+// shown only when it differs from the Sydney date. Stored values stay UTC ISO 8601.
+const SYD = new Intl.DateTimeFormat("en-AU", {timeZone: "Australia/Sydney", day: "numeric", month: "short",
+  year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short"})
+const AKL_TIME = new Intl.DateTimeFormat("en-NZ", {timeZone: "Pacific/Auckland", hour: "numeric", minute: "2-digit", timeZoneName: "short"})
+const DAY = (tz) => new Intl.DateTimeFormat("en-AU", {timeZone: tz, day: "numeric", month: "short", year: "numeric"})
+export const fmtTs = s => {
+  if (!s) return "—"
+  const d = new Date(/[zZ]|[+-]\d\d:\d\d$/.test(s) ? s : s + "Z")
+  if (isNaN(d)) return s
+  const sydDay = DAY("Australia/Sydney").format(d), aklDay = DAY("Pacific/Auckland").format(d)
+  return `${SYD.format(d)} / ${aklDay !== sydDay ? aklDay + ", " : ""}${AKL_TIME.format(d)}`
+}
+// A date the source states without a time ("16 December 2026"); never shifted by a time zone.
+export const fmtDate = s => s ? new Date(s.slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-AU",
+  {timeZone: "UTC", day: "numeric", month: "long", year: "numeric"}) : "—"
 export const fmtNum = (v, dp = 2) => v == null ? "—"
   : v.toLocaleString("en-AU", {minimumFractionDigits: dp, maximumFractionDigits: dp});
+
+// ---- Round 13: plain words for reader-facing text (codes stay in the downloads) ----------
+export const METHOD_PLAIN = ({
+  public_quote: "Quote from the provider's website",
+  client_api: "Calculated from the bank's published rate and fees (not a live quote)",
+  published_tariff: "Calculated from the bank's published rate and fees (not a live quote)",
+  manual_audit: "Recorded by hand in the 2023 audit",
+})
+export const BANK_NAME = ({nrbt: "National Reserve Bank of Tonga", rbf: "Reserve Bank of Fiji", cbs: "Central Bank of Samoa"})
+export const BANK_SHORT = ({nrbt: "Tonga's central bank", rbf: "Fiji's central bank", cbs: "Samoa's central bank"})
+export const DESTINATION_ORDER = ["TOP", "FJD", "WST"]   // fixed, never by any data value
+export const ORIGIN_ORDER = ["AUD", "NZD"]
+export const MONEY = ({AUD: "A$", NZD: "NZ$"})
+// A collapsible "more detail" block, the same everywhere.
+export const moreDetail = (html, title, body) => html`<details class="more-detail"><summary>${title}</summary><div>${body}</div></details>`
+// Source notes for researchers, only ever inside "more detail".
+export const sourceNote = (html, ids) => html`<p class="status-note">Source notes: <a href="https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/CLAIMS.md">CLAIMS.md</a> ${ids}.</p>`
 
 // ---- Round 8: corridors and providers come from the data, never from page text ----------
 
@@ -48,7 +80,7 @@ export const isActiveIn = manifest => d =>
 // Why a connector left the registry: one line each, shown on Latest prices. A retired connector
 // missing here still moves out of the live tables; it is shown with the fallback line.
 export const RETIRED = ({
-  bnz: {since: "13 December 2026", why: "Reclassified Tier 3: its page timed out on every attempt from the collector's cloud host (GitHub Actions), though it loaded from a residential connection on 10 December 2026. It is not collected from anywhere else, because that could be a way round a block."},
+  bnz: {since: "13 December 2026", why: "Reclassified as not observable: its page timed out on every attempt from the collector's cloud host (GitHub Actions), though it loaded from a residential connection on 10 December 2026. It is not collected from anywhere else, because that could be a way round a block."},
 })
 export const RETIRED_FALLBACK = {since: null, why: "No longer in the collector's registry."}
 
@@ -68,12 +100,12 @@ export function collectingNow(rows, active = () => true) {
 }
 
 // Costs are comparable within a destination, not across destinations (CLAIMS I14).
-export const ACROSS_DESTINATIONS = "Each destination is measured against a different central bank's published rate (Tonga: NRBT; Fiji: RBF; Samoa: CBS), and those rates are not the same kind of figure. Costs are comparable within one destination, not across destinations."
+export const ACROSS_DESTINATIONS = "Each destination is measured against a different central bank's published rate (Tonga: the National Reserve Bank of Tonga; Fiji: the Reserve Bank of Fiji; Samoa: the Central Bank of Samoa), and those rates are not the same kind of figure. Costs are comparable within one destination, not across destinations."
 
 // NRBT's NZD rate sits about 1.2-1.35% above the NZD/USD that RBF, CBS and ANZ imply (CLAIMS I14).
-export const NZD_TOP_OFFSET = "NRBT's NZD rate sits about 1.2–1.35% above what other banks' rates imply, so New Zealand → Tonga costs may be overstated by about 1.2–1.3 percentage points (CLAIMS.md I14)."
+export const NZD_TOP_OFFSET = "The National Reserve Bank of Tonga's New Zealand dollar rate sits about 1.2–1.35% above what other banks' rates imply, so New Zealand → Tonga costs may be overstated by about 1.2–1.3 percentage points."
 export const nzdTopFlag = (html, d) => d.origin_currency === "NZD" && d.destination_currency === "TOP"
-  ? html`<br><span class="status-note">May be overstated by about 1.2–1.3 points: see <a href="#nzd-tonga-benchmark">NRBT's NZD rate</a></span>` : ""
+  ? html`<br><span class="status-note">May be overstated by about 1.2–1.3 points: see <a href="latest.html#reference-rates-from-the-central-banks">the central bank rates</a></span>` : ""
 
 // Benchmark quality flag (METHODOLOGY v0.14 section 2.3): the matched benchmark rate moved 3%+
 // alone that day, a possible error in the bank's published figure. Shown, never hidden or fixed.
@@ -87,13 +119,12 @@ export const flagNote = (html, v) => isFlagged(v)
 export function benchmarkNotes(html, benchRows, destination) {
   const notes = []
   if (destination === "TOP" && benchRows.some(d => d.provider_id === "nrbt" && d.origin_currency === "NZD")) {
-    notes.push({title: "NZD benchmark: unexplained movements under review", body: html`The National Reserve Bank of
-      Tonga's NZD series shows movements of 5–10% (up to 15%) on a few dates that are not explained: 26 Jan 2017,
+    notes.push({title: "Tonga, New Zealand dollar rate: unexplained movements under review", body: html`The National Reserve Bank of
+      Tonga's New Zealand dollar series shows movements of 5–10% (up to 15%) on a few dates that are not explained: 26 Jan 2017,
       27 Nov 2023, 2 Feb 2024, 14 Mar 2025, <strong>19 May – 4 June 2025</strong> (about +10% for 13 published
       days, above the AUD rate), and 7 Sep 2026. They are drawn exactly as stored, neither smoothed nor removed,
-      while the cause is checked (possibly the bank's own figures, possibly how they were read). See
-      <code>CLAIMS.md</code> H3.`})
-    notes.push({title: "NZD benchmark: offset against other banks", body: html`<span id="nzd-tonga-benchmark"></span>${NZD_TOP_OFFSET}
+      while the cause is checked (possibly the bank's own figures, possibly how they were read).`})
+    notes.push({title: "Tonga, New Zealand dollar rate: offset against other banks", body: html`<span id="nzd-tonga-benchmark"></span>${NZD_TOP_OFFSET}
       Checked on 10–16 December 2026, the days on which other banks' rates are also archived. The cause is not known. Costs are
       shown exactly as computed and are not adjusted.`})
   }
@@ -103,7 +134,7 @@ export function benchmarkNotes(html, benchRows, destination) {
     notes.push({title: "Fiji benchmark: no history before collection began", body: html`The Reserve Bank of Fiji
       publishes only its current rates, with no public history, so this benchmark series starts on
       <strong>${first}</strong>, the day collection began. Nothing before that date is shown, and nothing is
-      filled in. See <code>CLAIMS.md</code> I2.`})
+      filled in.`})
   }
   const cbs = benchRows.filter(d => d.provider_id === "cbs")
   if (destination === "WST" && cbs.length) {
@@ -111,8 +142,7 @@ export function benchmarkNotes(html, benchRows, destination) {
     notes.push({title: "Samoa benchmark: history not yet imported", body: html`The Central Bank of Samoa
       publishes a daily history back to 2008, but it has not been imported yet, so this benchmark series
       starts on <strong>${first}</strong>, the day collection began. Nothing before that date is shown, and
-      nothing is filled in. The bank calls its rates "indicative"; they are shown as published. See
-      <code>CLAIMS.md</code> I13.`})
+      nothing is filled in. The bank calls its rates "indicative"; they are shown as published.`})
   }
   return notes
 }

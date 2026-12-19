@@ -5,3 +5,21 @@
 table.obs-table td, table.obs-table th { padding: 0.25em 0.6em; vertical-align: top; }
 table.obs-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .headline { font-weight: 600; }
+
+/* Round 13: wide tables scroll inside their own box at phone width; the provider column stays put. */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 0.5em; }
+.table-wrap table.obs-table { min-width: 36em; margin-bottom: 0; }
+.table-wrap table.obs-table th:first-child, .table-wrap table.obs-table td:first-child {
+  min-width: 9em; }
+@media (max-width: 767px) {
+  .table-wrap table.obs-table th:first-child, .table-wrap table.obs-table td:first-child {
+    position: sticky; left: 0; background: var(--bs-body-bg, #fff); z-index: 1; max-width: 9.5em; }
+  .table-wrap table.obs-table { min-width: 46em; }
+  .table-wrap table.obs-table th, .table-wrap table.obs-table td { min-width: 6.5em; }
+}
+.table-foot { margin-top: -0.2em; margin-bottom: 1.2em; }
+td.headline-num { font-weight: 700; font-size: 1.08em; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+details.more-detail { margin: 0.6em 0 1em; padding: 0.4em 0.8em; border-left: 3px solid rgba(127,127,127,0.35); }
+details.more-detail > summary { cursor: pointer; font-weight: 600; }
+details.more-detail > div { margin-top: 0.5em; }
+.lead-line { font-size: 1.02em; }
