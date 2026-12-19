@@ -44,3 +44,6 @@ except Exception:
 }, indent=1))
 print(f"prep.sh: {len(files)} store files, {len(active)} active connectors, commit {commit}")
 PYEOF
+
+# Reader-facing provider table for Coverage, from PROVIDERS.md's fixed columns (Round 13)
+"$PY" "$ROOT/site/build_providers.py" "$ROOT" "$OUT/providers.json"

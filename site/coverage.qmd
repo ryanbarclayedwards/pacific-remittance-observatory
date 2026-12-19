@@ -5,7 +5,7 @@ toc: true
 
 ```{ojs}
 //| output: false
-import {load, num, fmtTs, fmtNum, AUTOMATED_START, collectingNow, corridorLabel, isActiveIn} from "./common.js"
+import {load, num, fmtTs, fmtDate, fmtNum, AUTOMATED_START, collectingNow, corridorLabel, isActiveIn, moreDetail, sourceNote, BANK_NAME} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -19,13 +19,15 @@ loadStore = common.loadStore
 This project collects a price only if it can be read from a public page **without an account,
 without logging in, and without getting past anything built to stop automated access**. A
 provider that cannot be observed that way is recorded as unobservable, with the reason. That
-is a finding, and the project does not try to work around it. Every provider is classified
-into one of three tiers (Methodology §3 and the register below):
+is a finding, and the project does not try to work around it. A provider can be observed in
+one of two ways:
 
-- **Tier 1:** the price can be reconstructed from a public rate table and fee schedule.
-- **Tier 2:** a public calculator returns a quote without an account.
-- **Tier 3:** unobservable: no public price, a login required, or automated access blocked.
+- **a published exchange rate and fee table**, from which the price is calculated (not a live
+  quote); or
+- **a public calculator** on the provider's website that gives a quote without an account.
 
+Every other provider cannot be observed: it has no public price, needs a login, or blocks
+automated access. The [table below](#all-providers) gives each provider's status and the reason.
 ```{ojs}
 //| output: false
 recentRows = loadStore(f => f.slice(0, 7) >= AUTOMATED_START)
@@ -42,8 +44,8 @@ coverageNow = {
 ```{ojs}
 md`From the newest month of data, **${coverageNow.n}** provider${coverageNow.n === 1 ? " is" : "s are"} actually
 being collected: ${coverageNow.list}, alongside the published rates of ${coverageNow.banks} as
-benchmarks. Most candidate providers are Tier 3 (register last re-triaged 10 December 2026;
-BNZ reclassified 13 December 2026).`
+benchmarks. Most candidate providers cannot be observed (the register was last fully re-checked
+on 10 December 2026; BNZ was reclassified on 13 December 2026).`
 ```
 
 ### Banks: reachable is not the same as collectable
@@ -52,24 +54,23 @@ A page that loads for a person may still be out of reach for the collector, whic
 cloud server (GitHub Actions), not on a home connection. **BNZ** was the only bank whose prices
 were collected automatically. Its exchange-rate page loaded from a residential connection on
 10 December 2026, then timed out on every attempt from the collector on 11, 12 and 13 December.
-It is now Tier 3. It is not collected from another network, because if the bank turns away
+It is now recorded as not observable. It is not collected from another network, because if the bank turns away
 cloud traffic on purpose, that would be a way round a block.
 
 This is one bank and one cloud host, so it is a warning and not a measured pattern. The next
 bank tried, **ANZ (Australia)**, *was* collected from the same cloud host on 13 December 2026,
 from a public data feed rather than a web page. It does
-mean that a bank listed as Tier 1 or 2 in the register below was reachable *when checked*. It
-has not necessarily been collectable from where the collector runs. If more banks behave like
+mean that a bank listed below as observable was reachable *when checked*. It has not
+necessarily been collectable from where the collector runs. If more banks behave like
 BNZ, bank prices may be systematically missing from this observatory, which would make the
-providers it does observe even less representative of the market. Sources: `PROVIDERS.md` ("Banks from a cloud collector")
-and `CLAIMS.md` I10.
+providers it does observe even less representative of the market.
 
 ### No bank's price is collected from New Zealand
 
 The collector covers three destinations: Tonga, Fiji and Samoa. **From New Zealand, no bank's
 price is collected for any of them.** That includes New Zealand → Samoa, which was 13% of the
 comparisons on Send Money Pacific between August 2021 and May 2023, more than any corridor
-except one (`CLAIMS.md` B13). Only two money transfer operators, OrbitRemit and Wise, are
+except one, according to a 2023 review of that programme. Only two money transfer operators, OrbitRemit and Wise, are
 collected on that corridor. For the New Zealand banks:
 
 - **BNZ:** unreachable from the collector (above).
@@ -77,8 +78,7 @@ collected on that corridor. For the New Zealand banks:
 - **Kiwibank:** its rate is loaded by a script, and when it was checked in September 2026 the
   figure could not be read from the page itself. It has not been re-checked since.
 
-From Australia, ANZ (Australia) is collected for all three destinations. Source: the register
-below.
+From Australia, ANZ (Australia) is collected for all three destinations.
 
 ## Most of the cheapest providers in 2023 cannot be observed now
 
@@ -98,12 +98,12 @@ winners = Array.from(d3.rollup(audit, v => d3.greatest(v, d => num(d.amount_rece
   .flatMap(([, a]) => Array.from(a).flatMap(([, b]) => Array.from(b.values())))
 // Status as recorded in PROVIDERS.md (checked 2026-09-09; ANZ Australia updated 2026-12-13); see CLAIMS.md C5.
 STATUS = ({
-  "klickex": "Tier 3: homepage blocks automated access (HTTP 403)",
-  "ave-paanga-pau": "Tier 3: live quotes require an account",
-  "westpac-new-zealand": "Tier 3: automated access blocked (403)",
-  "ria-money-transfer": "Tier 3 (provisional): \"login to see actual send rates\"",
-  "anz-australia": "Tier 1 (public data feed): collected since 13 Dec 2026, as a reconstructed price",
-  "moneygram": "Unresolved: robots.txt disallows automated collection",
+  "klickex": "No: its homepage blocks automated access",
+  "ave-paanga-pau": "No: live quotes need an account",
+  "westpac-new-zealand": "No: it blocks automated access",
+  "ria-money-transfer": "Probably not: its site says to log in to see actual send rates",
+  "anz-australia": "Yes: collected since 13 December 2026, as a price calculated from its published rate and fees",
+  "moneygram": "Unresolved: its site asks automated collectors not to read it",
 })
 ```
 
@@ -111,9 +111,9 @@ STATUS = ({
 counts = d3.rollups(winners, v => v.length, d => d.origin_currency, d => d.provider_id)
   .flatMap(([cur, ps]) => ps.map(([pid, n]) => ({cur, pid, n, name: winners.find(w => w.provider_id === pid).provider_name_raw, type: winners.find(w => w.provider_id === pid).provider_type})))
   .sort((a, b) => d3.ascending(a.cur, b.cur) || d3.descending(a.n, b.n))
-html`<table class="obs-table table table-sm">
+html`<div class="table-wrap"><table class="obs-table table table-sm">
 <thead><tr><th>Corridor</th><th>Provider</th><th>Type</th><th>Days it delivered the most (of ${d3.rollups(winners, v => v.length, d => d.origin_currency).map(([c, n]) => `${n} ${c}`).join(", ")})</th><th>Can it be observed now?</th></tr></thead>
-<tbody>${counts.map(d => html`<tr><td>${d.cur} → TOP</td><td>${d.name}</td><td>${d.type.replace("_", " ")}</td><td class="num">${d.n}</td><td>${STATUS[d.pid] ?? "See register below"}</td></tr>`)}</tbody></table>`
+<tbody>${counts.map(d => html`<tr><td>${d.cur === "AUD" ? "Australia" : "New Zealand"} → Tonga</td><td>${d.name}</td><td>${d.type.replace("_", " ")}</td><td class="num">${d.n}</td><td>${STATUS[d.pid] ?? "See the table below"}</td></tr>`)}</tbody></table></div>`
 ```
 
 ::: {.status-note}
@@ -132,10 +132,63 @@ observable providers alone would probably **overstate** what a well-informed sen
 This is why the site shows individual observations with their provider and method, and no
 market-wide average.
 
-## The full provider register
+## All providers {#all-providers}
 
-Rendered directly from the project's
+Every provider the project has checked, generated from the project's working register each
+time the site is built. "Date checked" is when its status was last confirmed. For a provider
+collected now, it is the date of the newest price.
+
+```{ojs}
+//| output: false
+providers = FileAttachment("_data/providers.json").json()
+ORDER = ["Collected now", "Observable; not collected yet", "Probably observable; not collected",
+  "Not collected: unresolved", "Probably cannot be observed", "Cannot be observed", "Not classified"]
+TYPES = ["Bank", "Money transfer company", "Pacific specialist"]
+sydDate = ts => new Date(ts).toLocaleDateString("en-AU", {timeZone: "Australia/Sydney", day: "numeric", month: "long", year: "numeric"})
+```
+
+```{ojs}
+html`${TYPES.map(ty => {
+  const rs = providers.providers.filter(d => d.type === ty)
+    .sort((a, b) => d3.ascending(ORDER.indexOf(a.observable), ORDER.indexOf(b.observable)) || d3.ascending(a.provider, b.provider))
+  return rs.length ? html`<h3>${ty === "Bank" ? "Banks" : ty === "Money transfer company" ? "Money transfer companies" : "Pacific specialists"}</h3>
+  <div class="table-wrap"><table class="obs-table table table-sm">
+  <thead><tr><th>Provider</th><th>Sends from</th><th>Can it be observed?</th><th>Reason</th><th>Date checked</th></tr></thead>
+  <tbody>${rs.map(d => html`<tr><td>${d.collected ? html`<strong>${d.provider}</strong>` : d.provider}</td><td>${d.from}</td>
+    <td>${d.observable}</td><td>${d.reason}</td><td>${d.last_collected ? sydDate(d.last_collected) : d.date_checked ? fmtDate(d.date_checked) : "—"}</td></tr>`)}</tbody></table></div>` : ""
+})}`
+```
+
+```{ojs}
+moreDetail(html, "How this table is made", html`
+<p>Each row is generated from fixed columns of the project's working register, <a href="https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/PROVIDERS.md"><code>PROVIDERS.md</code></a>:
+whether an account is required, whether automated access is blocked, what the site's
+<code>robots.txt</code> file allows, and the provider's recorded status. Its free-text notes are not used. Whether a
+provider is "collected now" comes from the collector itself, not from the register.</p>
+<p>"Probably" means the evidence points that way but was not fully tested: for example, a
+calculator was seen on the page but no quote was read back from it. "Sends from" marks a country as
+unconfirmed where the register does. Where the register's status does not fit a simple rule, the
+row says "Not classified" or "see the full register", and the full register gives the detail.</p>
+<p>Providers are re-checked roughly every quarter. Their status is a dated observation, not a
+permanent property.</p>
+${sourceNote(html, "C5, I10, B13")}`)
+```
+
+## Benchmark sources
+
+The cost figures compare each price with the receiving country's own central bank rate. These
+three banks are collected now:
+
+```{ojs}
+html`<div class="table-wrap"><table class="obs-table table table-sm">
+<thead><tr><th>Central bank</th><th>For</th><th>What it publishes</th></tr></thead>
+<tbody>
+<tr><td>${BANK_NAME.nrbt}</td><td>Tonga</td><td>Daily buying, middle and selling rates, with a history from 2017. The middle rate is used.</td></tr>
+<tr><td>${BANK_NAME.rbf}</td><td>Fiji</td><td>Today's indicative rates only, with no public history.</td></tr>
+<tr><td>${BANK_NAME.cbs}</td><td>Samoa</td><td>Daily indicative rates, one figure per currency, with a history from 2008 (not yet imported).</td></tr>
+</tbody></table></div>`
+```
+
+The full working register, with every check and note, is
 [`PROVIDERS.md`](https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/PROVIDERS.md)
-each time the site is built.
-
-{{< include ../PROVIDERS.md >}}
+in the repository.
