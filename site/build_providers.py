@@ -20,6 +20,7 @@ from pathlib import Path
 TYPE_PLAIN = {"bank": "Bank", "global mto": "Money transfer company", "corridor specialist": "Pacific specialist"}
 METHOD_PLAIN = {
     "public_quote": "A public calculator on its website gives a quote without an account",
+    "rendered_quote": "A public calculator on its website gives a quote without an account (read in an automated browser)",
     "client_api": "Its published exchange rate and fees can be read without an account",
     "published_tariff": "Its published exchange rate and fees can be read without an account",
 }

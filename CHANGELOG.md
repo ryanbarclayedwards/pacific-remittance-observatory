@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **`rendered_quote`: quotes read from public calculators in an automated browser**
+  (maintainer decision 2026-12-21, Round 14; `CLAUDE.md` v2.2 → v2.3 §1.5, §3 and §4;
+  `docs/METHODOLOGY.md` v0.14 → v0.15 §3; `schema/observation.schema.json` v0.7 → v0.8). The
+  schema adds `rendered_quote` to the `collection_method` enum; nothing else changes. The rule:
+  a headless browser may render a provider's public page and read the price its own
+  calculator shows, as any visitor would; logins, accounts, CAPTCHAs, challenge pages, stealth,
+  a disguised user agent, ignoring robots.txt and retrying past a block stay forbidden. Where
+  the price arrives in a network response, that response is the archived evidence. No connector
+  uses the method yet. **Migration:** none. Additive enum value; every existing row stays valid
+  and unchanged.
 - **Benchmark quality flag, going forward only** (maintainer decision 2026-12-16;
   `docs/METHODOLOGY.md` v0.13 → v0.14 §2.3; `schema/observation.schema.json` v0.6 → v0.7). The
   schema appends `benchmark_quality_flag` (boolean or null). `collect/benchmark_quality.py`

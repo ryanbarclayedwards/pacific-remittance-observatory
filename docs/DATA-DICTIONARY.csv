@@ -7,7 +7,7 @@ collected_at,When the collector fetched the source (UTC),"When the source page w
 provider_quote_timestamp,"When the source says the price was set, if stated","When the source itself says the price or rate applies, if it says so; empty otherwise, never the fetch time. A source that states only a date is stored as 00:00 on that date: a storage convention, not an observed time.",observation
 source_last_updated,"When the source says the page last changed, if stated",,observation
 quote_validity_text,"How long the quote holds, source's own words",,observation
-collection_method,How the price was obtained,published_tariff and client_api: calculated from the provider's published exchange rate and fees (not a live quote); public_quote: returned by a public calculator; manual_audit: recorded by hand in the 2023 audit. Never mix methods without saying so.,observation
+collection_method,How the price was obtained,published_tariff and client_api: calculated from the provider's published exchange rate and fees (not a live quote); public_quote: returned by a public calculator; rendered_quote: returned by a public calculator and read in an automated browser; manual_audit: recorded by hand in the 2023 audit. Never mix methods without saying so.,observation
 source_system,System or site the row came from,,observation
 source_url,Page or endpoint the number was read from,,observation
 connector_id,Collector component that produced the row,,observation

@@ -110,15 +110,16 @@ colourRange = colourDomain.map(l => l === "2023 manual audit" ? "#257de0" : l.st
 TARIFF = "Calculated: published rate table"
 FEED = "Calculated: public rate feed"
 LIVE = "Quote from the provider's website"
+RENDERED = "Quote read from the website calculator"
 // client_api is reconstructed too, but flagged distinctly from published_tariff (CLAUDE.md section 3)
 methodLabel = d => d.collection_method === "published_tariff" ? TARIFF : d.collection_method === "client_api" ? FEED
-  : d.collection_method === "manual_audit" ? "2023 manual audit" : LIVE
+  : d.collection_method === "manual_audit" ? "2023 manual audit" : d.collection_method === "rendered_quote" ? RENDERED : LIVE
 Plot.plot({
   width, height: 460, marginRight: 70,
   x: {domain, label: null}, y: {label: `${dest} per 1 unit sent`, grid: true},
   fy: {label: null, tickFormat: c => `${c} → ${dest}`},
   color: {legend: true, domain: colourDomain, range: colourRange},
-  symbol: {legend: autoSeg.some(d => d.collection_method === "published_tariff" || d.collection_method === "client_api"), domain: [LIVE, TARIFF, FEED], range: ["circle", "square", "triangle"]},
+  symbol: {legend: autoSeg.some(d => d.collection_method !== "public_quote"), domain: [LIVE, RENDERED, TARIFF, FEED], range: ["circle", "cross", "square", "triangle"]},
   marks: [
     Plot.rectX(outageBands.filter(b => b.x2 >= domain[0] && b.x1 <= domain[1]), {x1: d => d3.max([d.x1, domain[0]]), x2: d => d3.min([d.x2, domain[1]]), fill: "#bbbbbb", fillOpacity: 0.3}),
     period === "2026" ? Plot.text(outageBands.filter(b => b.x2 >= domain[0] && b.x1 <= domain[1]), {x: d => d3.max([d.x1, domain[0]]), frameAnchor: "top", dx: 4, dy: 6, textAnchor: "start", text: () => "Collection outage: no data", fill: "currentColor"}) : null,

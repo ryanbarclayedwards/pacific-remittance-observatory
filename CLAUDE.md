@@ -1,8 +1,9 @@
 # CLAUDE.md — Pacific Remittance Observatory
 
-**v2.2 — 12 December 2026** (v2: 9 September 2026; v2.1, 10 December 2026, re-attributes the
+**v2.3 — 21 December 2026** (v2: 9 September 2026; v2.1, 10 December 2026, re-attributes the
 project as a personal project and records the Quarto site as the front end; v2.2 adds §4's
-standing approval to push). Read in full before any task. This overrides general helpfulness.
+standing approval to push; v2.3 allows an automated browser for public calculators, §1.5 and
+§3). Read in full before any task. This overrides general helpfulness.
 
 **Project:** an open, append-only database of remittance prices for Australia and New Zealand →
 Pacific corridors, collected automatically from public sources.
@@ -88,6 +89,35 @@ likely to break on a cosmetic redesign.
 Two conditions. Stop if robots.txt disallows the endpoint path. Stop if the endpoint
 requires a key, token or session extracted from page source — that is credential use,
 and it is a different thing.
+
+**What an automated browser may do — maintainer decision 2026-12-21 (Round 14,
+`scratch/round-14/plan-browser-collection.md`): completeness with caveats over a perfect
+few.** Allowed: rendering a provider's public page in a headless browser and reading the price
+its own calculator shows, for a fixed amount, as any visitor would. This includes a session or
+device identifier the site issues automatically to every anonymous visitor, used by the page
+itself inside the browser. (Lifting such an identifier out of the page to call an endpoint
+directly is still the credential use above.)
+
+Still forbidden, unchanged: logins, accounts, CAPTCHAs, bot-challenge pages, stealth or
+anti-detection plugins, a user agent made to look like a person, ignoring robots.txt, or
+retrying to get past a block. The browser identifies itself honestly: Chromium's own headless
+user agent, with the project's name and contact URL added, nothing removed. If a challenge
+appears, record `blocked` and stop. Specifically:
+
+- robots.txt is checked for the page **and** for the paths of the calculator's own requests
+  seen during the render; a disallow on either is `blocked`;
+- a consent banner is answered "reject" or "necessary only"; if the only choice is to accept,
+  that is `blocked` ("consent required");
+- a provider's terms of use are read and quoted; an explicit prohibition on automated access
+  is recorded, and the maintainer decides provider by provider whether it is built;
+- the browser never goes past the quote step, and never starts a sign-up.
+
+**Evidence from a browser.** Where the calculator's price arrives in a network response the
+page receives (JSON or similar), that response is archived as the primary evidence and the
+price is parsed from it, as for `client_api`. The rendered HTML and a screenshot are archived
+for triage and for runs that fail or are blocked, not daily. If the same response can be had
+by calling the endpoint directly, without a key, token or session, the provider is
+`client_api` instead and no browser is used.
 
 ### 1.6 Versioned contracts
 
@@ -177,11 +207,19 @@ Most banks fall here, in one form or the other. Cheapest to collect, most stable
 brittle. Never present a reconstructed quote as a live one.
 
 **Tier 2 — public quote calculator.** A public page returns a quote for fixed inputs without
-an account. Flag as `collection_method = public_quote`.
+an account. Two forms, each its own `collection_method`:
+
+- `public_quote` — the quote is in the response a plain HTTP client receives.
+- `rendered_quote` (added 2026-12-21) — the quote appears only when the page is rendered in
+  an automated browser (§1.5, "What an automated browser may do"). Never folded into
+  `public_quote`: it depends on the page's scripts and layout, is more often blocked from cloud
+  servers, and the browser version is part of the method.
 
 **Tier 3 — unobservable.** No public surface, one requiring credentials, one that blocks
-automated access, or a `client_api` endpoint that fails either of §1.5's two conditions
-(robots.txt disallow, or a key/token/session required). Flag as `availability_status =
+automated access (including a challenge shown to the automated browser), or a `client_api`
+endpoint that fails either of §1.5's two conditions (robots.txt disallow, or a
+key/token/session required). A price that is only reachable through JavaScript is no longer
+Tier 3 on that ground alone (2026-12-21). Flag as `availability_status =
 unobservable` with the reason and the date checked. Re-check quarterly. **Do not attempt to
 work around this.**
 
@@ -201,7 +239,9 @@ contract, from receiving-country central bank pages.
   If a task seems to require crossing, say so and stop.
 - **Small over broad.** One connector working end to end beats ten half-built ones. Do not
   expand corridor, amount or provider coverage while anything existing is red.
-- **Prefer boring.** Requests over Playwright. A parsed table over a headless browser. Fewer
+- **Prefer boring.** In this order: the page's raw HTML; then the page's own public JSON
+  (`client_api`); then a rendered page in an automated browser, only when neither of the first
+  two exists. A provider already collected without a browser is never moved to one. Fewer
   moving parts survive unattended; clever ones do not.
 - **Pushing to `main` — standing approval, maintainer decision 2026-12-12 (`reports/09-fees-timing.md`).**
   Committed work may be pushed to `main` without asking only when **all** of these hold:

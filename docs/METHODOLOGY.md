@@ -1,9 +1,14 @@
-# METHODOLOGY v0.14 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
+# METHODOLOGY v0.15 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
 
 **Do not treat this as settled.** Sections marked OPEN are research decisions for the
 maintainer, not implementation details for an agent.
 
 **Version history:**
+- v0.15 (2026-12-21) adds `rendered_quote` to §3: a quote read from a provider's public
+  calculator in an automated browser, allowed by maintainer decision (CLAUDE.md v2.3 §1.5 and
+  §3; `scratch/round-14/plan-browser-collection.md`). Where the price arrives in a network
+  response the page receives, that response is the archived evidence. No existing definition,
+  figure or stored row changes.
 - v0.14 (2026-12-17) adds to §2.3 a **benchmark quality flag**, going forward only. A benchmark
   row whose rate moved 3% or more from the bank's last unflagged published day, while every other
   currency the bank publishes moved under 1%, is flagged: `benchmark_quality_flag` (schema v0.7)
@@ -326,7 +331,11 @@ client_api           reconstructed the same way, but the number comes from a pub
                       fetched directly rather than rendering the page — added
                       v0.3, 2026-09-09, see CLAUDE.md section 3 and section 1.5's
                       "what is and is not a workaround"
-public_quote         returned by a public calculator for fixed inputs
+public_quote         returned by a public calculator for fixed inputs, in the
+                      response a plain HTTP client receives
+rendered_quote       returned by a public calculator for fixed inputs, read from the
+                      page rendered in an automated browser -- added v0.15, 2026-12-21,
+                      see CLAUDE.md sections 1.5 and 3
 manual_audit         hand-collected (the 2023 vintage)
 ```
 
@@ -335,6 +344,15 @@ defeating anything) but are never folded into one `collection_method` value — 
 observation carries a different brittleness profile (an undocumented endpoint can change
 shape without any visible page redesign to warn of it) and that difference must stay visible
 in the data, not just in a connector's source comments.
+
+`rendered_quote` is never folded into `public_quote` either. Its brittleness profile: it depends
+on the page's own scripts and layout, which can change without notice; it is more likely to be
+blocked from cloud servers than a plain request; and the browser version is part of the
+method, so it is pinned and recorded in every archived artefact. Where the price arrives in a
+network response the page receives, that response is archived and the price is parsed from it,
+exactly as for `client_api`; the rendered HTML and a screenshot are archived only for triage and
+for runs that fail or are blocked. A browser that meets a challenge records `blocked` and stops
+(CLAUDE.md §1.5).
 
 Every release states the method mix. Any statistic combining methods says so.
 

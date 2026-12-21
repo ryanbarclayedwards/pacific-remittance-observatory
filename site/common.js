@@ -45,6 +45,7 @@ export const fmtNum = (v, dp = 2) => v == null ? "—"
 // ---- Round 13: plain words for reader-facing text (codes stay in the downloads) ----------
 export const METHOD_PLAIN = ({
   public_quote: "Quote from the provider's website",
+  rendered_quote: "Quote read from the provider's website calculator",
   client_api: "Calculated from the bank's published rate and fees (not a live quote)",
   published_tariff: "Calculated from the bank's published rate and fees (not a live quote)",
   manual_audit: "Recorded by hand in the 2023 audit",
