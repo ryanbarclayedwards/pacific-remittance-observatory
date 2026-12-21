@@ -6,7 +6,16 @@
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/.." && pwd)
-PY=${PYTHON:-python3}
+# Interpreter: $PYTHON if set (CI sets it); else the project's .venv when present (the system
+# python3 may be too old, e.g. 3.8 without zoneinfo); else python3.
+if [ -n "${PYTHON:-}" ]; then
+  PY=$PYTHON
+elif [ -x "$ROOT/.venv/bin/python" ]; then
+  PY="$ROOT/.venv/bin/python"
+else
+  PY=python3
+fi
+echo "prep.sh: using $("$PY" -c 'import sys; print(sys.executable, sys.version.split()[0])')"
 OUT="$HERE/_data"
 rm -rf "$OUT"
 mkdir -p "$OUT/store"
