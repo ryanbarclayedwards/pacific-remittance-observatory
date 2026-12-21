@@ -240,3 +240,35 @@ A new job, `collect-browser`, in `collect.yml`:
    website.
 8. **Local install.** Triage needs Playwright and Chromium (about 150 MB) installed into this
    project's `.venv`, at the version that will be pinned. Is that all right? *I recommend yes.*
+
+## Approved 2026-12-21, with answers
+
+1. Yes: `.png` and `.html.gz` under `scratch/round-14/triage/`; `.png` in `archive/` for failed or
+   blocked runs only.
+2. Yes: robots.txt covers the calculator's own request paths as well as the page.
+3. Yes: reject or necessary-only; "accept only" counts as blocked.
+4. Yes. Each provider's wording is quoted in the triage report; the maintainer decides row by row.
+5. Yes: Chromium's headless user agent plus the project's name and contact URL.
+6. Yes: 1,000 only to start.
+7. Yes, plus **Rocket Remit**: its "Get Rate" button was never tested. If it asks for a sign-up
+   or login, it is out.
+8. Yes: Playwright and Chromium in `.venv`.
+
+**Evidence design, changed by the maintainer.** Where the calculator's price arrives as a network
+response captured by the browser (JSON or similar), that response is archived as the primary
+evidence and the price is parsed from it, as with ANZ. It is small, and it is the real source of
+the number. The rendered HTML and the screenshot are kept for triage, and for runs that fail or
+are blocked, not daily. Consequences:
+
+- **The triage records, for each provider,** which response carries the price and whether that
+  response alone gives the amount received and the fee as displayed. The displayed figures are
+  checked against it once, at triage.
+- **If the response can be had by calling its endpoint directly,** without a key, token or
+  session, the provider is `client_api` and no browser is used (CLAUDE.md §4's order).
+  `rendered_quote` is for responses that only arrive inside the rendered page, for example
+  because they depend on the session the site issues automatically.
+- **Daily archive per provider:** the captured response in the existing `.json.gz` envelope,
+  with the page URL, the response URL, its status, `final_url`, redirects, and a `render` block
+  (browser version, steps, timings).
+- **A provider whose price appears only in the page,** with no separate response, falls back to
+  a stripped DOM snapshot as evidence. Each such case is shown in the triage report first.
