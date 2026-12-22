@@ -1,0 +1,8 @@
+[
+ {"slug": "western-union", "name": "Western Union", "url": "https://www.westernunion.com/au/en/currency-converter.html",
+  "actions": [{"fill": ["#wu-input-AUD", "1000"]}, {"click": "text=INR >> visible=true"}, {"wait": 1500}, {"keys": "Fiji"}, {"wait": 1500},
+              {"click": "li.b-flag-select__item:has-text('FJD') >> visible=true"}, {"wait": 6000},
+              {"goto": "https://www.westernunion.com/au/en/currency-converter.html"}, {"wait": 3000},
+              {"fill": ["#wu-input-AUD", "1000"]}, {"click": "text=INR >> visible=true"}, {"wait": 1500}, {"keys": "Samoa"}, {"wait": 1500},
+              {"click": "li.b-flag-select__item:has-text('WST') >> visible=true"}, {"wait": 6000}]}
+]

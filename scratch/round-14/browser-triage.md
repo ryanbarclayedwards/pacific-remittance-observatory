@@ -385,3 +385,65 @@ NZ only.
    separate Tier 1 round, not Phase C.
 6. **Promotions:** for every MTO that shows one, record the standard rate and flag the
    promotion, never the welcome rate as the price. Agree?
+
+---
+
+## Follow-up, 23 December 2026
+
+### Your decisions (22 December)
+
+- **Remitly and Xe:** not built. Their terms prohibit automated collection, and PROVIDERS.md
+  now quotes the wording as the reason.
+- **Promotions:** where a response carries both a promotional and a standard rate, store the
+  standard rate as the main observation and the promotional one as its own row, with
+  `rate_is_promotional = true`. Never store the promotion alone. The schema already has
+  `rate_is_promotional`, `fee_is_promotional` and `promotion_detail`, so no schema change is
+  needed.
+- **Samoa Money Transfer:** not built unless its page states which currency pair and date the
+  rate applies to.
+- **Screenshots:** only for failed or blocked visits from now on, and the browser runs in UTC.
+  Both are now in `triage.py`, which also drops third-party, location and telemetry bodies at
+  write time instead of afterwards.
+
+### Plain requests
+
+You approved these. Each was one GET, honestly identified, saved to `scratch/round-14/direct/`.
+IMEX got two, because its rate and its fee are separate endpoints.
+
+| Provider | Endpoint | Result | Verdict |
+|---|---|---|---|
+| Kiwibank | `rates.kiwibank.co.nz/api/v1/rates` | 200 JSON, no key, cookie or session | **`client_api`, confirmed.** My request left out three of the page's IDs (including Western Samoa's, 265) by my error. The page's own request includes it. |
+| IMEX | `api/currency_rates`, `api/config` | 200 JSON each, matching the page | **`client_api`, confirmed** |
+| Rocket Remit | `v3/remit/corridor/AU/TO` | 200 JSON, sent without the page's `rr-user-agent` header | **`client_api`, confirmed** |
+| Commonwealth Bank | `content/data/forex-rates/AUD.json` | 200 JSON, but a **stale cached copy dated 26 August 2026** (`cf-cache-status: HIT`) | **Probable only.** The page adds `?ts=<time>`, which got the current file in the browser. A plain request with it has not been tried. |
+
+### Western Union, second visit
+
+One visit; the converter was reloaded once between currencies. At A$1,000 it now has quotes
+for **TOP, FJD and WST**. The quote request again carries a cookie, `device-id` and
+`x-wu-accesscode`, so it stays browser only.
+
+| To | Product | Paid by | Fee | Rate | Received | Struck-through fee | Struck-through rate |
+|---|---|---|---|---|---|---|---|
+| FJD | Money In Minutes | card | 0 | 1.5174 | 1,517.43 | A$9.00 | 1.4450 |
+| FJD | Money In Minutes | cash | A$12 | 1.4788 | — | same | same |
+| FJD | Direct to Bank | card | 0 | 1.5174 | — | A$1.99 | — |
+| WST | Money In Minutes | card | 0 | 1.8353 | 1,835.32 | A$9.00 | 1.6880 |
+
+Samoa has no Direct to Bank, only Money In Minutes and Mobile Money. Every online pay-in shows
+a lower current price beside a struck-through one, and **neither the response nor the page
+says which is the promotion.** The page links only to a general "Promotions" page. The visit
+took 90 s.
+
+### WorldRemit terms
+
+I downloaded the PDF from WorldRemit's own CDN:
+
+- source: `assets.ctfassets.net/…/230426_WRTermsAU.pdf`;
+- 470 KB, SHA-256 `7d773ec665b568e9ebd692ee978a6caf569fc68cb82f8f9f8a0df084e6369a54`;
+- marked "AU Version 01/2026".
+
+It is kept outside the repository, because `.pdf` would be a new file type under `scratch/`.
+General Terms §1.2 lists, among things a user must not do: to copy or monitor its channels "by
+using any robot, spider, or other automatic device" without written permission. That is the
+same kind of prohibition as Remitly's.

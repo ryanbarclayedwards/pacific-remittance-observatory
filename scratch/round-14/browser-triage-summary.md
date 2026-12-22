@@ -81,3 +81,18 @@ address or location, and the timezone in two OFX pages. The price responses are 
 5. **Direct-request check:** allow one honest request each to the four `client_api`
    candidates?
 6. **Promotions:** record the standard rate and flag the promotion. Agree?
+
+## Follow-up, 23 December
+
+- **Plain requests:** Kiwibank, IMEX and Rocket Remit are **confirmed `client_api`**. No
+  browser is needed.
+- **Commonwealth Bank:** without the page's `?ts=` cache-buster, its file is a stale cached
+  copy from 26 August 2026.
+- **Western Union:** quotes for TOP, FJD and WST at A$1,000. Neither the response nor the page
+  says whether the lower price or the struck-through one is the promotion.
+- **WorldRemit:** its AU terms (§1.2) forbid robots and automatic devices without written
+  permission.
+- **PROVIDERS.md:**
+  - Remitly and Xe: "not collected, terms prohibit", with the wording quoted;
+  - Samoa Money Transfer: your condition recorded.
+- **Coverage:** gains a matching status, "Observable; its terms prohibit collecting".

@@ -1,0 +1,21 @@
+{
+ "url": "https://api.imexpacificmoney.com/api/config",
+ "requested_utc": "2026-12-22T23:08:05+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)",
+ "status": 200,
+ "response_headers": {
+  "date": "Tue, 22 Dec 2026 23:08:05 GMT",
+  "content-type": "application/json",
+  "transfer-encoding": "chunked",
+  "connection": "keep-alive",
+  "cache-control": "no-cache, private",
+  "x-ratelimit-limit": "120",
+  "x-ratelimit-remaining": "115",
+  "vary": "Origin",
+  "strict-transport-security": "max-age=31536000; includeSubDomains"
+ },
+ "set_cookie_names": [],
+ "sha256": "370d23f8b671df0cc3995c1524ab742a1dc7c8a208a1878514517afc1d567ac6",
+ "bytes": 17,
+ "body": "{\"SENDING_FEE\":7}"
+}

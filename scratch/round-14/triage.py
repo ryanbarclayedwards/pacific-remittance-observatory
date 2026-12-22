@@ -10,7 +10,7 @@ interactions a visitor would make to get a quote. Rules (CLAUDE.md v2.3 section 
 - a challenge page is recorded as blocked and the visit stops; nothing is retried.
 - never log in, never sign up, never go past the quote step.
 
-Writes scratch/round-14/triage/<slug>/<visit>/: page.html.gz, screenshot.png, visit.json (the
+Writes scratch/round-14/triage/<slug>/<visit>/: page.html.gz, visit.json, and screenshot.png for failed or blocked visits only (the
 visit log, with every XHR/fetch response that looked like data, truncated).
 
 Usage: python scratch/round-14/triage.py <spec.json>
@@ -99,6 +99,26 @@ def consent(page, log):
 NOTES: list = []
 
 
+def _reg(host):
+    parts = (host or "").split(".")
+    if len(parts) > 2 and parts[-2] in ("com", "co", "org", "net", "gov") and len(parts[-1]) == 2:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+SENSITIVE = re.compile(r'"(latitude|longitude|city|ipAddress)"|geo_location|ianaTimezone|screenResolution|fingerprint', re.I)
+
+
+def scrub(log):
+    """Keep bodies only from the provider's own domain, and never one holding location or telemetry."""
+    own = _reg(urlsplit(log.get("final_url") or log["url"]).hostname)
+    for r in log["responses"]:
+        third = _reg(urlsplit(r["url"]).hostname) != own
+        for k in ("body", "post_data"):
+            if r.get(k) and (third or SENSITIVE.search(r[k])):
+                r[k] = "[not kept: third-party, location or telemetry]"
+
+
 def challenged(page, main_status):
     try:
         title = page.title()
@@ -141,7 +161,7 @@ def visit(slug: str, name: str, url: str, actions: list | None = None, wait_ms: 
         browser = p.chromium.launch()
         ua = browser.new_page().evaluate("navigator.userAgent")  # Chromium's own UA, unchanged
         ctx = browser.new_context(user_agent=f"{ua} {CONTACT}", viewport={"width": 1280, "height": 900},
-                                  locale="en-AU")
+                                  locale="en-AU", timezone_id="UTC")  # UTC: never the machine's own zone
         page = ctx.new_page()
         log.update(browser=f"chromium {browser.version}", playwright="1.66.1", user_agent=f"{ua} {CONTACT}")
 
@@ -232,10 +252,12 @@ def visit(slug: str, name: str, url: str, actions: list | None = None, wait_ms: 
             log["html_bytes"] = len(html)
             log["title"] = page.title()
             log["text_excerpt"] = page.inner_text("body", timeout=3000)[:6000]
-            page.screenshot(path=str(out / "screenshot.png"), full_page=False)
+            if not str(log.get("result", "")).startswith("page read"):  # screenshots for failed or blocked visits only
+                page.screenshot(path=str(out / "screenshot.png"), full_page=False)
         except Exception as e:
             log["capture_error"] = str(e)[:200]
         browser.close()
+    scrub(log)
     (out / "visit.json").write_text(json.dumps(log, indent=1))
     print(f"{slug}: {log.get('result')} | {log.get('final_url', url)} | {log.get('seconds')} s | "
           f"{len(log['responses'])} responses | -> {out.relative_to(ROOT.parent.parent.parent)}")
