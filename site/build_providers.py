@@ -96,6 +96,8 @@ def classify(tier, acct, captcha, robots, fx_table="", calculator=""):
     t = clean(tier)
     if t.lower().startswith("not yet established"):
         return "Not yet established", "The evidence recorded so far does not settle it", True
+    if t.lower().startswith("not collected: terms prohibit"):  # maintainer decision, CLAUDE.md §1.5
+        return "Observable; its terms prohibit collecting", "Its terms of use prohibit automated collection", True
     unconfirmed = bool(re.search(r"provisional|probable|borderline", t, re.I))
     if t.upper().startswith("UNRESOLVED"):
         r = reasons(acct, captcha, robots, fx_table, calculator)

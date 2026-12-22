@@ -142,7 +142,7 @@ collected now, it is the date of the newest price.
 //| output: false
 providers = FileAttachment("_data/providers.json").json()
 ORDER = ["Collected now", "Observable; not collected yet", "Probably observable; not collected",
-  "Not collected: unresolved", "Not yet established", "Probably cannot be observed", "Cannot be observed"]
+  "Observable; its terms prohibit collecting", "Not collected: unresolved", "Not yet established", "Probably cannot be observed", "Cannot be observed"]
 TYPES = ["Bank", "Money transfer company", "Pacific specialist"]
 sydDate = ts => new Date(ts).toLocaleDateString("en-AU", {timeZone: "Australia/Sydney", day: "numeric", month: "long", year: "numeric"})
 ```
