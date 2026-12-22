@@ -1,0 +1,14 @@
+remitly: page read | https://www.remitly.com/au/en | 10.1 s | 18 responses | -> scratch/round-14/triage/remitly/20261221T122445Z
+western-union: page read | https://www.westernunion.com/au/en/currency-converter.html | 27.0 s | 95 responses | -> scratch/round-14/triage/western-union/20261221T122502Z
+commonwealth-bank: page read | https://www.commbank.com.au/international/foreign-exchange-calculator.html | 7.3 s | 12 responses | -> scratch/round-14/triage/commonwealth-bank/20261221T122535Z
+st-george: page read | https://www.stgeorge.com.au/help/calculators/foreign-exchange-rates | 8.5 s | 11 responses | -> scratch/round-14/triage/st-george/20261221T122549Z
+kiwibank: page read | https://www.kiwibank.co.nz/personal-banking/accounts/international/foreign-exchange-rates-and-fees/ | 10.3 s | 18 responses | -> scratch/round-14/triage/kiwibank/20261221T122604Z
+worldremit: BLOCKED: challenge frame https://www.google.com/recaptcha/enterprise/anchor?ar=1&k=6LdntwAtAAAAACZGepodM6 | https://www.worldremit.com/en-au | 5.9 s | 32 responses | -> scratch/round-14/triage/worldremit/20261221T122621Z
+xe: page read | https://www.xe.com/en-au/send-money/ | 11.6 s | 24 responses | -> scratch/round-14/triage/xe/20261221T122633Z
+ofx: ERROR: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.ofx.com/en-au/ | https://www.ofx.com/en-au/ | 0.0 s | 0 responses | -> scratch/round-14/triage/ofx/20261222T113316Z
+suncorp: ERROR: Page.goto: net::ERR_INTERNET_DISCONNECTED at https://www.suncorpbank.com.au/bank-and-save/international/paying-overseas-bank-accounts.html | https://www.suncorpbank.com.au/bank-and-save/international/paying-overseas-bank-accounts.html | 0.1 s | 0 responses | -> scratch/round-14/triage/suncorp/20261222T113326Z
+westpac-australia: ERROR: Page.goto: net::ERR_NETWORK_CHANGED at https://www.westpac.com.au/personal-banking/services/currency-converter/ | https://www.westpac.com.au/personal-banking/services/currency-converter/ | 9.6 s | 0 responses | -> scratch/round-14/triage/westpac-australia/20261222T113333Z
+nab: page read | https://www.nab.com.au/personal/international-banking/foreign-exchange-rates | 32.8 s | 53 responses | -> scratch/round-14/triage/nab/20261222T113419Z
+imex: page read | https://imexpacificmoney.com/ | 12.1 s | 7 responses | -> scratch/round-14/triage/imex/20261222T113502Z
+samoa-money-transfer: page read | https://samoamoneytransfer.co.nz/ | 14.4 s | 6 responses | -> scratch/round-14/triage/samoa-money-transfer/20261222T113523Z
+rocket-remit: page read | https://www.rocketremit.com/send_money_to_pacific_islands_australia/#/ | 14.6 s | 17 responses | -> scratch/round-14/triage/rocket-remit/20261222T113544Z

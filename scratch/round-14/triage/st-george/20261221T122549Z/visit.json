@@ -1,0 +1,123 @@
+{
+ "provider": "St. George",
+ "slug": "st-george",
+ "url": "https://www.stgeorge.com.au/help/calculators/currency-converter",
+ "started_utc": "2026-12-21T12:25:49+00:00",
+ "robots_page": "allowed",
+ "actions": [],
+ "steps": [],
+ "responses": [
+  {
+   "url": "https://www.stgeorge.com.au/help/calculators/currency-converter",
+   "status": 302,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html;charset=utf-8",
+   "robots": null
+  },
+  {
+   "url": "https://www.stgeorge.com.au/help/calculators/foreign-exchange-rates",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html; charset=utf-8",
+   "robots": null
+  },
+  {
+   "url": "https://dpm.demdex.net/id?d_visid_ver=4.3.0&d_fieldgroup=MC&d_rtbd=json&d_ver=2&d_orgid=3A4B7BAF56F01DA67F000101%40AdobeOrg&d_nsid=0&ts=1797855951066",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json;charset=utf-8",
+   "robots": "DISALLOWED",
+   "bytes": 1711,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]"
+  },
+  {
+   "url": "https://pixel.quantserve.com/cs?a=p-Zfatwu_7ZNsDP&gdpr=0&sf2=1",
+   "status": 204,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "",
+   "robots": "DISALLOWED"
+  },
+  {
+   "url": "https://westpacbankinggroup.sc.omtrdc.net/id?d_visid_ver=4.3.0&d_fieldgroup=A&mcorgid=3A4B7BAF56F01DA67F000101%40AdobeOrg&mid=75733516349591224080841820976202605199&ts=1797855951168",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/x-javascript;charset=utf-8",
+   "robots": "allowed",
+   "bytes": 2,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]"
+  },
+  {
+   "url": "https://lpcdn.lpsnmedia.net/le_secure_storage/3.36.1-release_2314911046/storage.secure.min.html?loc=https%3A%2F%2Fwww.stgeorge.com.au&site=16303569&env=prod&accdn=accdn.lpsnmedia.net&isFetchEnabled=true",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html",
+   "robots": null
+  },
+  {
+   "url": "https://wbg.tt.omtrdc.net/m2/wbg/mbox/json?mbox=target-global-mbox&mboxSession=df060dfde5944a55967e30e01d83018f&mboxPC=&mboxPage=d42603c7edb74990a83e9f31247060e7&mboxRid=7b1da36195914098930d0a3ca014d562&mboxVersion=1.7.1&mboxCount=1&mboxTime=1797895551081&mboxHost=www.stgeorge.com.au&mboxURL=https%3A%2F%2Fwww.stgeorge.com.au%2Fhelp%2Fcalculators%2Fforeign-exchange-rates&mboxReferrer=&browserHeight=900&browserWidth=1280&browserTimeOffset=660&screenHeight=900&screenWidth=1280&colorDepth=24&deviceP",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json;charset=utf-8",
+   "robots": "allowed",
+   "bytes": 96,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]"
+  },
+  {
+   "url": "https://accdn.lpsnmedia.net/api/account/16303569/configuration/le-connectors/all-connectors?__d=14722",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 3036,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]"
+  },
+  {
+   "url": "https://accdn.lpsnmedia.net/api/account/16303569/configuration/le-campaigns/zones?fields=id&fields=zoneValue&__d=91702",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 4093,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]"
+  },
+  {
+   "url": "https://accdn.lpsnmedia.net/api/account/16303569/configuration/setting/accountproperties?__d=38412",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 8504,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]"
+  },
+  {
+   "url": "https://syd-col.eum-appdynamics.com/eumcollector/beacons/browser/v1/SY-AAB-JGY/adrum",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "text/html",
+   "robots": "allowed",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  }
+ ],
+ "browser": "chromium 161.0.8219.4",
+ "playwright": "1.66.1",
+ "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36 PacificRemittanceObservatory/0.3-browser-triage (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)",
+ "main_status": 200,
+ "final_url": "https://www.stgeorge.com.au/help/calculators/foreign-exchange-rates",
+ "consent": "no banner button seen",
+ "result": "page read",
+ "seconds": 8.5,
+ "html_bytes": 156886,
+ "title": "Foreign Exchange Rates | St.George Bank",
+ "text_excerpt": "Skip to main content\nSkip to main navigation\nSkip to accessibility page\nSkip to search input\nPersonal Business Corporate\nRegister/Activate\nSt.George home page \nBank & Save\n \nHome Loans\n \nCredit Cards\n \nPersonal Loans\n \nInternational & travel\n \nInvest\n \nInsure\n \nSuper\n \nHelp\n \nContact us\nLogon\nCheck your exchange rate\n\nLogon, open an account or call us to understand available exchange rates and estimate your currency conversion.\n\nBusiness Banking Online (BBO) customers please refer to \u2018For Business Banking Online users\u2019.\n\n\u00a0\n\n\u00a0\n\nLogon Open an account\nHow to check your rate\n\nYou can check the indicative exchange rate that applies to your international payment before completing your transfer in the\u00a0St.George App or Internet Banking.\n\nIf you\u2019re not a\u00a0St.George customer, you can open a personal or business account online or call 1800 221 815 for an indicative exchange rate.\n\nSending money overseas\n\nCheck the indicative exchange rate that applies to your international transfer before completing your transaction.\n\nIn the App\n\nLogon\u00a0and select 'Transfer and Pay' > O\u2019seas > Select overseas beneficiaries > Select payment currency and amount\n\nIn Internet Banking\n\nLogon and select 'Transfers, payments & BPay\u00ae > Overseas Transfers > Select payment currency and amount\n\nLogon to check rates\nReceiving money from overseas\n\nIf you're expecting an incoming international payment, you can contact an FX specialist to get an indicative exchange rate on 1800 221 815 (available 8am-6pm Monday to Friday (Sydney time).\n\nFor Business Banking Online users\n\nTo check the exchange rate in Business Banking Online, logon and select Payments > Overseas payment > Select payee > Select foreign currency and amount. For FX rate enquiries, or Global Dealer support within Business Bank Online, contact an FX specialist on 1800 221 815.\n\nSending money overseas is simple\nConvenient & secure\nSend money securely from St.George using Internet and Mobile Banking\n\n17 currencies available\nUS Dollars, British Pounds, Euros, New Zealand Dollars, Hong Kong Dollars and more\n1-3 days\n\nInternational payments usually take 1-3 business days to reach the recipient, but it may take longer depending on the country and receiving bank\n\n\n\n\n\n$0 transfer fee*\nSend foreign currency overseas with no St.George fees directly from your eligible account1, via Internet and Mobile Banking.\nLogon Find out more\nInternational Payments\n\nFind out about sending or receiving money from overseas.\n\nSend money overseas\nReceive money from overseas\nTravel money card\n\nThe Worldwide Wallet is a prepaid multi-currency card with no load or reload fees and no foreign transaction fees.\n\nMore about Worldwide Wallet\nNew to Australia?\n\nGet started with an everyday bank account with features designed for people new to Australia.\n\nHow to open a bank account\nFrequently Asked Questions\nWhat information do I need to make an International Payment?\nDetails of the person receiving the money, such as their name, address and their account number\nThe name of the beneficiary bank, the branch address and appropriate overseas bank identification number such as IBAN number or SWIFT code\nSufficient funds in your account\nDetails of the currency you wish to send\nWhat does IBAN mean?\nWhat is a SWIFT code?\nWhat are the fees for sending and receiving international payments?\nDoes St.George buy/sell foreign cash or foreign cheques/drafts?\nInternational Payments\n\nSend or receive money from overseas\n\nFind out more\nFor FX related queries\n\n1800 221 815\n\n8am-6pm,\u00a0Mon - Fri\u00a0 (Sydney time)\n\nFrom overseas\n\n+61 2 8253 4530\nVisit a branch\nFind your nearest branch\n\nImportant information\n\nIf you call us for an exchange rate, the rate quoted will be indicative only and may go up or down. The rate will only be confirmed when you make a payment.\n\nOur FX rates for international payments and transfers include a margin. The margin may change depending on the timing, frequency and how much you send or receive. Contact us to discuss your FX requirements.\n\nFor important information on our products, please view our terms and conditions.\n\nForeign Exchange Transactions (PDS) (PDF 1MB)\n\nInternational Payments\n\nBefore using internet and phone banking, please read the St.George Terms and Conditions for Internet Banking and Phone Banking (PDF 1MB).\u00a0Overseas banks may charge a fee to handle or receive an international payment.\n\nPayments are subject to our foreign exchange rates applicable at the time of the transaction. Other fees and charges may apply such as fees charged by the recipient bank. Payments must be made from an existing St.George personal transaction or savings account, and will usually arrive within 1-3 business days, but may take longer depending on the country and receiving bank. Read the Online Banking Terms and Conditions\u00a0before making a decision and consider whether the product is appropriate for you.\n\nOverseas banks may impose fees and charges or convert the currency of the payment. St.George might not have any control over the fees, charges or foreign currency conversions imposed by these institutions. Any overseas financial institution handling charges will by default be borne by the recipient of the International Payment and deducted from the payment amount, unless otherwise organised. It is possible that the overseas bank could convert the currency of the payment at an unfavourable exchange rate. You should inform the beneficiary that, if this occurs, they should consider rejecting the payment immediately so the payment can be unwound at the prevailing exchange rate. If you do not want the currency to be converted, please insert the words \u201cDo Not Convert\u201d in the description details free text box when you are making an international payment and we will on-forward this instruction.\u00a0St.George does not guarantee that this approach will be effective and takes no responsibility if an intermediary bank converts the funds.\n\nPayments to selected countries are only available for amounts\u00a0AUD $1,000 and above, or the fo"
+}

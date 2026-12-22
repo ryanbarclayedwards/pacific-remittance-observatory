@@ -1,0 +1,92 @@
+{
+ "provider": "IMEX Money Transfer",
+ "slug": "imex",
+ "url": "https://imexpacificmoney.com/",
+ "started_utc": "2026-12-22T11:35:02+00:00",
+ "robots_page": "allowed",
+ "actions": [],
+ "steps": [],
+ "responses": [
+  {
+   "url": "https://imexpacificmoney.com/",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html; charset=utf-8",
+   "robots": null
+  },
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-VMX5BPDPX4&gtm=45je6cg1v869372728za208zd869372728xf1&_p=1797939307371&gcd=13l3l3l3l1l1&npa=0&dma=0&cid=345230065.1797939308&frm=0&pscdl=noapi&rcb=4&sr=1280x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=macOS&uapv=10_15_7&uaw=0&ul=en-au&_s=1&tag_exp=115938465~115938469~120213116~120385423~124411063~125040403~125040411&sid=1797939308&sct=1&seg=0&dl=https%3A%2F%2F",
+   "status": 204,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "text/plain",
+   "robots": "allowed",
+   "bytes": 0,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": ""
+  },
+  {
+   "url": "https://api.imexpacificmoney.com/api/auth/user",
+   "status": 401,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 30,
+   "body": "{\"message\":\"Unauthenticated.\"}"
+  },
+  {
+   "url": "https://api.imexpacificmoney.com/api/config",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 17,
+   "body": "{\"SENDING_FEE\":7}"
+  },
+  {
+   "url": "https://api.imexpacificmoney.com/api/currency_rates",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 293,
+   "body": "{\"data\":[{\"code\":\"NZD\",\"exchange_rate\":1,\"min_transfer\":\"0.00000000\",\"max_transfer\":\"2900.00000000\"},{\"code\":\"TOP\",\"exchange_rate\":1.29,\"min_transfer\":\"0.00000000\",\"max_transfer\":\"9100.00000000\"},{\"code\":\"WST\",\"exchange_rate\":1.54,\"min_transfer\":\"0.00000000\",\"max_transfer\":\"11500.00000000\"}]}"
+  },
+  {
+   "url": "https://api.imexpacificmoney.com/api/currency_rates",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 293,
+   "body": "{\"data\":[{\"code\":\"NZD\",\"exchange_rate\":1,\"min_transfer\":\"0.00000000\",\"max_transfer\":\"2900.00000000\"},{\"code\":\"TOP\",\"exchange_rate\":1.29,\"min_transfer\":\"0.00000000\",\"max_transfer\":\"9100.00000000\"},{\"code\":\"WST\",\"exchange_rate\":1.54,\"min_transfer\":\"0.00000000\",\"max_transfer\":\"11500.00000000\"}]}"
+  },
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-VMX5BPDPX4&gtm=45je6cg1v869372728za200zd869372728xf1&_p=1797939307371&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=345230065.1797939308&frm=0&pscdl=noapi&rcb=4&sr=1280x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=macOS&uapv=10_15_7&uaw=0&ul=en-au&_s=2&tag_exp=115938465~115938469~120213116~120385423~124411063~125040403~125040411&sid=1797939308&sct=1&seg=0&",
+   "status": 204,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "text/plain",
+   "robots": "allowed",
+   "bytes": 0,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": ""
+  }
+ ],
+ "browser": "chromium 161.0.8219.4",
+ "playwright": "1.66.1",
+ "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36 PacificRemittanceObservatory/0.3-browser-triage (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)",
+ "main_status": 200,
+ "final_url": "https://imexpacificmoney.com/",
+ "consent": "no banner button seen",
+ "result": "page read",
+ "seconds": 12.1,
+ "html_bytes": 67685,
+ "title": "IMEX Money Transfer",
+ "text_excerpt": "HOME\nNZ AGENTS\nCONTACT US\nLOGIN\n SIGN UP NOW\n \n\n1 NZD = 1.29 TOP / 1.54 WST\n\n Home\nNZ Agents\n Contact Us\n Login\n SIGN UP NOW\n  \nHello, Welcome, Talofa, Me'a Mai, Talitali fiefia\nFast & secure way to send money from NZ to Samoa & Tonga\nSending money back home to couldn\u2019t be easier!\n\nIMEX has been operating and sending money transfers from NZ to Samoa & Tonga, serving the community for over 20 years. We provide a fast, secure & reliable money transfer service to Samoa & Tonga, to family & friends.\n\nYOU SEND\nNZD\nTOP\nWST\n1 NZD = 1.29 TOP\nTHEY RECEIVE\nTOP\nWST\nOUR FEE\n 7 NZD\nTOTAL YOU PAY\n 107 NZD\nSEND MONEY NOW\n\nSTEP 1\n\nBecome a verified member\n\nSTEP 2\n\nChoose the amount to send\n\nSTEP 3\n\nChoose who to send money to\n\nSTEP 4\n\nSend it! EASY!!!\nWe are the fastest easiest way to send money back to your loved ones\nPayment options (Cash, Eftpos, Online)\nAgents in Auckland & Hastings\nSame day pick-up in Samoa & Tonga\nCan deposit to bank acc in Tongatapu or Outer Islands (Vava\u2019u, Ha\u2019apai, Eua, & Ongo Niua)\nCan deposit to bank acc in Apia or Savaii\nCan pay bills in Samoa & Tonga (Power, Water, Telephone, School fees & Loan repayments)\nFrequently Asked\nQuestions\nWe make it easy to transfer money to Samoa & Tonga\nfrom New Zealand\n\nIf you can\u2019t find the answer to your question here or need to know more please do not hesitate to contact us.\n\nWhat type of verification do I need to send money?\nYou must first register and provide an official form of photo ID - eg passport, Drivers Licence, National ID plus proof of address.\nHow long does it take for my money to arrive?\nHow much are the transaction fees?\nHow much can I send?\nHow do we protect your data?\nEnquire today about\nIMEX Business Payments\n\nFor payments from Samoa & Tonga to NZ (Advance import, Freight, Education).\n\nLETS START THE CONVERSATION\nNZ Office\n\n365 Great South Rd\nOtahuhu\nAuckland\n\n09 - 270 0101\n\nOpen - Monday to Saturday\n\nTonga Office\n\nRowena Financial Services, Molisi City Central Building\n(Opp. Talamahu MArket)\nNuku\u2019alofa\n\n+676 - 24426\n\nOpen - Monday to Saturday\n\nSamoa Office\n\nUnit 16 (Faletusi o Toga)\nWesley Methodist Arcarde\nMatafele\nAPIA\n\n+685 - 7667840\n\nOpen - Monday to Saturday (Saturday at Alafua Location)\n\n\u00a9 COPYRIGHT 2021 IMEX\nTERMS & CONDITIONS\nPRIVACY POLICY\nAML/CFT POLICY"
+}

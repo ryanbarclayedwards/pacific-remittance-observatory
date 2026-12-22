@@ -1,0 +1,8 @@
+worldremit: page read | https://www.worldremit.com/en-au/fiji | 35.0 s | 68 responses | -> scratch/round-14/triage/worldremit/20261222T114614Z
+western-union: page read | https://www.westernunion.com/au/en/currency-converter.html | 47.7 s | 160 responses | -> scratch/round-14/triage/western-union/20261222T114656Z
+xe: page read | https://www.xe.com/en-au/send-money/ | 29.4 s | 29 responses | -> scratch/round-14/triage/xe/20261222T114750Z
+xe: page read | https://www.xe.com/en-nz/send-money/ | 26.1 s | 29 responses | -> scratch/round-14/triage/xe/20261222T114829Z
+remitly: page read | https://www.remitly.com/nz/en/money-transfer/send-money-to-tonga | 18.1 s | 18 responses | -> scratch/round-14/triage/remitly/20261222T114901Z
+rocket-remit: page read | https://www.rocketremit.com/nz/send_money/tonga/#/ | 28.8 s | 39 responses | -> scratch/round-14/triage/rocket-remit/20261222T114926Z
+suncorp: page read | https://www.suncorpbank.com.au/calculators/foreign-exchange-rate-calculator.html | 16.9 s | 12 responses | -> scratch/round-14/triage/suncorp/20261222T115002Z
+ofx: page read | https://www.ofx.com/en-au/personal/ | 17.8 s | 56 responses | -> scratch/round-14/triage/ofx/20261222T115026Z

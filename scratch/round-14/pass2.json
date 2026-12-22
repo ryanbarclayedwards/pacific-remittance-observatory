@@ -1,0 +1,21 @@
+[
+ {"slug": "remitly", "name": "Remitly", "url": "https://www.remitly.com/au/en/money-transfer/send-money-to-tonga",
+  "actions": [{"wait": 4000}, {"goto": "https://www.remitly.com/au/en/money-transfer/send-money-to-fiji"}, {"wait": 4000},
+              {"goto": "https://www.remitly.com/au/en/money-transfer/send-money-to-samoa"}]},
+ {"slug": "western-union", "name": "Western Union", "url": "https://www.westernunion.com/au/en/currency-converter.html",
+  "actions": [{"fill": ["#wu-input-AUD", "1000"]}, {"click": "#wu-input-receiver-gets-AUD"}, {"fill": ["#input-field", "TOP"]},
+              {"click": "li.b-flag-select__item:has-text('TOP')"}, {"wait": 4000},
+              {"click": "#wu-input-receiver-gets-AUD"}, {"fill": ["#input-field", "FJD"]}, {"click": "li.b-flag-select__item:has-text('FJD')"}, {"wait": 4000},
+              {"click": "#wu-input-receiver-gets-AUD"}, {"fill": ["#input-field", "WST"]}, {"click": "li.b-flag-select__item:has-text('WST')"}]},
+ {"slug": "commonwealth-bank", "name": "Commonwealth Bank", "url": "https://www.commbank.com.au/international/foreign-exchange-calculator.html",
+  "actions": [{"select": ["#fx-options", "send-money-overseas"]}, {"select": ["#fx-target", "FJD"]}, {"fill": ["input[name=source]", "1000"]}, {"press": ["input[name=source]", "Tab"]}]},
+ {"slug": "xe", "name": "Xe Money Transfer", "url": "https://www.xe.com/en-au/send-money/",
+  "actions": [{"click": "#send-destination-country"}, {"keys": "Tonga"}, {"click": "[role=option]:has-text('Tonga')"}, {"wait": 4000},
+              {"click": "#send-destination-country"}, {"keys": "Fiji"}, {"click": "[role=option]:has-text('Fiji')"}, {"wait": 4000},
+              {"click": "#send-destination-country"}, {"keys": "Samoa"}, {"click": "[role=option]:has-text('Samoa')"}]},
+ {"slug": "rocket-remit", "name": "Rocket Remit", "url": "https://www.rocketremit.com/send_money/tonga/",
+  "actions": [{"click": "text=/get rate/i"}, {"wait": 5000}]},
+ {"slug": "ofx", "name": "OFX", "url": "https://www.ofx.com/en-au/"},
+ {"slug": "suncorp", "name": "Suncorp Bank", "url": "https://www.suncorpbank.com.au/bank-and-save/international/paying-overseas-bank-accounts.html"},
+ {"slug": "westpac-australia", "name": "Westpac (Australia)", "url": "https://www.westpac.com.au/personal-banking/services/currency-converter/"}
+]

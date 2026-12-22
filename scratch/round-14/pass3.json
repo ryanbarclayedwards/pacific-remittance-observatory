@@ -1,0 +1,19 @@
+[
+ {"slug": "worldremit", "name": "WorldRemit", "url": "https://www.worldremit.com/en-au/fiji",
+  "actions": [{"wait": 4000}, {"goto": "https://www.worldremit.com/en-au/samoa"}, {"wait": 4000}]},
+ {"slug": "western-union", "name": "Western Union", "url": "https://www.westernunion.com/au/en/currency-converter.html",
+  "actions": [{"fill": ["#wu-input-AUD", "1000"]}, {"click": "text=INR >> visible=true"}, {"wait": 1500}, {"keys": "Tongan"}, {"wait": 1500},
+              {"click": "li.b-flag-select__item:has-text('TOP') >> visible=true"}, {"wait": 5000}]},
+ {"slug": "xe", "name": "Xe Money Transfer", "url": "https://www.xe.com/en-au/send-money/",
+  "actions": [{"click": "#send-destination-country"}, {"keys": "Samoa"}, {"wait": 1500}, {"click": "[role=option] >> text=/^Samoa$/"}, {"wait": 5000}]},
+ {"slug": "xe", "name": "Xe Money Transfer (NZ)", "url": "https://www.xe.com/en-nz/send-money/",
+  "actions": [{"click": "#send-destination-country"}, {"keys": "Tonga"}, {"click": "[role=option]:has-text('Tonga')"}, {"wait": 5000}]},
+ {"slug": "remitly", "name": "Remitly (NZ)", "url": "https://www.remitly.com/nz/en/money-transfer/send-money-to-tonga",
+  "actions": [{"wait": 4000}]},
+ {"slug": "rocket-remit", "name": "Rocket Remit (NZ)", "url": "https://www.rocketremit.com/nz/send_money/tonga/",
+  "actions": [{"click": "text=/get rate/i"}, {"wait": 5000}]},
+ {"slug": "suncorp", "name": "Suncorp Bank", "url": "https://www.suncorpbank.com.au/calculators/foreign-exchange-rate-calculator.html",
+  "actions": [{"wait": 3000}]},
+ {"slug": "ofx", "name": "OFX", "url": "https://www.ofx.com/en-au/personal/",
+  "actions": [{"wait": 3000}]}
+]

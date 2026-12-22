@@ -1,0 +1,10 @@
+remitly: page read | https://www.remitly.com/au/en/legal/agreement | 10.6 s | 8 responses | -> scratch/round-14/triage/remitly/20261222T115121Z
+western-union: page read | https://www.westernunion.com/global/en/legal/terms-conditions.html | 27.5 s | 19 responses | -> scratch/round-14/triage/western-union/20261222T115139Z
+worldremit: page read | https://www.worldremit.com/en-au/about-us/terms-and-conditions | 17.5 s | 29 responses | -> scratch/round-14/triage/worldremit/20261222T115212Z
+xe: page read | https://www.xe.com/en-au/legal/ | 13.1 s | 20 responses | -> scratch/round-14/triage/xe/20261222T115237Z
+rocket-remit: page read | https://www.rocketremit.com/au/terms-conditions/#/ | 12.3 s | 17 responses | -> scratch/round-14/triage/rocket-remit/20261222T115257Z
+imex: page read | https://imexpacificmoney.com/terms-conditions/ | 10.0 s | 5 responses | -> scratch/round-14/triage/imex/20261222T115315Z
+kiwibank: page read | https://www.kiwibank.co.nz/about-us/governance/legal-documents-and-information/website-terms-of-use/ | 11.5 s | 17 responses | -> scratch/round-14/triage/kiwibank/20261222T115333Z
+commonwealth-bank: page read | https://www.commbank.com.au/important-info.html | 11.4 s | 11 responses | -> scratch/round-14/triage/commonwealth-bank/20261222T115351Z
+nab: page read | https://www.nab.com.au/common/website-disclaimer | 14.6 s | 20 responses | -> scratch/round-14/triage/nab/20261222T115409Z
+samoa-money-transfer: page read | https://samoamoneytransfer.co.nz/ | 11.1 s | 6 responses | -> scratch/round-14/triage/samoa-money-transfer/20261222T115430Z

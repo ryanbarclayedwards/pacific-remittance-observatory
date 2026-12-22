@@ -1,0 +1,16 @@
+[
+ {"slug": "remitly", "name": "Remitly", "url": "https://www.remitly.com/au/en/"},
+ {"slug": "western-union", "name": "Western Union", "url": "https://www.westernunion.com/au/en/currency-converter.html"},
+ {"slug": "commonwealth-bank", "name": "Commonwealth Bank", "url": "https://www.commbank.com.au/international/foreign-exchange-calculator.html"},
+ {"slug": "st-george", "name": "St. George", "url": "https://www.stgeorge.com.au/help/calculators/currency-converter"},
+ {"slug": "kiwibank", "name": "Kiwibank", "url": "https://www.kiwibank.co.nz/personal-banking/accounts/international/foreign-exchange-rates-and-fees/"},
+ {"slug": "worldremit", "name": "WorldRemit", "url": "https://www.worldremit.com/en-au/"},
+ {"slug": "xe", "name": "Xe Money Transfer", "url": "https://www.xe.com/en-au/send-money/"},
+ {"slug": "ofx", "name": "OFX", "url": "https://www.ofx.com/en-au/"},
+ {"slug": "suncorp", "name": "Suncorp Bank", "url": "https://www.suncorpbank.com.au/bank-and-save/international/paying-overseas-bank-accounts.html"},
+ {"slug": "westpac-australia", "name": "Westpac (Australia)", "url": "https://www.westpac.com.au/personal-banking/services/currency-converter/"},
+ {"slug": "nab", "name": "NAB", "url": "https://www.nab.com.au/personal/international-banking/foreign-exchange-rates"},
+ {"slug": "imex", "name": "IMEX Money Transfer", "url": "https://imexpacificmoney.com/"},
+ {"slug": "samoa-money-transfer", "name": "Samoa Money Transfer", "url": "https://samoamoneytransfer.co.nz/"},
+ {"slug": "rocket-remit", "name": "Rocket Remit", "url": "https://www.rocketremit.com/send_money_to_pacific_islands_australia/"}
+]

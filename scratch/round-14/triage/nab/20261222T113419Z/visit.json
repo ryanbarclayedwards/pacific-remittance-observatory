@@ -1,0 +1,540 @@
+{
+ "provider": "NAB",
+ "slug": "nab",
+ "url": "https://www.nab.com.au/personal/international-banking/foreign-exchange-rates",
+ "started_utc": "2026-12-22T11:34:19+00:00",
+ "robots_page": "allowed",
+ "actions": [],
+ "steps": [
+  "networkidle not reached in 20 s"
+ ],
+ "responses": [
+  {
+   "url": "https://www.nab.com.au/personal/international-banking/foreign-exchange-rates",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html;charset=utf-8",
+   "robots": null
+  },
+  {
+   "url": "https://dpm.demdex.net/id?d_visid_ver=4.4.0&d_fieldgroup=MC&d_rtbd=json&d_ver=2&d_verify=1&d_orgid=4986658252DDA4900A490D4D%40AdobeOrg&d_nsid=0&ts=1797939269048",
+   "status": 302,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "",
+   "robots": "DISALLOWED"
+  },
+  {
+   "url": "https://tms.nab.com.au/nab/prod/serverComponent.php?namespace=Bootstrapper&staticJsPath=/nab/prod/code/&ClientID=1169&PageID=https%3A%2F%2Fwww.nab.com.au%2Fpersonal%2Finternational-banking%2Fforeign-exchange-rates&custDomain=tms.nab.com.au",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 700,
+   "body": "{\"pageFiles\":[{\"src\":\"https://tms.nab.com.au/nab/prod/code/4d66be3c92f6f9dfc324cdc16c413677.js?conditionId0=421109&conditionId1=416171\"},{\"src\":\"https://tms.nab.com.au/nab/prod/code/07e43a253bf48082652a1bb8dd8857b5.js?conditionId0=422932\"},{\"src\":\"https://tms.nab.com.au/nab/prod/code/f165c9bbccd3a679e924460709b602c9.js?conditionId0=4972743\"},{\"src\":\"https://tms.nab.com.au/nab/prod/code/3a1086cb7e07341b872f4689dddf6ae8.js?conditionId0=4879801\"},{\"src\":\"https://tms.nab.com.au/nab/prod/code/8c9addfcd34b641958f15ab699075d74.js?conditionId0=396971\"}],\"dataDefinitionIds\":[19251,12404,63105,65600,62372,69031,62375,65773,71790,72560,72183,61655,71193,71194,72122,62204,65597,59677,62205,64159,65598]}"
+  },
+  {
+   "url": "https://dpm.demdex.net/id/rd?d_visid_ver=4.4.0&d_fieldgroup=MC&d_rtbd=json&d_ver=2&d_verify=1&d_orgid=4986658252DDA4900A490D4D%40AdobeOrg&d_nsid=0&ts=1797939269048",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json;charset=utf-8",
+   "robots": "DISALLOWED",
+   "bytes": 870,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]"
+  },
+  {
+   "url": "https://nab.demdex.net/dest5.html?d_nsid=0",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html;charset=utf-8",
+   "robots": null
+  },
+  {
+   "url": "https://smetrics.nab.com.au/id?d_visid_ver=4.4.0&d_fieldgroup=A&mcorgid=4986658252DDA4900A490D4D%40AdobeOrg&mid=66213865554980222257415745228152982390&ts=1797939269891",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/x-javascript;charset=utf-8",
+   "robots": "allowed",
+   "bytes": 48,
+   "body": "{\"mid\":\"66213865554980222257415745228152982390\"}"
+  },
+  {
+   "url": "https://www.nab.com.au/jhdwiDu-b_Na/464Zm9o1dA/29/faE1SQJfb5bSrQ3p/UWM9Uw/bFNVdl8E/L0Y",
+   "status": 201,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 18,
+   "body": "{\"success\": true}\n",
+   "post_data": "{\"sensor_data\":\"2;0;4273201;3555895;24,0,0,0,4,0;Zk[pJ@V%5WEaR%#po<qT7[$@OB<3/.%AFOMX]C`3;8c*tZT@x%*c[~SZY1LI@KWkva.A22[77JkI)#|ki[`C2o:GM?TVMcr!9amyorI/,CyKF1)&9C0v|c!/K$bfVp#uPv6|CL-fy3@9316?FLUFE{]z&cFoI$3ZiCCqGwZ>GJ5hm}Vt$/H[W[ar;)h$(!^;W&0|-D,n6F5u y*4A$ODR=$a.{pw [fl>{=cq-_m;UM92=S^h&_Te_2r3$$La4N5,s4y!/:BOxdK^fL_4wS]lPv.b7*^eC^goa+{|<)+Rx)k2.xtEkz:PM`x?GGa*_NwL7eGc$/zRM7 NR-UpDm!MUY%nqx0`rlc>(jEn%DA#QdV{8q-j{XpF5tR<nn@I0e-SH6u>hz#d{LKak|A~PzLpoxu<Qb2]:cXDf[Ah@JU=+:Cd6tN2b1S)9C/x=oxMxl`woOa~_k+vev)e&h;VRBhAleT87&*>6{Osr.Y9v1NB2U_Bh~1~]G|!5$p4V~<lq*9/9]+:&Dg`]o2nk6z<o3l!d,zU8ZZ1;/@8MOJ0v<srf(I7LhM9~xP8[+3 TsjOW?jn,(+wq-pspH^C)(xsPZ:(S$u!Q+!wy 5QaYeXQ%.`a6fe.8(K~._U}sdvF(tq-FJXx,f1.aJSa;fZAS<X:O3.]>{N+rqx%3/l4G^cU8)16tPF<z:MTbRM$x$7m_U9%`evA!|}RcOd}g@=9C?Y1whpN3}4M0oy4-Qts$TS-th~I}st|-!`_tkwG4aSpKd&Nc2Z/^ ,90xKfU9F;bn;EdW+_Nr1&~0Wr:gW :n$63(S,oRgmNCr*HOaNR{B3:FeF];xZ*co/$$m{}e.4`o!@R>L60h292YoG5o@~T+VDgvJy##09t8c0$V}#zT/.2gJ^) QV|^&Q{[5ns~@K!GxAN&MLN=u!|KxbF j`4vLsU{J1mZ)K#D(N0S.u>iNWj4uW0&pmE=9<L]R-;K.,s:8[=X,6R2x(FwXF)yig_N{HMYH7>tSAS22Q:b1BOG.^6K$8coThGD!i{?~u4X#C8yc8-S:GmbCh3!B# BNm40{Yw?F]JbMuuL@~pF2<ZZP|A}mr oo$$~^N|u<5g%d>4~iZxyc*RcE#MH#%#<J]KRN0a4=*`|tLU.AKrLLkK7[ J567M_an|+omF~,&P~mUVGFMC{uCq51Z27v9:fm7/bE>wWY,!V8)2|RRX>+dYz:{PZPwjfdT$G,=5@_ktry1y.TZ1XWRqsx#+3:QJ&;W)Tp}W?QmT#{7MYjkX^T9*;M4Tdced=WI:`wxqQygmSb^wu47fW^6#CcSFTY)J#>u7df#j[-[(-1+CPo~AUI3}@h_Lx%UjImSHASz:T MF-<7^yKEos1}A>idau<l/k:tN$HVCQz=NkJO(bfwKSxhS*ZW5NBs?/2=fRb(19e6?`OP.N~?ryCf,d[NBr5tE9xf7hGg_jMs(L<Y*N/L=9a2]<}|6RziF9qh;0W5 ;sWec}F,G3W3Hqu}]NRa?{D7!rhI4dg@SC~5Bj!b83=4P|.@~iK)e46ujNPB>dJTvaMZp>fM5e:|E&AB3!<M-mRDHKI+{^hQnaN0-[-|NR~j0r 8;:@dO0$mSW0pl[:J{oS0iyE;&JM5*Vu0)|IlT:L29=OLP4rKq[T =$`M47zpRAHoz,:uf@MCNYqq-XZKPNJ{V$abP];+u`#_WM<VUCSCcm,%:*(],81a,*icEZDL4}M/&6a:5DB^kq-?FB<rZ]{C~fNRGYHM:=ZC!]9zun+5bi2R7,/qs23yLI6S/N@WKAIB8ae?KF@kBc+HX[-@+?XIj.r$y<5G8N,cv)#_tl=Q :n&YHVa2Ln[295NQ}x37`sV!>7z2(_tOw~h*FWP-UphK`TwR:Crq3_PxJ0 A=xAi%s<zw0]a4ZFR_iq)Tosv)EoFd|F{Eh~sB#@m2i>?u@>%0Yt5af=`VCNxHSI%|d3"
+  },
+  {
+   "url": "https://www.nab.com.au/jhdwiDu-b_Na/464Zm9o1dA/29/faE1SQJfb5bSrQ3p/UWM9Uw/bFNVdl8E/L0Y",
+   "status": 201,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 18,
+   "body": "{\"success\": true}\n",
+   "post_data": "{\"sensor_data\":\"2;0;4273201;3555895;3,33,0,1,1,0;ZkcpF<Z%6.<aQ%*q^<y{m/@ECrC7s+)A=pO`H9f898m.tS[<G$*pbiIQ`*L5x{Xpj35E,2W0@P_>IoykeRaD6o:{*(j Hft&2dosj+C/1:t?0hfaj~KLM,f,8<11(RP*90f0(0bi~1n:7/B8GUWE69(M[F{YRp4WlD9,GO:x1A|bug%%!2<:(uovI3d%#QoUvE[z^!jYy}opeTea)6ndz30Hi^sx{/O2E06+k9y7@f:330c[&%eTV`2p(%804i&n3dOtr71,OgiM[.<;|tQ_]QMqNVJz1[(rCsG|6RUJ#GE8ZV6Dr}PZ}d^9h{s|JHT8vS3f MUL~LVOq{DvFQ*Af]Y%noy0XCwg5*f=e-3;|QZ9~>q~9R>v35v_`diKnQ!!NU(c9F}/dF:P}Bs=aS!Lds%S2Mc.jOP&gkB>k@A8H1@8o6vBJ8`8=2G1&>D&WB.1mqOKtgrwv|x#^{o7%Q$oD`e^CR|V>4o:qoYP3o.I:2N]=oH1 I;3Md{fc#M9joRaW]]Z7{IhKQn2k46wlF+mSb U)CfU363?>RMJIw?sej(J2^_B@#xP>^0~ LsnR_Ppq$!,||-nvh<[K-&yzHQ6~K(u:-]YDy]ACcTC[]%Vca9fP.<&=~1gY}zaxG| u,.KR})113bLFv5fR;+DWBGkm2k+M,rnf%dADBEV]W<m,1phM7J9X]dLP)cxruab] (dx9J~~!_Ii0d>?2>9kbwjjX@[`H>DLb(_*Sbmx2h32TE6TLo=ES/2>kqjD&a=I({pxJLF%4r h0hwX?<oOV6[u{%>1+CN)1sE]LjO1R.40yB}00S|Msz-C-0,Z!Zczr<#KEcbV<k_1?_EdNtQoA@Ivyyp?XO-s/2nc^+.kZ>M_bf_J%0Qig::>?1*,; &rDA^4;W,Dn+;a3y[@)c|cjzDz2nT~:$dPF4ds(} .~5@^f=aL*gGO&Su7}Qh%n#8)Xc@#pj0gfPp3Y=1KqEcglQ)NOjGFek2nsDEd*`&q$9+Ns,zeRoLb( cvaZyfy!1:@n&XjOFa==^Yo8I@02cwzsrjf*@K~o?n(v0&p>ID3[,|TbD3U$VwF:z3?%u=WAg6o};Pd@Vl);dU=I*&L,OCiicIhb,.HpYNK3fb3J~zsylnA}d*|x6J^I#8b|D~E`tJ%lAy;^wRJ]0OUn.B)4=63~bvFv5QCURFQuty8{5|g{ts%&p!l7 Tg3R4s^_zZk_$iP#3&IK{hhcabAi4|w>-!- }!qb/I+eo58Ux<0AN@h UJsc`Ojq_c9w}gi7db|clwN#[;Qx;]R6IJ=v)?vS.[/BY7mDdF;OJ4YAI&Hqzwp3|Ibk-`9MKs?wVKBGVF$JP+/gscVgm?,8FjOU(y94TRPV9KFIQOuzG/OR+z%BU@Zl?Gqp)@9m~{&XiHf> eGOz6w*qx0T>kmzv!x*uV/+~m*RPZN)N9>s,{D8lZ3h2]YmLwy8Ba+N1L)9U`aGx#1N*k9-(fB0O].=zKya&?|;FT-CjN#dTRg@jD9&m[K=_2`ZI~1Bux]0ZI:Ww)>~j }es=zpNUB:_ETtdEN*EhJze=&D|i(e+0V8aRFLF=%{R8Tr]1!.c)~W@tG8t.34&EkJ.|t#x yw:0N!kY#A%=;(~D51Sw1}?PjT.K2@4QHH+v2l`[$=#ZT7/zxU~HL~|F[>GTFNgwar;Z [NM{B$:iO]22t_uRYV*LQDOH[I4(F~c]+;1e2s]aMU?G.xV C9h:-9M<aZ.;TB<sZTcPpSI1JePMFCR7.hD oy,4^n=Dg`T;y03#PL.B7N@5NL|Ta|9GVFiLNi/0dX]?KAW6jrFh`w|L6EkGd*a0Enp(_<@jP+20o-N*r<i.0LWu`sQ<[nko_]CQ/O&jd&8qj*O]xE.IR{~Hja66Ky0(C@lXp>s7N ;-vMtbDiq{;*t8FPLBaXcF|{V{sF(k9Tu9:tte,AZp_gwF:0VR$D~m-L$Y"
+  },
+  {
+   "url": "https://www.nab.com.au/jhdwiDu-b_Na/464Zm9o1dA/29/faE1SQJfb5bSrQ3p/UWM9Uw/bFNVdl8E/L0Y",
+   "status": 201,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 18,
+   "body": "{\"success\": true}\n",
+   "post_data": "{\"sensor_data\":\"2;0;4273201;3555895;2,33,0,1,0,27;Xk@#2|V1.gPaP-%lZ<>zi*@DJr?7s),DDOQ`P>Z89Eg$QmDtC)1jZuIR[-SH;JUrq,oZynW5>Ln>.symeVgF6n:FE+T_Olq!>]ownhG-pFt@?,- 977y#J,6O$U>g`W@S}1KFL/p#2sE32A9IHZHGvPv2eEVMp0Yi:(~`XZC]o])9/@;OMgfiC,=eM6?Bi!WwPT~3A.l3I.yzq.8OZym{JpIeU<YnVrNiHS$[AunB@A%54cx]*bXUMP%u(k:8x-1I)Rz=WUE|6?0}*VGN+Kr(lh6d@Vs-_/i<{R}zXQK(JG4S^2?o}NX%i]vMRv,J-X8xS(h}4VC|WXPe{Kp?^*>e`^)its=X=O|$c^Bl307}Rabr4j%l{Xs5<> XgmDeN!!NQ#x>dU=G)KK{;uA$GvEdq}B>Lg0jT0byU$7hGH]<*;?h1oM+?=M$7A0x5A~Q?$4nQ[Gt_p-$[z#f!hq;A$c=SiW?_!O65z~qhjsJ2@96G/;pF##xQDwSbvJvl+0IP,nV]UQ1!BeSRl.s4:un?+IeMbs{=^[,76L8Ik*WZQnIxl%2cfO:xxV<`!}-OzcMWTlo &+xr1lnh<XR),wvWQ@~.(u(X3}_& yDVj%kr3LZ|tC*nl}<(7dU~_^xB({y*.UR_,145cCJU7fZ@H9Q;K3.d9JQ+nn`*._o8A;o?xm,<wNF9LFRShQ*1_xjL+1A{jv`uJtx~_ExN5wz-C9c^jB~2gCeH3?AQH7Lx6BUbM>c5WUL[`iCTzlTS4a|sRkoH^pk|&u,;3|BjP:B;dnsEZXtdIr(0!5Dr:gB|<n}6/,O%r`gm6>t,?S_PJs98<H`:WBvY Vj/~)X{ta&(WtDW$7T;+LK(mRnG~n;_ex-mBOOxu~.Ft/g+TY#xzS*,2`~d0vPQwX+EKf<ln{;O(C6x]a0|?NMP~AouqeCBisWaipoUfd.C^Yu1+PsNi:.be4@gxcgqE:iHQXG-AHY8j93V8]!7F/v5Br8oX^:bVIyLf$sYqzGkW6 G#c-PSC7XlO$#dqW_H@$do:(w0D#,lX5Nf l~EXLm+mHTAA>G4n(IU?C/VgDtpG;$kvZJ^UT{<$rjkoq+}wXZ-HA=d eL2 uSY4{)QcO*JD-@0M3QGGs@jMZo9g,KvL^D7,]+HL`.DNo^MWaY>qq0 >W^>70LpVtx^!x_vFF#kS!/Yu=Vh),FXndIDodj6/gO`ATK<a!kxV[VErqYH;Yg]guyLt}:ey>q@n.Lnd*C0qz$aR1bfY+<Y=yD&O)OPh1$)or15v1A9GwqmOnWd;/2uwQ5y@utZYJYQzpP@|g,dtDX,S~Z=&+U#UD/5yO)/(vUq~~85]*lm;9PMN9)w%5:F#7pUbI 9[kP[;O3p}Un@/p1UW=z+ZT_y# `pAR?T9P~^w>HM39HuXA_F;~&2<?.yYO&N46:^j~ :d(vWk+iz2R vr.53#MF!5`@dWzEg}BnsoZq7Rf1gy@c/b((!@l@mL_473l~WpdLG,OV_s*Zed#,;)mx}aC:eqFQ|>*:7O0EFlBLQG$<M2y`XB5mhd<lAHw^rQf:2#p<H+*f(46h!oD/_H${kJW=87e)ChrQ`yw.Ef h8m)~l.tE)a|g9Ty5L9L=1v`#%f:K?^3aY|6(o28an!smYJsM8*}@ CR5r8ZC!uiGS_:aJA@ue6y9A~f/`l8#/]-_9G7R5Df`s?Ph:@ym0E8B#OcB~1#2]y|bNFV4U=<c78G|/3f<J=f/p@Dvl[1p`*g8?y8{,[YaR1$RD8RGJt8{z<oc;Xf7O)Pt(HOe}h-jZ9D|$c_4tq:`~v2oCh?Zy#-8-dk{ckI68@.X?PTO/c92&W%c#F~%|U[8>Fvo>0o~V{@2r-(d{VrIl4AX?:Qk`F^Xo{{]]Kx`Pp=5aF9qCp>ny(cp~Zcd?D[k1Bnm5ATJ?e&zt=I+E4]Df=YsfZ2p]HXs>V!5Zf&lNRXQl(B$"
+  },
+  {
+   "url": "https://x.nab.com.au/nabxstats?data=eyJhcHBJZCI6Im5hYi1jYWxjdWxhdG9ycy1meCIsImFzc2V0TWFuaWZlc3RVcmwiOiJodHRwczovL3gubmFiLmNvbS5hdS9jb250ZW50L25hYi1jYWxjdWxhdG9ycy1meC9sYXRlc3QvYXNzZXQtbWFuaWZlc3QuanNvbiIsImFwcFRhZyI6Im5hYi1jYWxjdWxhdG9ycy1meCIsImFwcFR5cGUiOiJYVjIiLCJ2ZXJzaW9uQWxpYXMiOiJsYXRlc3QiLCJlbnRyeVBvaW50IjoidW5saXN0ZWRFbnRyeVBvaW50IiwiZW52aXJvbm1lbnQiOiJQUk9EIiwib3JpZ2luUGF0aCI6Imh0dHBzOi8vd3d3Lm5hYi5jb20uYXUifQ==",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "text/html",
+   "robots": "DISALLOWED"
+  },
+  {
+   "url": "https://app.launchdarkly.com/sdk/goals/599a6e8eed01b30b18e1921d",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "DISALLOWED",
+   "bytes": 2,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]"
+  },
+  {
+   "url": "https://nationalaustraliaban.tt.omtrdc.net/rest/v1/delivery?client=nationalaustraliaban&sessionId=672f4247602d4de68b453921c0f141a4&version=2.11.8",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json;charset=utf-8",
+   "robots": "allowed",
+   "bytes": 296,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://app.launchdarkly.com/sdk/evalx/599a6e8eed01b30b18e1921d/context?withReasons=true",
+   "status": 200,
+   "type": "fetch",
+   "method": "REPORT",
+   "content_type": "application/json",
+   "robots": "DISALLOWED",
+   "bytes": 5373,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]"
+  },
+  {
+   "url": "https://www.nab.com.au/dcapi/cf/nab/content-fragments/tools-and-calculators/foreign-exchange-calculator/foreign-exchange-calculator-configuration.json",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 41572,
+   "body": "{\"properties\":{\"elements\":{\"debounceTime\":{\"variations\":{},\"dataType\":\"long\",\"name\":\"debounceTime\",\"title\":\"Debounce time (milliseconds)\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":500},\"desktopRhsImage\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"desktopRhsImage\",\"title\":\"Desktop rhs image\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"/content/dam/nab/images/types/heroshots/FX-rates-Image.png\"},\"fxTab\":{\"variations\":{},\"dataType\":\"string\",\"elements\":[{\"tabButtonLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"tabButtonLabel\",\"title\":\"Tab button label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"FX calculator\"},\"tabDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"tabDescription\",\"title\":\"Tab description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Use our FX calculator to convert Australian and international currencies, and to see associated conversion fees.</p>\\n\"},\"tabTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"tabTitle\",\"title\":\"Tab title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Foreign exchange (FX) calculator\"},\"dropdownLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"dropdownLabel\",\"title\":\"Dropdown label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"I want to\"},\"tabContent\":{\"variations\":{},\"dataType\":\"string\",\"elements\":[{\"totalTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalTitle\",\"title\":\"Total title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Total you pay\"},\"costBreakdownTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"costBreakdownTitle\",\"title\":\"Cost breakdown title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Cost breakdown\"},\"audAmountDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"audAmountDescription\",\"title\":\"AUD amount description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>AUD amount</p>\\n\"},\"convertFromLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"convertFromLabel\",\"title\":\"Convert from label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Convert from\"},\"nabFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nabFeeDescription\",\"title\":\"NAB fee description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>NAB fee<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/personal-and-business-banking-fees-and-charges\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Please refer to our&amp;nbsp;<a href=&quot;/content/nabrwd/en/important-information/personal/fees-charges.html#s5p1&quot; target=&quot;_self&quot;>Personal banking fees and charges</a>&amp;nbsp;and/or&amp;nbsp;<a href=&quot;/content/nabrwd/en/important-information/business/banking-fees-charges.html#5-international-payments&quot;>Business banking fees and charges</a>&amp;nbsp;for more information. Transfers initiated in a branch may incur additional fees.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n\"},\"totalDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalDescription\",\"title\":\"Total description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p><span class=\\\"caption-text\\\">When using NAB Internet Banking</span></p>\\n\"},\"totalForeignCurrencyTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalForeignCurrencyTitle\",\"title\":\"Total foreign currency title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Total foreign currency amount\"},\"convertIntoLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"convertIntoLabel\",\"title\":\"Convert into label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Convert into\"},\"nabFxRateDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nabFxRateDescription\",\"title\":\"NAB foreign exchange rate description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>NAB foreign exchange rate<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---send-money-overseas---indicative-rates\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Indicative NAB FX rates displayed are NAB's standard FX rates for sending International Money Transfers (IMTs). NAB's FX rates include a margin. Please log into NAB Internet Banking or NAB Connect for customer specific FX rates.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n<p><span class=\\\"caption-text\\\">Indicative NAB FX rates as at {indicativeRatesAsAtDate}</span></p>\\n<p><span class=\\\"caption-text\\\">NAB FX rates include a margin</span></p>\\n\"},\"summarySectionTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"summarySectionTitle\",\"title\":\"Summary section title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Summary\"},\"nonNabFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nonNabFeeDescription\",\"title\":\"Non-NAB fees description\",\"type\":\"text/html\",\"multiValue\":false},\"manualDisclaimersAndLinks\":{\"variations\":{},\"dataType\":\"string\",\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p><a href=\\\"/content/nabrwd/en/important-information/personal/fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about personal banking fees and charges</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/business/banking-fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about business banking fees and charges</a></p>\\n<p>Target Market Determinations for these products are available at&nbsp;<a href=\\\"/content/nabrwd/en/important-information/target-market-determinations.html\\\" target=\\\"_self\\\">nab.com.au/TMD</a>.</p>\\n\"}},\"name\":\"manualDisclaimersAndLinks\",\"title\":\"Manual disclaimers and links\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/manual-disclaimers-and-links/foreign-exchange-calculator---calculator---send-money-overseas\"},\"correspondentBankingFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"correspondentBankingFeeDescription\",\"title\":\"Correspondent banking fee description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Correspondent banking fee<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/correspondent-banking-fees\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Correspondent banking fees may apply for payments made via a NAB branch or when using NAB Connect. Please refer to our fee and charges below for more information</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n<p><span class=\\\"caption-text\\\">When using NAB Internet Banking</span></p>\\n\"},\"totalForeignCurrencyDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalForeignCurrencyDescription\",\"title\":\"Total foreign currency description\",\"type\":\"text/html\",\"multiValue\":false},\"dropdownOptionLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"dropdownOptionLabel\",\"title\":\"Dropdown option label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Send money overseas\"}},{\"totalTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalTitle\",\"title\":\"Total title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Total you receive\"},\"costBreakdownTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"costBreakdownTitle\",\"title\":\"Cost breakdown title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Cost breakdown\"},\"audAmountDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"audAmountDescription\",\"title\":\"AUD amount description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>AUD amount</p>\\n\"},\"convertFromLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"convertFromLabel\",\"title\":\"Convert from label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Convert from\"},\"nabFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nabFeeDescription\",\"title\":\"NAB fee description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>NAB fee<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---receive-money-from-overseas---nab-fees\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>NAB fees may vary from $0 to $15 depending on the nature of the transaction. Please refer to our <a href=&quot;/content/nabrwd/en/important-information/personal/fees-charges.html#s5p1&quot; target=&quot;_blank&quot;>Personal banking fees and charges</a> and/or <a href=&quot;/content/nabrwd/en/important-information/business/banking-fees-charges#5-international-payments&quot; target=&quot;_blank&quot;>Business banking fees and charges</a>&amp;nbsp;for more information.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n<p><span class=\\\"caption-text\\\">NAB's maximum fee displayed</span></p>\\n\"},\"totalDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalDescription\",\"title\":\"Total description\",\"type\":\"text/html\",\"multiValue\":false},\"totalForeignCurrencyTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalForeignCurrencyTitle\",\"title\":\"Total foreign currency title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Total foreign currency amount\"},\"convertIntoLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"convertIntoLabel\",\"title\":\"Convert into label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Convert into\"},\"nabFxRateDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nabFxRateDescription\",\"title\":\"NAB foreign exchange rate description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>NAB foreign exchange rate<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---receive-money-from-overseas---indicative-rates\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Indicative NAB FX rates displayed are NAB's standard FX rates for receiving International Money Transfers (IMTs). NAB's FX rates include a margin. Customer specific FX rates will be applied at the point the transaction is processed.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n<p><span class=\\\"caption-text\\\">Indicative NAB FX rates as at {indicativeRatesAsAtDate}</span></p>\\n<p><span class=\\\"caption-text\\\">NAB FX rates include a margin</span></p>\\n\"},\"summarySectionTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"summarySectionTitle\",\"title\":\"Summary section title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Summary\"},\"nonNabFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nonNabFeeDescription\",\"title\":\"Non-NAB fees description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Non-NAB fees<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---receive-money-from-overseas---non-nab-fees\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>IMT's received may be subject to non-NAB fees imposed by other banks or financial institutions involved in the transfer to you. NAB cannot determine what the level and amounts of these fees (if any) may be.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n\"},\"manualDisclaimersAndLinks\":{\"variations\":{},\"dataType\":\"string\",\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p><a href=\\\"/content/nabrwd/en/personal/international-banking/receive-money-from-overseas.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about receiving money from overseas</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/personal/fees-charges.html\\\" target=\\\"_self\\\" rel=\\\"noopener noreferrer\\\">Learn more about personal banking fees and charges</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/business/banking-fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about business banking fees and charges</a></p>\\n<p>Target Market Determinations for these products are available at&nbsp;<a href=\\\"/content/nabrwd/en/important-information/target-market-determinations.html\\\" target=\\\"_self\\\">nab.com.au/TMD</a>.</p>\\n\"}},\"name\":\"manualDisclaimersAndLinks\",\"title\":\"Manual disclaimers and links\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/manual-disclaimers-and-links/foreign-exchange-calculator---calculator---receive-money-from-overseas\"},\"correspondentBankingFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"correspondentBankingFeeDescription\",\"title\":\"Correspondent banking fee description\",\"type\":\"text/html\",\"multiValue\":false},\"totalForeignCurrencyDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalForeignCurrencyDescription\",\"title\":\"Total foreign currency description\",\"type\":\"text/html\",\"multiValue\":false},\"dropdownOptionLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"dropdownOptionLabel\",\"title\":\"Dropdown option label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Receive money from overseas\"}},{\"totalTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalTitle\",\"title\":\"Total title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Total AUD amount\"},\"costBreakdownTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"costBreakdownTitle\",\"title\":\"Cost breakdown title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Cost breakdown\"},\"audAmountDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"audAmountDescription\",\"title\":\"AUD amount description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>AUD amount</p>\\n\"},\"convertFromLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"convertFromLabel\",\"title\":\"Convert from label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Convert from\"},\"nabFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nabFeeDescription\",\"title\":\"NAB fee description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>NAB fee<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/personal-and-business-banking-fees-and-charges\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Please refer to our&amp;nbsp;<a href=&quot;/content/nabrwd/en/important-information/personal/fees-charges.html#s5p1&quot; target=&quot;_self&quot;>Personal banking fees and charges</a>&amp;nbsp;and/or&amp;nbsp;<a href=&quot;/content/nabrwd/en/important-information/business/banking-fees-charges.html#5-international-payments&quot;>Business banking fees and charges</a>&amp;nbsp;for more information. Transfers initiated in a branch may incur additional fees.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n\"},\"totalDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalDescription\",\"title\":\"Total description\",\"type\":\"text/html\",\"multiValue\":false},\"totalForeignCurrencyTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalForeignCurrencyTitle\",\"title\":\"Total foreign currency title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Total foreign currency amount\"},\"convertIntoLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"convertIntoLabel\",\"title\":\"Convert into label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Convert into\"},\"nabFxRateDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nabFxRateDescription\",\"title\":\"NAB foreign exchange rate description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>NAB foreign exchange rate<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---transfer-funds-into-fca---indicative-rates\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Indicative NAB FX rates displayed are for NAB's standard FX rates for transferring AUD into a NAB Foreign Currency Account via NAB Connect. NAB's FX rates include a margin. Please log into NAB Connect for customer specific rates.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n<p><span class=\\\"caption-text\\\">Indicative&nbsp;NAB FX rates as at {indicativeRatesAsAtDate}</span></p>\\n<p><span class=\\\"caption-text\\\">NAB FX rates include a margin</span></p>\\n\"},\"summarySectionTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"summarySectionTitle\",\"title\":\"Summary section title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Summary\"},\"nonNabFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nonNabFeeDescription\",\"title\":\"Non-NAB fees description\",\"type\":\"text/html\",\"multiValue\":false},\"manualDisclaimersAndLinks\":{\"variations\":{},\"dataType\":\"string\",\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p><a href=\\\"/content/nabrwd/en/business/business-bank-accounts/specialised-accounts/nab-foreign-currency-account.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about NAB Foreign Currency Account</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/personal/fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about personal banking fees and charges</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/business/banking-fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about business banking fees and charges</a></p>\\n<p>Target Market Determinations for these products are available at&nbsp;<a href=\\\"/content/nabrwd/en/important-information/target-market-determinations.html\\\" target=\\\"_self\\\">nab.com.au/TMD</a>.</p>\\n\"}},\"name\":\"manualDisclaimersAndLinks\",\"title\":\"Manual disclaimers and links\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/manual-disclaimers-and-links/foreign-exchange-calculator---calculator---transfer-money-into-my-foreign-currency-account\"},\"correspondentBankingFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"correspondentBankingFeeDescription\",\"title\":\"Correspondent banking fee description\",\"type\":\"text/html\",\"multiValue\":false},\"totalForeignCurrencyDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalForeignCurrencyDescription\",\"title\":\"Total foreign currency description\",\"type\":\"text/html\",\"multiValue\":false},\"dropdownOptionLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"dropdownOptionLabel\",\"title\":\"Dropdown option label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Transfer funds into my Foreign Currency Account\"}},{\"totalTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalTitle\",\"title\":\"Total title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Total AUD amount\"},\"costBreakdownTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"costBreakdownTitle\",\"title\":\"Cost breakdown title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Cost breakdown\"},\"audAmountDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"audAmountDescription\",\"title\":\"AUD amount description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>AUD amount</p>\\n\"},\"convertFromLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"convertFromLabel\",\"title\":\"Convert from label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Convert from\"},\"nabFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nabFeeDescription\",\"title\":\"NAB fee description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>NAB fee<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/personal-and-business-banking-fees-and-charges\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Please refer to our&amp;nbsp;<a href=&quot;/content/nabrwd/en/important-information/personal/fees-charges.html#s5p1&quot; target=&quot;_self&quot;>Personal banking fees and charges</a>&amp;nbsp;and/or&amp;nbsp;<a href=&quot;/content/nabrwd/en/important-information/business/banking-fees-charges.html#5-international-payments&quot;>Business banking fees and charges</a>&amp;nbsp;for more information. Transfers initiated in a branch may incur additional fees.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n\"},\"totalDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalDescription\",\"title\":\"Total description\",\"type\":\"text/html\",\"multiValue\":false},\"totalForeignCurrencyTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalForeignCurrencyTitle\",\"title\":\"Total foreign currency title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Total foreign currency amount\"},\"convertIntoLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"convertIntoLabel\",\"title\":\"Convert into label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Convert into\"},\"nabFxRateDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nabFxRateDescription\",\"title\":\"NAB foreign exchange rate description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>NAB foreign exchange rate<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---transfer-funds-out-of-fca---indicative-rates\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Indicative NAB FX rates displayed are for NAB's standard FX rates for transferring AUD out of a NAB Foreign Currency Account via NAB Connect. NAB's FX rates include a margin. Please log into NAB Connect for customer specific rates.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n<p><span class=\\\"caption-text\\\">Indicative NAB FX rates as at {indicativeRatesAsAtDate}</span></p>\\n<p><span class=\\\"caption-text\\\">NAB FX rates include a margin</span></p>\\n\"},\"summarySectionTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"summarySectionTitle\",\"title\":\"Summary section title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Summary\"},\"nonNabFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"nonNabFeeDescription\",\"title\":\"Non-NAB fees description\",\"type\":\"text/html\",\"multiValue\":false},\"manualDisclaimersAndLinks\":{\"variations\":{},\"dataType\":\"string\",\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p><a href=\\\"/content/nabrwd/en/business/business-bank-accounts/specialised-accounts/nab-foreign-currency-account.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about NAB Foreign Currency Account</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/personal/fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about personal banking fees and charges</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/business/banking-fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about business banking fees and charges</a></p>\\n<p>Target Market Determinations for these products are available at&nbsp;<a href=\\\"/content/nabrwd/en/important-information/target-market-determinations.html\\\" target=\\\"_self\\\">nab.com.au/TMD</a>.</p>\\n\"}},\"name\":\"manualDisclaimersAndLinks\",\"title\":\"Manual disclaimers and links\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/manual-disclaimers-and-links/foreign-exchange-calculator---calculator---transfer-money-out-of-my-foreign-currency-account\"},\"correspondentBankingFeeDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"correspondentBankingFeeDescription\",\"title\":\"Correspondent banking fee description\",\"type\":\"text/html\",\"multiValue\":false},\"totalForeignCurrencyDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"totalForeignCurrencyDescription\",\"title\":\"Total foreign currency description\",\"type\":\"text/html\",\"multiValue\":false},\"dropdownOptionLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"dropdownOptionLabel\",\"title\":\"Dropdown option label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Transfer funds out of my Foreign Currency Account\"}}],\"name\":\"tabContent\",\"title\":\"Tab content\",\"type\":\"text/plain\",\"multiValue\":true,\"value\":[\"/content/dam/nab/content-fragments/tools-and-calculators/foreign-exchange-calculator/foreign-exchange-calculator-tab/calculator-tab-content/send-money-overseas\",\"/content/dam/nab/content-fragments/tools-and-calculators/foreign-exchange-calculator/foreign-exchange-calculator-tab/calculator-tab-content/receive-money-from-overseas\",\"/content/dam/nab/content-fragments/tools-and-calculators/foreign-exchange-calculator/foreign-exchange-calculator-tab/calculator-tab-content/transfer-funds-into-my-foreign-currency-account\",\"/content/dam/nab/content-fragments/tools-and-calculators/foreign-exchange-calculator/foreign-exchange-calculator-tab/calculator-tab-content/transfer-funds-out-of-my-foreign-currency-account\"]}},{\"tabButtonLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"tabButtonLabel\",\"title\":\"Tab button label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"FX rates\"},\"tabDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"tabDescription\",\"title\":\"Tab description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Find the latest FX rates for sending, receiving, buying or selling foreign currency.</p>\\n\"},\"tabTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"tabTitle\",\"title\":\"Tab title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Foreign exchange (FX) rates\"},\"dropdownLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"dropdownLabel\",\"title\":\"Dropdown label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"I want to see rates for\"},\"tabContent\":{\"variations\":{},\"dataType\":\"string\",\"elements\":[{\"popularCurrencies\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"popularCurrencies\",\"title\":\"Popular currencies\",\"type\":\"text/plain\",\"multiValue\":true,\"value\":[\"foreign-exchange-currencies:GBP\",\"foreign-exchange-currencies:CAD\",\"foreign-exchange-currencies:EUR\",\"foreign-exchange-currencies:HKD\",\"foreign-exchange-currencies:JPY\",\"foreign-exchange-currencies:NZD\",\"foreign-exchange-currencies:USD\"]},\"manualDisclaimersAndLinks\":{\"variations\":{},\"dataType\":\"string\",\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Fees not included. NAB's ability to transact in the above currencies may change from time to time. Please refresh the page for latest rates.</p>\\n<p><a href=\\\"/content/nabrwd/en/personal/international-banking/receive-money-from-overseas.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about receiving money from overseas</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/personal/fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about personal banking fees and charges</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/business/banking-fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about business banking fees and charges</a></p>\\n<p>Target Market Determinations for these products are available at&nbsp;<a href=\\\"/content/nabrwd/en/important-information/target-market-determinations.html\\\" target=\\\"_self\\\">nab.com.au/TMD</a>.</p>\\n\"}},\"name\":\"manualDisclaimersAndLinks\",\"title\":\"Manual disclaimers and links\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/manual-disclaimers-and-links/foreign-exchange-calculator---rates---receive-money-from-overseas\"},\"timeMarginDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"timeMarginDescription\",\"title\":\"Time and margin description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Indicative&nbsp;NAB FX rates as at {indicativeRatesAsAtDate}</p>\\n<p>NAB FX rates include a margin<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---receive-money-from-overseas---indicative-rates\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Indicative NAB FX rates displayed are NAB's standard FX rates for receiving International Money Transfers (IMTs). NAB's FX rates include a margin. Customer specific FX rates will be applied at the point the transaction is processed.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n\"},\"dropdownOptionLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"dropdownOptionLabel\",\"title\":\"Dropdown option label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Receiving money from overseas\"}},{\"popularCurrencies\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"popularCurrencies\",\"title\":\"Popular currencies\",\"type\":\"text/plain\",\"multiValue\":true,\"value\":[\"foreign-exchange-currencies:GBP\",\"foreign-exchange-currencies:CAD\",\"foreign-exchange-currencies:EUR\",\"foreign-exchange-currencies:HKD\",\"foreign-exchange-currencies:JPY\",\"foreign-exchange-currencies:NZD\",\"foreign-exchange-currencies:USD\"]},\"manualDisclaimersAndLinks\":{\"variations\":{},\"dataType\":\"string\",\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Fees not included. NAB's ability to transact in the above currencies may change from time to time. Please refresh the page for latest rates.</p>\\n<p><a href=\\\"/content/nabrwd/en/business/business-bank-accounts/specialised-accounts/nab-foreign-currency-account.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about NAB Foreign Currency Account</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/personal/fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about personal banking fees and charges</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/business/banking-fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about business banking fees and charges</a></p>\\n<p>Target Market Determinations for these products are available at&nbsp;<a href=\\\"/content/nabrwd/en/important-information/target-market-determinations.html\\\" target=\\\"_self\\\">nab.com.au/TMD</a>.</p>\\n\"}},\"name\":\"manualDisclaimersAndLinks\",\"title\":\"Manual disclaimers and links\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/manual-disclaimers-and-links/foreign-exchange-calculator---rates---transfer-money-into-my-foreign-currency-account\"},\"timeMarginDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"timeMarginDescription\",\"title\":\"Time and margin description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Indicative&nbsp;NAB FX rates as at {indicativeRatesAsAtDate}</p>\\n<p>NAB FX rates include a margin<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---transfer-funds-into-fca---indicative-rates\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Indicative NAB FX rates displayed are for NAB's standard FX rates for transferring AUD into a NAB Foreign Currency Account via NAB Connect. NAB's FX rates include a margin. Please log into NAB Connect for customer specific rates.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n\"},\"dropdownOptionLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"dropdownOptionLabel\",\"title\":\"Dropdown option label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Transferring funds into my Foreign Currency Account\"}},{\"popularCurrencies\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"popularCurrencies\",\"title\":\"Popular currencies\",\"type\":\"text/plain\",\"multiValue\":true,\"value\":[\"foreign-exchange-currencies:GBP\",\"foreign-exchange-currencies:CAD\",\"foreign-exchange-currencies:EUR\",\"foreign-exchange-currencies:HKD\",\"foreign-exchange-currencies:JPY\",\"foreign-exchange-currencies:NZD\",\"foreign-exchange-currencies:USD\"]},\"manualDisclaimersAndLinks\":{\"variations\":{},\"dataType\":\"string\",\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Fees not included. NAB's ability to transact in the above currencies may change from time to time. Please refresh the page for latest rates.</p>\\n<p><a href=\\\"/content/nabrwd/en/business/business-bank-accounts/specialised-accounts/nab-foreign-currency-account.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about NAB Foreign Currency Account</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/personal/fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about personal banking fees and charges</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/business/banking-fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about business banking fees and charges</a></p>\\n<p>Target Market Determinations for these products are available at&nbsp;<a href=\\\"/content/nabrwd/en/important-information/target-market-determinations.html\\\" target=\\\"_self\\\">nab.com.au/TMD</a>.</p>\\n\"}},\"name\":\"manualDisclaimersAndLinks\",\"title\":\"Manual disclaimers and links\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/manual-disclaimers-and-links/foreign-exchange-calculator---rates---transfer-money-out-of-my-foreign-currency-account\"},\"timeMarginDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"timeMarginDescription\",\"title\":\"Time and margin description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Indicative NAB FX rates as at {indicativeRatesAsAtDate}.</p>\\n<p>NAB FX rates include a margin<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---transfer-funds-out-of-fca---indicative-rates\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Indicative NAB FX rates displayed are for NAB's standard FX rates for transferring AUD out of a NAB Foreign Currency Account via NAB Connect. NAB's FX rates include a margin. Please log into NAB Connect for customer specific rates.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n\"},\"dropdownOptionLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"dropdownOptionLabel\",\"title\":\"Dropdown option label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Transferring funds out of my Foreign Currency Account\"}},{\"popularCurrencies\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"popularCurrencies\",\"title\":\"Popular currencies\",\"type\":\"text/plain\",\"multiValue\":true,\"value\":[\"foreign-exchange-currencies:GBP\",\"foreign-exchange-currencies:CAD\",\"foreign-exchange-currencies:EUR\",\"foreign-exchange-currencies:HKD\",\"foreign-exchange-currencies:JPY\",\"foreign-exchange-currencies:NZD\",\"foreign-exchange-currencies:USD\"]},\"manualDisclaimersAndLinks\":{\"variations\":{},\"dataType\":\"string\",\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Fees not included. NAB's ability to transact in the above currencies may change from time to time. Please refresh the page for latest rates.</p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/personal/fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about personal banking fees and charges</a></p>\\n<p><a href=\\\"/content/nabrwd/en/important-information/business/banking-fees-charges.html\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">Learn more about business banking fees and charges</a></p>\\n<p>Target Market Determinations for these products are available at&nbsp;<a href=\\\"/content/nabrwd/en/important-information/target-market-determinations.html\\\" target=\\\"_self\\\">nab.com.au/TMD</a>.</p>\\n\"}},\"name\":\"manualDisclaimersAndLinks\",\"title\":\"Manual disclaimers and links\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/manual-disclaimers-and-links/foreign-exchange-calculator---rates---send-money-overseas\"},\"timeMarginDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"timeMarginDescription\",\"title\":\"Time and margin description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Indicative&nbsp;NAB FX rates as at {indicativeRatesAsAtDate}</p>\\n<p>NAB FX rates include a margin<sup data-disclaimer-path=\\\"/content/dam/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---send-money-overseas---indicative-rates\\\" data-disclaimer-title-pref=\\\"noPref\\\" data-disclaimer-title=\\\"Important information\\\" data-disclaimer-body=\\\"<p>Indicative NAB FX rates displayed are NAB's standard FX rates for sending International Money Transfers (IMTs). NAB's FX rates include a margin. Please log into NAB Internet Banking or NAB Connect for customer specific FX rates.</p>\\\"><noscript>\\n<a href=\\\"#disclaimer-component-content\\\">*</a></noscript>\\n</sup></p>\\n\"},\"dropdownOptionLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"dropdownOptionLabel\",\"title\":\"Dropdown option label\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Sending money overseas\"}}],\"name\":\"tabContent\",\"title\":\"Tab content\",\"type\":\"text/plain\",\"multiValue\":true,\"value\":[\"/content/dam/nab/content-fragments/tools-and-calculators/foreign-exchange-calculator/foreign-exchange-rates-tab/rates-tab-content/receive-money-from-overseas\",\"/content/dam/nab/content-fragments/tools-and-calculators/foreign-exchange-calculator/foreign-exchange-rates-tab/rates-tab-content/transfer-funds-into-my-foreign-currency-account\",\"/content/dam/nab/content-fragments/tools-and-calculators/foreign-exchange-calculator/foreign-exchange-rates-tab/rates-tab-content/transfer-funds-out-of-my-foreign-currency-account\",\"/content/dam/nab/content-fragments/tools-and-calculators/foreign-exchange-calculator/foreign-exchange-rates-tab/rates-tab-content/send-money-overseas\"]}}],\"name\":\"fxTab\",\"title\":\"Tab content\",\"type\":\"text/plain\",\"multiValue\":true,\"value\":[\"/content/dam/nab/content-fragments/tools-and-calculators/foreign-exchange-calculator/foreign-exchange-calculator-tab/foreign-exchange-calculator-tab\",\"/content/dam/nab/content-fragments/tools-and-calculators/foreign-exchange-calculator/foreign-exchange-rates-tab/foreign-exchange-rates-tab\"]},\"bookAnAppointmentLabel\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"bookAnAppointmentLabel\",\"title\":\"Book an appointment label\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Contact us</p>\\n\"},\"errorScreenDescription\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"errorScreenDescription\",\"title\":\"Error screen description\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>We couldn't load this page. Please try again or alternatively book a time to chat to a banker about our currency conversions</p>\\n\"},\"bookAnAppointmentUrl\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"bookAnAppointmentUrl\",\"title\":\"Book an appointment url\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"/content/nabrwd/en/contact-us\"},\"ntcDisclaimer\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"ntcDisclaimer\",\"title\":\"NTC disclaimer\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>The FX calculator is not available for NAB Traveller Card. This product is no longer for sale. Existing cardholders can access foreign currency rates via NAB Internet Banking to reload and unload your current NAB Traveller Card.</p>\\n\"},\"errorScreenTitle\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"errorScreenTitle\",\"title\":\"Error screen title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Something went wrong\"},\"countryFlagFolderLocation\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"countryFlagFolderLocation\",\"title\":\"Country flag folder location\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"/content/dam/nab/images/types/icons/flags\"}}}}"
+  },
+  {
+   "url": "https://1.c81358859121583b7adf2ace89cb39f44.com/scripts/prod/crossdomain.html",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html",
+   "robots": null
+  },
+  {
+   "url": "https://1.a79ab95c1589a13f8a4cab612bc71f9f7.com/scripts/prod/crossdomain.html",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html",
+   "robots": null
+  },
+  {
+   "url": "https://1.b406929acabac9b095f124c81bdfcf57f.com/scripts/prod/crossdomain.html",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html",
+   "robots": null
+  },
+  {
+   "url": "https://x.nab.com.au/content/nab-calculators-fx/latest/asset-manifest.json",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "DISALLOWED",
+   "bytes": 197,
+   "body": "{\n  \"src/index.ts\": \"static/js/main.Ccx_NaPC.js\",\n  \"main.js\": \"static/js/main.Ccx_NaPC.js\",\n  \"mobile.js\": \"static/js/mobile.DLeP3KUP.js\",\n  \"development.js\": \"static/js/development.BAhYYMEY.js\"\n}"
+  },
+  {
+   "url": "https://ad.doubleclick.net/ccm/s/collect?auid=938289178.1797939277&gtm=45fe6ch0h2v9190674508za208zd9190674508xecxf1&fmt=8",
+   "status": 204,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "",
+   "robots": "DISALLOWED",
+   "post_data": ""
+  },
+  {
+   "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=1&auid=938289178.1797939277&dt=Foreign%20Exchange%20Rates%20%7C%20Currency%20Converter%20-%20NAB&tid=DC-3347639&en=page_view&dl=https%3A%2F%2Fwww.nab.com.au%2Fpersonal%2Finternational-banking%2Fforeign-exchange-rates&scrsrc=www.googletagmanager.com&rnd=866313703.1797939277&navt=n&npa=0&gtm=45fe6ch0h2v9190674508za208zd9190674508xecxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115616986~115938465~115938469~120213116~120385423~123322203~125040403~125040411&t",
+   "status": 200,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "",
+   "robots": "DISALLOWED",
+   "post_data": ""
+  },
+  {
+   "url": "https://events.launchdarkly.com/events/bulk/599a6e8eed01b30b18e1921d",
+   "status": 202,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 0,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://events.launchdarkly.com/events/diagnostic/599a6e8eed01b30b18e1921d",
+   "status": 202,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 0,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://events.launchdarkly.com/events/bulk/599a6e8eed01b30b18e1921d",
+   "status": 202,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 0,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://collect.nab.com.au/nab/main/2/i.gif",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "image/gif",
+   "robots": "allowed",
+   "post_data": "------WebKitFormBoundaryALV0t9Kykxw4OEdF\r\nContent-Disposition: form-data; name=\"data\"\r\n\r\n{\"loader.cfg\":{\"5\":{\"load\":1,\"send\":1,\"v\":202611170445,\"wait\":1,\"tid\":20064,\"executed\":1},\"8\":{\"load\":1,\"send\":1,\"v\":202305090101,\"wait\":1,\"tid\":20099,\"executed\":1}},\"data\":{\"dl_page.pageInfo.pageName\":\"nab:personal:international-banking:foreign-exchange-rates\",\"dl_page.pageInfo.site\":\"nab\",\"dl_page.pageInfo.siteSection\":\"personal\",\"dl_page.pageInfo.siteSubSection\":\"international-banking\",\"dl_page.pageInfo.server\":\"www.nab.com.au\",\"dl_page.pageInfo.referringURL\":\"\",\"dl_page.pageInfo.siteType\":\"responsive\",\"dl_page.pageInfo.sysEnv\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36 PacificRemittanceObservatory/0.3-browser-triage (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)\",\"dl_page.pageInfo.templateName\":\"/conf/nab/settings/wcm/templates/tools-and-calculators\",\"dl_page.pageInfo.customValues.formErrorTracking\":\"enabled\",\"dl_components.channel\":\"Website\",\"dl_components.banner.heading\":[\"Foreign exchange calculator and rates\"],\"dl_components.banner.internalPromo\":[\"\"],\"dl_components.banner.subText\":[\"Use our foreign exchange calculator to convert currencies using current exchange rates.\"],\"dl_components.bannerProcessed\":\"true\",\"cp.utag_main_v_id\":\"01a29d88187900001c4f495e6041000f8004c0f00089c\",\"cp.utag_main__sn\":\"1\",\"cp.utag_main__se\":\"1\",\"cp.utag_main__ss\":\"1\",\"cp.utag_main__st\":\"1797941071802\",\"cp.utag_main_ses_id\":\"1797939271802\",\"cp.utag_main__pn\":\"1\",\"cp.X-NAB-Geo\":\"OC\",\"cp.akacd_www_nab_com_au\":\"3975392066~rv=10~id=193437824e6c037c65b91722e88b606a\",\"cp.bm_sz\":\"EAE679F3E11E31A63D09B1F00770C1F1~YAAQRqgtFxiHTYOiAQAAHQiInQLkZ3b+nIeTDxb/u6xWNuIE/8Ri3MKsSmD9r0QQbk68PvL+Xj8XAVjCdiuDWHl3pqESz6MKcx1xXT4TeNb0QLnrUhB9sbNADn5Qys/Z9V4VBQjwhw0wsRG4gxGw6ppPtobx2u1l3Z7WFCPImFDo42vMYyJBER7zUaOZRikQKqq7P916jCZqJRdcQFQMoHgPTYPKSxHm2r695FZCQPylIE/f5H/qfbVe/rzEdqEwio0KTEjMPDUPy59QTb17bNfdSGse"
+  },
+  {
+   "url": "https://wup-776bd3ae.au.v2.we-stats.com/v3.1/qXoweq0NnkITm",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 1839,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://wup-776bd3ae.au.v2.we-stats.com/v3.1/y4NYDjGrzRn7Hco",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 690,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://wup-776bd3ae.au.v2.we-stats.com/v3.1/ILbYc41DX8Y",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 690,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://app.launchdarkly.com/sdk/evalx/599a6e8eed01b30b18e1921d/context?withReasons=true",
+   "status": 200,
+   "type": "fetch",
+   "method": "REPORT",
+   "content_type": "application/json",
+   "robots": "DISALLOWED",
+   "bytes": 5373,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]"
+  },
+  {
+   "url": "https://www.nab.com.au/jhdwiDu-b_Na/464Zm9o1dA/29/faE1SQJfb5bSrQ3p/UWM9Uw/bFNVdl8E/L0Y",
+   "status": 201,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 18,
+   "body": "{\"success\": true}\n",
+   "post_data": "{\"sensor_data\":\"2;0;4273201;3555895;4,33,0,0,3,27;XraoB<[,5&DfV/+haTFof*EGCo;4x)%=AVM`C:`>78l?vWT5H4*mo~IQP0eU;}.yn,-M=6W0k)<wkhvfokm?SO+ (g,XQapv.~>HIL&ksv%5WjqZq~QHM@FV8LK_QEzI$#&=W3mHTRDnRj~5KOa?GyFmFzgxji-UoTLipvaBUoY.85;@UVo_fF-DaG4@Bi.dzCY~-@.l3I0wzx94Kg,p{UJd2to2#Up~M}B78S<4[}hUZc7.HN 6(vZ5XC:MiLO:[2R5N]_MjH@/&4om@Ap*B|~}`_?C>mM.}X25BRpoJg}Iul@*Z?c6?!H~ N$=hPX7P!^xH3p+zc=e6 nH#(nV}~%,tV[m |2DkW:hJtY$)xxbww{&+j702L^78jR~F3aFku<OPPT>V(JS/qwsY8#[Q |wP(>(h2GZIV%AR#vBDKARBF7IT4^Qi7!oTPyCug(`FI/+|eROyi_#0A@8Zh[K#jH~[xd(>VH{FB[2{3?B*4$-v lq_p^.mf>A(4v|?0v;U!7xVJ{x6wBb/wQS09eKJNPU=[9:WrwmIU(8s>BMTjU yFG~L{T{?A(8-`D<fy*AKK+ag,tV*~g/eBG86:yo[/x7Vgt47>i9Bs{m*U_r%(|f*Dln;}/dcW#~TIJ~YOGxUH^Pqp6]-1q?9u/Vt^PaM.>%Lg>pgdorP@G(}Rr0%5[gkQ+8U/y#aABRR*t<,*V~+8 +J9q5E+=)zwSll]pgrHo4?(Oqp6Ia5G8[^G_n)0i5<L`XM`_fW/I[cV#o3#L:97cPE<ji2E4[jT]@v~4!GE`OICApTv{l`YV5ilZ-+Y5]<r}gw*J]Z$,K?}>GeW!GFxC!4f=y}VRwMB3{4[bQ%Ck$sUHj(o;C 6)voH$UYY)j(>d0hvNZr0-n8:Gp1V/RFPLN- @ao_tNA_ENg%Tb& lRo5br/+Td-}FE4X]S&YD:1{ULn;DP:BJJCY=Y#7BG2wtkA,j;]1sH}t#MY]!3iU~-(dex)~abvN:A;Nldy/$Ma6vT$<6c(LhP._cN$+jrPgG@(f{6$p6Z-F3~uA1J9Bf`Ch5qNHBKBO4-q_}?D@VbNwtJ<~o>{>e_Z)D*mnrvq,v|m[pJU>c{cA2~iSM#o$TcR|EBu,}>F[BWO4a(81a%oDA.uYJZGoD?B ^>-AN^`jw2ptAwv-[umSSJF8@{x:q~1_:.!HBYf88T;E&VYrWo]FY`]IZ::qCQaJ}xk45[u7Ju^ZI938~XlDP8Tae`N*! )lP^`v)dp8Jom!b<OjQ3)un6VNXYY6*2Q;w(,cu@O<ojz2u5s99<>^Px`DVUc9~I@W~){9|fIHW@ChSYaiPNr7PGs!>DI4*EtU!Pxb6EwbzDSzt[ P9-C;`uI^xs;.sAima{*b1r;xM~4ZGKtAB=OO~7n%GWfcU%R]Xu4pD!e@pXb,6=l6=C[P%Nv@i%Q:/dNUEn1~E@l^5m5]YjKx!uEt/R*P6AT_cA v.U gA9vg;,T -2xdfY,K&;0f3>nsz`HWf@oD:/n[@@i:?`S#19q(d0$A9Vw4J)]y2n?1y~WT=?sGXmfY[gJrMze?(@}.B/ 4O-mR@MHI |V3Z+fRt#[)wU>{e1s+?3ukN-hSQoy#snF%AAS3^|B#pRN5+)(]iVW?_wwvwrz0=:&v~kZTzT(sa)4zue2Lj|,G[`BNANd&vrcg#OX^!>/rfHP6:pZ#dVM/^X?NJan(~:$*U&/;r0 ]_OZK@-~V.!<yB-tu}El-6J>F-cToTm[NNBiHMCPh7PeD os-6ji>7A9&<w$6uSH4E8JJkOAuTa%[BK@isL^(:b[UC+;U7trAkPuCB3N1bv,|XqlC]&>i%WDab1KjV2:1OQq{D3+rZwCC{)-iy[kS#3EO83Sxb?aot 9O~qxk]x2le$}UFl:[$YurUNKMB(^=o>MHw+6(mC%YSz{j*bC{Az&H`3bI7~=L:,bw6>[PkrWHJW&["
+  },
+  {
+   "url": "https://log-776bd3ae.au.v2.we-stats.com/api/v1/sendLogs",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json; charset=utf-8",
+   "robots": "allowed",
+   "bytes": 20,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://wup-776bd3ae.au.v2.we-stats.com/v3.1/0CAMu7V5MqXgNwp",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 690,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://x.nab.com.au/content/nab-calculators-fx/latest/config.json",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "DISALLOWED",
+   "bytes": 247,
+   "body": "{\n  \"NABX_NAB_CALCULATORS_FX_FRONTEND_CLIENT_GATEWAY_URI\": \"https://customer.api.nab.com.au/\",\n  \"NABX_NAB_CALCULATORS_FX_FRONTEND_BUILD_ENVIRONMENT\": \"prod\",\n  \"NABX_NAB_CALCULATORS_FX_FRONTEND_GRAPHQL_URI\": \"v1/content/nab-calculators-fx-bff\"\n}\n"
+  },
+  {
+   "url": "https://x.nab.com.au/static-shared/theme/v1/nab/index.json",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "DISALLOWED",
+   "bytes": 5573,
+   "body": "{\"cdnPath\":\"https://x.nab.com.au/static-shared/nab/fonts/v2\",\"spaces\":{\"xs\":\"0.5rem\",\"sm\":\"1rem\",\"md\":\"1.5rem\",\"lg\":\"2rem\",\"xl\":\"2.5rem\",\"2xl\":\"3rem\"},\"font\":{\"weight\":{\"light\":300,\"regular\":400,\"medium\":500,\"semibold\":600,\"bold\":700},\"size\":{\"sm\":\"0.875rem\",\"md\":\"1rem\",\"lg\":\"1.125rem\",\"xl\":\"1.25rem\",\"2xl\":\"1.5rem\",\"3xl\":\"2rem\",\"4xl\":\"2.5rem\",\"5xl\":\"3rem\",\"6xl\":\"4rem\",\"mobile\":{\"2xl\":\"1.375rem\",\"3xl\":\"1.625rem\",\"4xl\":\"2rem\"},\"7xl\":\"6rem\"},\"lineHeight\":{\"sm\":\"1.25rem\",\"md\":\"1.375rem\",\"lg\":\"1.875rem\",\"xl\":\"2.125rem\",\"2xl\":\"2.5rem\",\"mobile\":{\"lg\":\"1.875rem\",\"xl\":\"2.125rem\",\"2xl\":\"2.5rem\"}},\"family\":{\"heading\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"impact\":\"'NABImpact', 'SourceSansPro', Helvetica, Arial, sans-serif\",\"sourcesans\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"accent\":\"'NABScript', Helvetica, Arial, sans-serif\",\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"},\"fontFace\":{\"impact\":\"@font-face {\\nfont-family: 'NABImpact';\\nfont-weight: normal;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/NABImpact.woff2) format('woff2');\\n\\n}\",\"accent\":\"@font-face {\\nfont-family: 'NABScript';\\nfont-weight: 500;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/NABScript.woff2) format('woff2');\\n\\n}\",\"sourcesans\":\"@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 300;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Light.woff2) format('woff2');\\n\\n}\\n@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 400;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Regular.woff2) format('woff2');\\n\\n}\\n@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 600;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Semibold.woff2) format('woff2');\\n\\n}\\n@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 700;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Bold.woff2) format('woff2');\\n\\n}\"}},\"colors\":{\"primary\":{\"50\":\"#ffdbdb\",\"100\":\"#ffc2c2\",\"200\":\"#ff8f8f\",\"300\":\"#ff5c5c\",\"400\":\"#ff2929\",\"500\":\"#f50000\",\"600\":\"#c20000\",\"700\":\"#8f0000\",\"800\":\"#750000\",\"900\":\"#5c0000\"},\"secondary\":{\"50\":\"#f5f5f5\",\"100\":\"#e6e6e6\",\"200\":\"#cccccc\",\"300\":\"#b3b3b3\",\"400\":\"#999999\",\"500\":\"#808080\",\"600\":\"#000000\",\"700\":\"#1a1a1a\",\"800\":\"#333333\",\"900\":\"#4d4d4d\"},\"tertiary\":{\"50\":\"#f5f5f5\",\"100\":\"#e6e6e6\",\"200\":\"#cccccc\",\"300\":\"#b3b3b3\",\"400\":\"#999999\",\"500\":\"#808080\",\"600\":\"#ffffff\",\"700\":\"#b3b3b3\",\"800\":\"#cccccc\",\"900\":\"#e6e6e6\"},\"quaternary\":{\"50\":\"#1e5aa3\",\"100\":\"#1e5aa3\",\"200\":\"#1e5aa3\",\"300\":\"#1e5aa3\",\"400\":\"#1e5aa3\",\"500\":\"#1e5aa3\",\"600\":\"#1e5aa3\",\"700\":\"#1e5aa3\",\"800\":\"#1e5aa3\",\"900\":\"#1e5aa3\"},\"white\":\"#ffffff\",\"black\":\"#000000\",\"dark\":{\"50\":\"#27272a\",\"100\":\"#27272a\",\"200\":\"#27272a\",\"300\":\"#27272a\",\"400\":\"#27272a\",\"500\":\"#27272a\",\"600\":\"#27272a\",\"700\":\"#27272a\",\"800\":\"#27272a\",\"900\":\"#27272a\"},\"info\":{\"50\":\"#dde5e9\",\"100\":\"#becdd5\",\"200\":\"#9fb6c1\",\"300\":\"#809eac\",\"400\":\"#638697\",\"500\":\"#4e6b78\",\"600\":\"#3a4f59\",\"700\":\"#26343b\",\"800\":\"#1c262b\",\"900\":\"#12191c\"},\"success\":{\"50\":\"#ecf9ee\",\"100\":\"#c6eccc\",\"200\":\"#9fdfab\",\"300\":\"#79d389\",\"400\":\"#53c667\",\"500\":\"#39ac4e\",\"600\":\"#2c853c\",\"700\":\"#1f5f2b\",\"800\":\"#194c22\",\"900\":\"#0d2611\"},\"error\":{\"50\":\"#ffdbdb\",\"100\":\"#ffc2c2\",\"200\":\"#ff8f8f\",\"300\":\"#ff5c5c\",\"400\":\"#ff2929\",\"500\":\"#f50000\",\"600\":\"#c20000\",\"700\":\"#8f0000\",\"800\":\"#750000\",\"900\":\"#5c0000\"},\"danger\":{\"50\":\"#ffdbdb\",\"100\":\"#ffc2c2\",\"200\":\"#ff8f8f\",\"300\":\"#ff5c5c\",\"400\":\"#ff2929\",\"500\":\"#f50000\",\"600\":\"#c20000\",\"700\":\"#8f0000\",\"800\":\"#750000\",\"900\":\"#5c0000\"},\"warning\":{\"50\":\"#fef9f5\",\"100\":\"#fde9dd\",\"200\":\"#fcdac5\",\"300\":\"#f9ba95\",\"400\":\"#f69b65\",\"500\":\"#f37c35\",\"600\":\"#e9600e\",\"700\":\"#b74b0b\",\"800\":\"#873808\",\"900\":\"#572405\"},\"muted\":{\"50\":\"#f5f5f5\",\"100\":\"#e6e6e6\",\"200\":\"#cccccc\",\"300\":\"#b3b3b3\",\"400\":\"#999999\",\"500\":\"#808080\",\"600\":\"#666666\",\"700\":\"#4d4d4d\",\"800\":\"#333333\",\"900\":\"#1a1a1a\"},\"darktext\":{\"50\":\"#000000\",\"100\":\"#000000\",\"200\":\"#000000\",\"300\":\"#000000\",\"400\":\"#000000\",\"500\":\"#000000\",\"600\":\"#000000\",\"700\":\"#000000\",\"800\":\"#000000\",\"900\":\"#000000\"},\"lighttext\":{\"50\":\"#ffffff\",\"100\":\"#ffffff\",\"200\":\"#ffffff\",\"300\":\"#ffffff\",\"400\":\"#ffffff\",\"500\":\"#ffffff\",\"600\":\"#ffffff\",\"700\":\"#ffffff\",\"800\":\"#ffffff\",\"900\":\"#ffffff\"}},\"metadata\":{\"accessibility\":{\"logo\":{\"primary\":\"NAB logo\",\"brandmark\":\"NAB logo\"}}},\"components\":{\"h1\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"},\"weight\":{\"primary\":300,\"secondary\":400}}},\"h2\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"h3\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"h4\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"h5\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"caption\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"paragraph\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}}}}"
+  },
+  {
+   "url": "https://x.nab.com.au/static-shared/theme/v1/nab/index.json",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "DISALLOWED",
+   "bytes": 5573,
+   "body": "{\"cdnPath\":\"https://x.nab.com.au/static-shared/nab/fonts/v2\",\"spaces\":{\"xs\":\"0.5rem\",\"sm\":\"1rem\",\"md\":\"1.5rem\",\"lg\":\"2rem\",\"xl\":\"2.5rem\",\"2xl\":\"3rem\"},\"font\":{\"weight\":{\"light\":300,\"regular\":400,\"medium\":500,\"semibold\":600,\"bold\":700},\"size\":{\"sm\":\"0.875rem\",\"md\":\"1rem\",\"lg\":\"1.125rem\",\"xl\":\"1.25rem\",\"2xl\":\"1.5rem\",\"3xl\":\"2rem\",\"4xl\":\"2.5rem\",\"5xl\":\"3rem\",\"6xl\":\"4rem\",\"mobile\":{\"2xl\":\"1.375rem\",\"3xl\":\"1.625rem\",\"4xl\":\"2rem\"},\"7xl\":\"6rem\"},\"lineHeight\":{\"sm\":\"1.25rem\",\"md\":\"1.375rem\",\"lg\":\"1.875rem\",\"xl\":\"2.125rem\",\"2xl\":\"2.5rem\",\"mobile\":{\"lg\":\"1.875rem\",\"xl\":\"2.125rem\",\"2xl\":\"2.5rem\"}},\"family\":{\"heading\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"impact\":\"'NABImpact', 'SourceSansPro', Helvetica, Arial, sans-serif\",\"sourcesans\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"accent\":\"'NABScript', Helvetica, Arial, sans-serif\",\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"},\"fontFace\":{\"impact\":\"@font-face {\\nfont-family: 'NABImpact';\\nfont-weight: normal;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/NABImpact.woff2) format('woff2');\\n\\n}\",\"accent\":\"@font-face {\\nfont-family: 'NABScript';\\nfont-weight: 500;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/NABScript.woff2) format('woff2');\\n\\n}\",\"sourcesans\":\"@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 300;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Light.woff2) format('woff2');\\n\\n}\\n@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 400;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Regular.woff2) format('woff2');\\n\\n}\\n@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 600;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Semibold.woff2) format('woff2');\\n\\n}\\n@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 700;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Bold.woff2) format('woff2');\\n\\n}\"}},\"colors\":{\"primary\":{\"50\":\"#ffdbdb\",\"100\":\"#ffc2c2\",\"200\":\"#ff8f8f\",\"300\":\"#ff5c5c\",\"400\":\"#ff2929\",\"500\":\"#f50000\",\"600\":\"#c20000\",\"700\":\"#8f0000\",\"800\":\"#750000\",\"900\":\"#5c0000\"},\"secondary\":{\"50\":\"#f5f5f5\",\"100\":\"#e6e6e6\",\"200\":\"#cccccc\",\"300\":\"#b3b3b3\",\"400\":\"#999999\",\"500\":\"#808080\",\"600\":\"#000000\",\"700\":\"#1a1a1a\",\"800\":\"#333333\",\"900\":\"#4d4d4d\"},\"tertiary\":{\"50\":\"#f5f5f5\",\"100\":\"#e6e6e6\",\"200\":\"#cccccc\",\"300\":\"#b3b3b3\",\"400\":\"#999999\",\"500\":\"#808080\",\"600\":\"#ffffff\",\"700\":\"#b3b3b3\",\"800\":\"#cccccc\",\"900\":\"#e6e6e6\"},\"quaternary\":{\"50\":\"#1e5aa3\",\"100\":\"#1e5aa3\",\"200\":\"#1e5aa3\",\"300\":\"#1e5aa3\",\"400\":\"#1e5aa3\",\"500\":\"#1e5aa3\",\"600\":\"#1e5aa3\",\"700\":\"#1e5aa3\",\"800\":\"#1e5aa3\",\"900\":\"#1e5aa3\"},\"white\":\"#ffffff\",\"black\":\"#000000\",\"dark\":{\"50\":\"#27272a\",\"100\":\"#27272a\",\"200\":\"#27272a\",\"300\":\"#27272a\",\"400\":\"#27272a\",\"500\":\"#27272a\",\"600\":\"#27272a\",\"700\":\"#27272a\",\"800\":\"#27272a\",\"900\":\"#27272a\"},\"info\":{\"50\":\"#dde5e9\",\"100\":\"#becdd5\",\"200\":\"#9fb6c1\",\"300\":\"#809eac\",\"400\":\"#638697\",\"500\":\"#4e6b78\",\"600\":\"#3a4f59\",\"700\":\"#26343b\",\"800\":\"#1c262b\",\"900\":\"#12191c\"},\"success\":{\"50\":\"#ecf9ee\",\"100\":\"#c6eccc\",\"200\":\"#9fdfab\",\"300\":\"#79d389\",\"400\":\"#53c667\",\"500\":\"#39ac4e\",\"600\":\"#2c853c\",\"700\":\"#1f5f2b\",\"800\":\"#194c22\",\"900\":\"#0d2611\"},\"error\":{\"50\":\"#ffdbdb\",\"100\":\"#ffc2c2\",\"200\":\"#ff8f8f\",\"300\":\"#ff5c5c\",\"400\":\"#ff2929\",\"500\":\"#f50000\",\"600\":\"#c20000\",\"700\":\"#8f0000\",\"800\":\"#750000\",\"900\":\"#5c0000\"},\"danger\":{\"50\":\"#ffdbdb\",\"100\":\"#ffc2c2\",\"200\":\"#ff8f8f\",\"300\":\"#ff5c5c\",\"400\":\"#ff2929\",\"500\":\"#f50000\",\"600\":\"#c20000\",\"700\":\"#8f0000\",\"800\":\"#750000\",\"900\":\"#5c0000\"},\"warning\":{\"50\":\"#fef9f5\",\"100\":\"#fde9dd\",\"200\":\"#fcdac5\",\"300\":\"#f9ba95\",\"400\":\"#f69b65\",\"500\":\"#f37c35\",\"600\":\"#e9600e\",\"700\":\"#b74b0b\",\"800\":\"#873808\",\"900\":\"#572405\"},\"muted\":{\"50\":\"#f5f5f5\",\"100\":\"#e6e6e6\",\"200\":\"#cccccc\",\"300\":\"#b3b3b3\",\"400\":\"#999999\",\"500\":\"#808080\",\"600\":\"#666666\",\"700\":\"#4d4d4d\",\"800\":\"#333333\",\"900\":\"#1a1a1a\"},\"darktext\":{\"50\":\"#000000\",\"100\":\"#000000\",\"200\":\"#000000\",\"300\":\"#000000\",\"400\":\"#000000\",\"500\":\"#000000\",\"600\":\"#000000\",\"700\":\"#000000\",\"800\":\"#000000\",\"900\":\"#000000\"},\"lighttext\":{\"50\":\"#ffffff\",\"100\":\"#ffffff\",\"200\":\"#ffffff\",\"300\":\"#ffffff\",\"400\":\"#ffffff\",\"500\":\"#ffffff\",\"600\":\"#ffffff\",\"700\":\"#ffffff\",\"800\":\"#ffffff\",\"900\":\"#ffffff\"}},\"metadata\":{\"accessibility\":{\"logo\":{\"primary\":\"NAB logo\",\"brandmark\":\"NAB logo\"}}},\"components\":{\"h1\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"},\"weight\":{\"primary\":300,\"secondary\":400}}},\"h2\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"h3\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"h4\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"h5\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"caption\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"paragraph\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}}}}"
+  },
+  {
+   "url": "https://x.nab.com.au/static-shared/theme/v1/nab/index.json",
+   "status": 200,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "DISALLOWED",
+   "bytes": 5573,
+   "body": "{\"cdnPath\":\"https://x.nab.com.au/static-shared/nab/fonts/v2\",\"spaces\":{\"xs\":\"0.5rem\",\"sm\":\"1rem\",\"md\":\"1.5rem\",\"lg\":\"2rem\",\"xl\":\"2.5rem\",\"2xl\":\"3rem\"},\"font\":{\"weight\":{\"light\":300,\"regular\":400,\"medium\":500,\"semibold\":600,\"bold\":700},\"size\":{\"sm\":\"0.875rem\",\"md\":\"1rem\",\"lg\":\"1.125rem\",\"xl\":\"1.25rem\",\"2xl\":\"1.5rem\",\"3xl\":\"2rem\",\"4xl\":\"2.5rem\",\"5xl\":\"3rem\",\"6xl\":\"4rem\",\"mobile\":{\"2xl\":\"1.375rem\",\"3xl\":\"1.625rem\",\"4xl\":\"2rem\"},\"7xl\":\"6rem\"},\"lineHeight\":{\"sm\":\"1.25rem\",\"md\":\"1.375rem\",\"lg\":\"1.875rem\",\"xl\":\"2.125rem\",\"2xl\":\"2.5rem\",\"mobile\":{\"lg\":\"1.875rem\",\"xl\":\"2.125rem\",\"2xl\":\"2.5rem\"}},\"family\":{\"heading\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"impact\":\"'NABImpact', 'SourceSansPro', Helvetica, Arial, sans-serif\",\"sourcesans\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"accent\":\"'NABScript', Helvetica, Arial, sans-serif\",\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"},\"fontFace\":{\"impact\":\"@font-face {\\nfont-family: 'NABImpact';\\nfont-weight: normal;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/NABImpact.woff2) format('woff2');\\n\\n}\",\"accent\":\"@font-face {\\nfont-family: 'NABScript';\\nfont-weight: 500;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/NABScript.woff2) format('woff2');\\n\\n}\",\"sourcesans\":\"@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 300;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Light.woff2) format('woff2');\\n\\n}\\n@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 400;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Regular.woff2) format('woff2');\\n\\n}\\n@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 600;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Semibold.woff2) format('woff2');\\n\\n}\\n@font-face {\\nfont-family: 'SourceSansPro';\\nfont-weight: 700;\\nfont-style: normal;\\nfont-display: auto;\\nsrc: url(https://x.nab.com.au/static-shared/nab/fonts/v2/SourceSans-Bold.woff2) format('woff2');\\n\\n}\"}},\"colors\":{\"primary\":{\"50\":\"#ffdbdb\",\"100\":\"#ffc2c2\",\"200\":\"#ff8f8f\",\"300\":\"#ff5c5c\",\"400\":\"#ff2929\",\"500\":\"#f50000\",\"600\":\"#c20000\",\"700\":\"#8f0000\",\"800\":\"#750000\",\"900\":\"#5c0000\"},\"secondary\":{\"50\":\"#f5f5f5\",\"100\":\"#e6e6e6\",\"200\":\"#cccccc\",\"300\":\"#b3b3b3\",\"400\":\"#999999\",\"500\":\"#808080\",\"600\":\"#000000\",\"700\":\"#1a1a1a\",\"800\":\"#333333\",\"900\":\"#4d4d4d\"},\"tertiary\":{\"50\":\"#f5f5f5\",\"100\":\"#e6e6e6\",\"200\":\"#cccccc\",\"300\":\"#b3b3b3\",\"400\":\"#999999\",\"500\":\"#808080\",\"600\":\"#ffffff\",\"700\":\"#b3b3b3\",\"800\":\"#cccccc\",\"900\":\"#e6e6e6\"},\"quaternary\":{\"50\":\"#1e5aa3\",\"100\":\"#1e5aa3\",\"200\":\"#1e5aa3\",\"300\":\"#1e5aa3\",\"400\":\"#1e5aa3\",\"500\":\"#1e5aa3\",\"600\":\"#1e5aa3\",\"700\":\"#1e5aa3\",\"800\":\"#1e5aa3\",\"900\":\"#1e5aa3\"},\"white\":\"#ffffff\",\"black\":\"#000000\",\"dark\":{\"50\":\"#27272a\",\"100\":\"#27272a\",\"200\":\"#27272a\",\"300\":\"#27272a\",\"400\":\"#27272a\",\"500\":\"#27272a\",\"600\":\"#27272a\",\"700\":\"#27272a\",\"800\":\"#27272a\",\"900\":\"#27272a\"},\"info\":{\"50\":\"#dde5e9\",\"100\":\"#becdd5\",\"200\":\"#9fb6c1\",\"300\":\"#809eac\",\"400\":\"#638697\",\"500\":\"#4e6b78\",\"600\":\"#3a4f59\",\"700\":\"#26343b\",\"800\":\"#1c262b\",\"900\":\"#12191c\"},\"success\":{\"50\":\"#ecf9ee\",\"100\":\"#c6eccc\",\"200\":\"#9fdfab\",\"300\":\"#79d389\",\"400\":\"#53c667\",\"500\":\"#39ac4e\",\"600\":\"#2c853c\",\"700\":\"#1f5f2b\",\"800\":\"#194c22\",\"900\":\"#0d2611\"},\"error\":{\"50\":\"#ffdbdb\",\"100\":\"#ffc2c2\",\"200\":\"#ff8f8f\",\"300\":\"#ff5c5c\",\"400\":\"#ff2929\",\"500\":\"#f50000\",\"600\":\"#c20000\",\"700\":\"#8f0000\",\"800\":\"#750000\",\"900\":\"#5c0000\"},\"danger\":{\"50\":\"#ffdbdb\",\"100\":\"#ffc2c2\",\"200\":\"#ff8f8f\",\"300\":\"#ff5c5c\",\"400\":\"#ff2929\",\"500\":\"#f50000\",\"600\":\"#c20000\",\"700\":\"#8f0000\",\"800\":\"#750000\",\"900\":\"#5c0000\"},\"warning\":{\"50\":\"#fef9f5\",\"100\":\"#fde9dd\",\"200\":\"#fcdac5\",\"300\":\"#f9ba95\",\"400\":\"#f69b65\",\"500\":\"#f37c35\",\"600\":\"#e9600e\",\"700\":\"#b74b0b\",\"800\":\"#873808\",\"900\":\"#572405\"},\"muted\":{\"50\":\"#f5f5f5\",\"100\":\"#e6e6e6\",\"200\":\"#cccccc\",\"300\":\"#b3b3b3\",\"400\":\"#999999\",\"500\":\"#808080\",\"600\":\"#666666\",\"700\":\"#4d4d4d\",\"800\":\"#333333\",\"900\":\"#1a1a1a\"},\"darktext\":{\"50\":\"#000000\",\"100\":\"#000000\",\"200\":\"#000000\",\"300\":\"#000000\",\"400\":\"#000000\",\"500\":\"#000000\",\"600\":\"#000000\",\"700\":\"#000000\",\"800\":\"#000000\",\"900\":\"#000000\"},\"lighttext\":{\"50\":\"#ffffff\",\"100\":\"#ffffff\",\"200\":\"#ffffff\",\"300\":\"#ffffff\",\"400\":\"#ffffff\",\"500\":\"#ffffff\",\"600\":\"#ffffff\",\"700\":\"#ffffff\",\"800\":\"#ffffff\",\"900\":\"#ffffff\"}},\"metadata\":{\"accessibility\":{\"logo\":{\"primary\":\"NAB logo\",\"brandmark\":\"NAB logo\"}}},\"components\":{\"h1\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"},\"weight\":{\"primary\":300,\"secondary\":400}}},\"h2\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"h3\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"h4\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"h5\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"caption\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}},\"paragraph\":{\"font\":{\"family\":{\"primary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\",\"secondary\":\"'SourceSansPro', Helvetica, Arial, sans-serif\"}}}}}"
+  },
+  {
+   "url": "https://www.nab.com.au/dcapi/cf/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---send-money-overseas---indicative-rates.json",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 537,
+   "body": "{\"properties\":{\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Indicative NAB FX rates displayed are NAB's standard FX rates for sending International Money Transfers (IMTs). NAB's FX rates include a margin. Please log into NAB Internet Banking or NAB Connect for customer specific FX rates.</p>\\n\"}}}}"
+  },
+  {
+   "url": "https://www.nab.com.au/dcapi/cf/nab/content-fragments/disclaimer/foreign-exchange-calculator/foreign-exchange-calculator---send-money-overseas---indicative-rates.json",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 537,
+   "body": "{\"properties\":{\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Indicative NAB FX rates displayed are NAB's standard FX rates for sending International Money Transfers (IMTs). NAB's FX rates include a margin. Please log into NAB Internet Banking or NAB Connect for customer specific FX rates.</p>\\n\"}}}}"
+  },
+  {
+   "url": "https://www.nab.com.au/dcapi/cf/nab/content-fragments/disclaimer/foreign-exchange-calculator/personal-and-business-banking-fees-and-charges.json",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 755,
+   "body": "{\"properties\":{\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Please refer to our&nbsp;<a href=\\\"/content/nabrwd/en/important-information/personal/fees-charges.html#s5p1\\\" target=\\\"_self\\\" rel=\\\"noopener noreferrer\\\">Personal banking fees and charges</a>&nbsp;and/or&nbsp;<a href=\\\"/content/nabrwd/en/important-information/business/banking-fees-charges.html#5-international-payments\\\">Business banking fees and charges</a>&nbsp;for more information. Transfers initiated in a branch may incur additional fees.</p>\\n\"}}}}"
+  },
+  {
+   "url": "https://www.nab.com.au/dcapi/cf/nab/content-fragments/disclaimer/foreign-exchange-calculator/personal-and-business-banking-fees-and-charges.json",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 755,
+   "body": "{\"properties\":{\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Please refer to our&nbsp;<a href=\\\"/content/nabrwd/en/important-information/personal/fees-charges.html#s5p1\\\" target=\\\"_self\\\" rel=\\\"noopener noreferrer\\\">Personal banking fees and charges</a>&nbsp;and/or&nbsp;<a href=\\\"/content/nabrwd/en/important-information/business/banking-fees-charges.html#5-international-payments\\\">Business banking fees and charges</a>&nbsp;for more information. Transfers initiated in a branch may incur additional fees.</p>\\n\"}}}}"
+  },
+  {
+   "url": "https://www.nab.com.au/dcapi/cf/nab/content-fragments/disclaimer/foreign-exchange-calculator/correspondent-banking-fees.json",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 470,
+   "body": "{\"properties\":{\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Correspondent banking fees may apply for payments made via a NAB branch or when using NAB Connect. Please refer to our fee and charges below for more information</p>\\n\"}}}}"
+  },
+  {
+   "url": "https://www.nab.com.au/dcapi/cf/nab/content-fragments/disclaimer/foreign-exchange-calculator/correspondent-banking-fees.json",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 470,
+   "body": "{\"properties\":{\"elements\":{\"title\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"title\",\"title\":\"Title\",\"type\":\"text/plain\",\"multiValue\":false,\"value\":\"Important information\"},\"body\":{\"variations\":{},\"dataType\":\"string\",\"name\":\"body\",\"title\":\"Body\",\"type\":\"text/html\",\"multiValue\":false,\"value\":\"<p>Correspondent banking fees may apply for payments made via a NAB branch or when using NAB Connect. Please refer to our fee and charges below for more information</p>\\n\"}}}}"
+  },
+  {
+   "url": "https://wup-776bd3ae.au.v2.we-stats.com/v3.1/m3KX9tKqUHarPx",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 690,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://insight.adsrvr.org/track/up?adv=7uxlgqc&ref=https%3A%2F%2Fwww.nab.com.au%2Fpersonal%2Finternational-banking%2Fforeign-exchange-rates&upid=r2pjj86&upv=1.1.0",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html",
+   "robots": null
+  },
+  {
+   "url": "https://cm.g.doubleclick.net/pixel?google_nid=TheTradeDesk&google_cm&google_sc&google_hm=NzY2Y2M2MGItZDMxYi00MTA2LThmY2ItZGE5ZTlmYmEyOThh&gdpr=0&gdpr_consent=&ttd_tdid=766cc60b-d31b-4106-8fcb-da9e9fba298a",
+   "status": 302,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html; charset=utf-8",
+   "robots": null
+  },
+  {
+   "url": "https://ib.adnxs.com/getuid?https%3a%2f%2fmatch.adsrvr.org%2ftrack%2fcmf%2fappnexus%3fttd%3d1%26anid%3d%24UID&ttd_tdid=766cc60b-d31b-4106-8fcb-da9e9fba298a",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "image/gif",
+   "robots": null
+  },
+  {
+   "url": "https://match.adsrvr.org/track/cmf/google?g_uuid=&gdpr=0&gdpr_consent=&ttd_tdid=766cc60b-d31b-4106-8fcb-da9e9fba298a&google_gid=CAESEGQnjuAHuoFNv458UEuHplE&google_cver=1",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "image/gif",
+   "robots": null
+  },
+  {
+   "url": "https://pixel.rubiconproject.com/tap.php?v=8981&nid=2307&put=766cc60b-d31b-4106-8fcb-da9e9fba298a&gdpr=0&gdpr_consent=&expires=30&next=https%3A%2F%2Fmatch.adsrvr.org%2Ftrack%2Fcmf%2Frubicon",
+   "status": 302,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html",
+   "robots": null
+  },
+  {
+   "url": "https://match.adsrvr.org/track/cmf/rubicon?gdpr=0",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "image/gif",
+   "robots": null
+  },
+  {
+   "url": "https://log-776bd3ae.au.v2.we-stats.com/api/v1/sendLogs",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json; charset=utf-8",
+   "robots": "allowed",
+   "bytes": 20,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://k-us1.az.contentsquare.net/v2/recording?rt=5&rst=1797939288580&let=1797939288583&v=15.111.0&pid=51360&pn=1&sn=1&uu=40a163dc-bc48-a5a9-c40f-7ec0e70b8d18&ri=1&ct=2",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "",
+   "robots": "allowed",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://wup-776bd3ae.au.v2.we-stats.com/v3.1/BLtXuNuo6BbQceTm1hv",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 690,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://syd-col.eum-appdynamics.com/eumcollector/beacons/browser/v1/SY-AAB-AYC/adrum",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "text/html",
+   "robots": "allowed",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://wup-776bd3ae.au.v2.we-stats.com/v3.1/v74TZljXxIVmSGZ178w",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 690,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  }
+ ],
+ "browser": "chromium 161.0.8219.4",
+ "playwright": "1.66.1",
+ "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36 PacificRemittanceObservatory/0.3-browser-triage (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)",
+ "main_status": 200,
+ "final_url": "https://www.nab.com.au/personal/international-banking/foreign-exchange-rates",
+ "consent": "no banner button seen",
+ "result": "page read",
+ "seconds": 32.8,
+ "html_bytes": 530962,
+ "title": "Foreign Exchange Rates | Currency Converter - NAB",
+ "text_excerpt": "Foreign Exchange Rates | Currency Converter - NAB\n\nSkip to login\nSkip to main content\nPersonal\n \nBusiness\n \nCorporate\n \nAbout us\n \nHelp and support\nInternet Banking\nLogin\nPersonal  International  \nForeign exchange calculator and rates\nForeign exchange calculator and rates\n\nUse our foreign exchange calculator to convert currencies using current exchange rates.\n\nManage FX with specialised accounts\n\nWe offer a range of specialised accounts to meet your FX needs, including industry specific business transaction accounts and multi-currency FX accounts.\n\nCompare accounts\nView all specialised accounts\nRelated products and services\n\nDiscover why NAB is one of Australia's leading international payments and transfer specialists.\n\nMake international payments with NAB Internet Banking and NAB App\nApply for a NAB Foreign Currency Account\nDiscover NAB International and FX for Business\nBanking for new arrivals in Australia\n Top\nQuick links\nSecurity and fraud\nContact us\nFinancial assistance\nFeedback and complaints\nFind a branch\nInterpreter services\nAbout us\nAbout NAB\nShareholder Centre\nCareers at NAB\n, opens in new window\nAccessibility\nSustainability\nNews\nCorporate governance\nPolicies and terms\nPrivacy policy\nWebsite disclaimer\nImportant information\nModern slavery statement\nFinancial Services Guide\nBanking Code of Practice\nSitemap\nConnect with us\nLinkedIn\n, opens in new window\nFacebook\n, opens in new window\nInstagram\n, opens in new window\nYouTube\n, opens in new window\nX\n, opens in new window\nTikTok\n, opens in new window\n\nNAB acknowledges the Traditional Owners of the land as Australia\u2019s First Peoples and recognises their continuing connection to lands, water and country. We pay our respects to Elders past and present.\n\nAny advice on our website has been prepared without considering your objectives, financial situation or needs. Before acting on any advice, consider whether it is appropriate for your circumstances and view the Product Disclosure Statement or Terms and Conditions available online or by contacting us. Credit applications are subject to credit assessment criteria. Interest rates, fees and charges are subject to change. Target Market Determinations for our products are available at\u00a0nab.com.au/TMD. Products issued by NAB unless stated otherwise.\n\n\u00a9\u00a0National Australia Bank Limited ABN\u00a012 004 044 937\u00a0AFSL and Australian Credit Licence 230686"
+}

@@ -1,0 +1,187 @@
+{
+ "provider": "Rocket Remit",
+ "slug": "rocket-remit",
+ "url": "https://www.rocketremit.com/send_money_to_pacific_islands_australia/",
+ "started_utc": "2026-12-22T11:35:44+00:00",
+ "robots_page": "allowed",
+ "actions": [],
+ "steps": [],
+ "responses": [
+  {
+   "url": "https://www.rocketremit.com/send_money_to_pacific_islands_australia/",
+   "status": 200,
+   "type": "document",
+   "method": "GET",
+   "content_type": "text/html; charset=utf-8",
+   "robots": null
+  },
+  {
+   "url": "https://ad.doubleclick.net/ccm/s/collect?auid=225301638.1797939349&gtm=45He6cg1v77091891za200zd77091891xeaxf1&fmt=8",
+   "status": 204,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "",
+   "robots": "DISALLOWED",
+   "post_data": ""
+  },
+  {
+   "url": "https://www.google.com/ccm/collect?rcb=10&frm=0&apvc=1&ae=g&auid=225301638.1797939349&dt=Send%20money%20to%20Pacific%20Islands&en=page_view&dl=https%3A%2F%2Fwww.rocketremit.com%2Fsend_money_to_pacific_islands_australia%2F&scrsrc=www.googletagmanager.com&rnd=1807565308.1797939349&navt=n&npa=0&ep.ads_data_redaction=0&gtm=45He6cg1v77091891za200zd77091891xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938468~119317810~119404697~120385422~123322203~124411063~125040403~125040411&tft=1797939348658&t",
+   "status": 200,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "",
+   "robots": "DISALLOWED",
+   "post_data": ""
+  },
+  {
+   "url": "https://px.ads.linkedin.com/wa/?medium=fetch&fmt=g",
+   "status": 204,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "",
+   "robots": "DISALLOWED",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://www.google.com/rmkt/collect/825668070/?random=1797939351099&cv=11&fst=1797939351099&fmt=8&bg=ffffff&guid=ON&async=1&gtm=45be6cg1v9123513277z877091891za20gzb77091891zd77091891xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119317810~120213116~120385422~123322203~124411064~125040403~125040411&u_w=1280&u_h=900&url=https%3A%2F%2Fwww.rocketremit.com%2Fsend_money_to_pacific_islands_australia%2F&rcb=12&frm=0&tiba=Send%20money%20to%20Pacific%20Islands&hn=www.googleadservices.com&npa=0&",
+   "status": 200,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "",
+   "robots": "DISALLOWED",
+   "post_data": ""
+  },
+  {
+   "url": "https://www.google.com/ccm/collect?rcb=12&frm=0&apvc=0&ae=g&auid=225301638.1797939349&dt=Send%20money%20to%20Pacific%20Islands&tid=AW-825668070&dl=https%3A%2F%2Fwww.rocketremit.com%2Fsend_money_to_pacific_islands_australia%2F&scrsrc=www.googletagmanager.com&rnd=1807565308.1797939349&navt=n&npa=0&_tu=CA&gtm=45be6cg1v9123513277z877091891za20gzb77091891zd77091891xeaxf1&gcd=13l3l3l3l1l1&dma=0&tag_exp=115938465~115938469~119317810~120213116~120385422~123322203~124411064~125040403~125040411&tft=179793",
+   "status": 200,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "",
+   "robots": "DISALLOWED",
+   "post_data": ""
+  },
+  {
+   "url": "https://api.rocketremit.com/v3/auth/validate",
+   "status": 401,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 94,
+   "body": "{\"timestamp\":1797939351648,\"status\":401,\"error\":\"Unauthorized\",\"path\":\"/v3/api/auth/validate\"}"
+  },
+  {
+   "url": "https://api.rocketremit.com/v3/auth/validate",
+   "status": 401,
+   "type": "xhr",
+   "method": "GET",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 94,
+   "body": "{\"timestamp\":1797939352173,\"status\":401,\"error\":\"Unauthorized\",\"path\":\"/v3/api/auth/validate\"}"
+  },
+  {
+   "url": "https://analytics.google.com/g/collect?v=2&tid=G-3CY8RC0W96&gtm=45je6cg1v882283003za20ozb77091891zd77091891xf1&_p=1797939347305&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&ecid=1398979890&_eu=AAAAAGAC&cid=448004759.1797939350&ec_mode=a&frm=0&pscdl=noapi&rcb=12&sr=1280x900&uaa=x86&uab=64&uafvl=HeadlessChrome%3B161.0.8219.4%7CChromium%3B161.0.8219.4%7CNot%253BA%253DBrand%3B24.0.0.0&uam=&uamb=0&uap=macOS&uapv=10_15_7&uaw=0&ul=en-au&gaf=2&_s=1&tag_exp=115616986~115938465~115938468~120213116~120385422~124411",
+   "status": 204,
+   "type": "fetch",
+   "method": "POST",
+   "content_type": "text/plain",
+   "robots": "allowed",
+   "bytes": 0,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": ""
+  },
+  {
+   "url": "https://settings.luckyorange.com/9dce3ba8",
+   "status": 200,
+   "type": "fetch",
+   "method": "GET",
+   "content_type": "application/json; charset=utf-8",
+   "robots": "allowed",
+   "bytes": 149,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]"
+  },
+  {
+   "url": "https://g.clarity.ms/collect",
+   "status": 204,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "",
+   "robots": "allowed",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://www.formilla.com/formilla-chat.asmx/LoadFormillaChatButton",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json; charset=utf-8",
+   "robots": "allowed",
+   "bytes": 145069,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797939350&event_id=ccb709de-4770-4dac-a6ca-bfbcd912dfdb&conversion_event=true&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=2ec592ff-4b7b-4132-b2a1-014027812146&sdid=33f24333-9658-4c5e-8940-a875e803a7f5&storage_type=local&timezone=GMT%2B1000&touchpoint_timestamp=1797939350&u=33f24333-9658-4c5e-8940-a875e803a7f5&n=__PAGE_VISIT__&is_revenue_event=f",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/x-javascript",
+   "robots": "DISALLOWED",
+   "bytes": 18,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797939350&event_id=366de365-1bcc-44b3-9fd3-2a6fbeef7b1c&conversion_event=false&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=2ec592ff-4b7b-4132-b2a1-014027812146&sdid=33f24333-9658-4c5e-8940-a875e803a7f5&storage_type=local&timezone=GMT%2B1000&touchpoint_timestamp=1797939350&u=33f24333-9658-4c5e-8940-a875e803a7f5&n=Singular-%20All%20page%20views&i",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/x-javascript",
+   "robots": "DISALLOWED",
+   "bytes": 18,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://g.clarity.ms/collect",
+   "status": 204,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "",
+   "robots": "allowed",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://www.formilla.com/formilla-chat.asmx/EdgeWidgetDisplay",
+   "status": 200,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "application/json",
+   "robots": "allowed",
+   "bytes": 64,
+   "body": "[not kept: third-party response; may hold the visitor's location or other people's data]",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  },
+  {
+   "url": "https://g.clarity.ms/collect",
+   "status": 204,
+   "type": "xhr",
+   "method": "POST",
+   "content_type": "",
+   "robots": "allowed",
+   "post_data": "[not kept: third-party or telemetry request body]"
+  }
+ ],
+ "browser": "chromium 161.0.8219.4",
+ "playwright": "1.66.1",
+ "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36 PacificRemittanceObservatory/0.3-browser-triage (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)",
+ "main_status": 200,
+ "final_url": "https://www.rocketremit.com/send_money_to_pacific_islands_australia/#/",
+ "consent": "no banner button seen",
+ "result": "page read",
+ "seconds": 14.6,
+ "html_bytes": 251761,
+ "title": "Send money to Pacific Islands",
+ "text_excerpt": " POWERED BY MHITS \t\nCountry\nSign up\n \nLogin\nHow it works\n \nFAQs Rocket Remit\n \nAbout us\n \nBlog\nSend money to the Pacific Islands from Australia\n\nThe fastest way to send money to the Pacific Islands from Australia.\n\nRocket Remit is a fast and secure way to send money to the Pacific Islands from Australia.\n\nWhether you are sending money to the Pacific Islands for friends, family, charity, social or religious reasons or just to help out, you can trust Rocket Remit to transfer your money from Australia to Cook Islands, Fiji,\u00a0Samoa,\u00a0Tonga or Vanuatu quickly, safely and reliably.\n\nWe take the safety of your money very seriously. That\u2019s why our security team works 24/7, ensuring your money transfer to the Pacific Islands reaches the right hands.\n\nFrom Australia to\u00a0 Cook Islands we have the Pacific Islands covered.\n\nWe\u00a0transfer money instantly to Digicel My Cash and Vodafone E-Moni, M-PAiSA, M-Tala, M-Vatu accounts which means you can send money from Australia across the whole of Cook Islands, Fiji, Samoa, Tonga or Vanuatu.\u00a0 Send money to pay bills, buy top-up or cash out at one of the thousands of Digicel My Cash or Vodafone E-Moni, M-PAiSA, M-Tala, M-Vatu agents across Cook Island, Fiji, Samoa, Tonga or Vanuatu.\n\nHow to send money to Cook islands, Fiji, Samoa, Tonga or Vanuatu.\n\nThe recipient does not need a bank account to receive money. Just use their \u00a0Digicel My Cash or Vodafone E-moni, M-PAiSA and M-Tala\u00a0mobile number. It\u2019s so simple!\n\nHow does it work for the recipient in Cook Islands, Fiji, Samoa, Tonga or Vanuatu?\n\nTo receive money, the beneficiary will need to have either a Digicel My Cash or Vodafone E-Moni, M-PAiSA, M-Tala, M-Vatu account.\n\nTo open an account, the beneficiary simply needs to visit any Digicel My Cash or Vodafone E-Moni, M-PAiSA, M-Tala, M-Vatu\u00a0agent.\n\nThere is no time limit for them to use the money, it will simply remain in their mobile wallet until they wish to use it. They can check their balance at any time.\n\nMoney or Top-Up can also be forwarded to another active Digicel or Vodafone\u00a0number.\n\nRocket Remit has ultra-low fees, so more money arrives for your family in Cook Islands,\u00a0Fiji, Samoa,\u00a0Tonga or Vanuatu.\n\nHow does the recipient get my payment?\n\nAs soon as your transaction has been processed. The recipient will receive an SMS to let them know they can use it straight away. There\u2019s no need for your family or friends to hurry to withdraw or use the money as it will be safely stored on their mobile money account.\n\nThe money is safe on the phone because It\u2019s protected by a confidential access code.\n\nYour family members can use the money in the way it will help them most. While there are many ways to use the money sent to your mobile, some customers will need to withdraw their money in cash. This can be done at anyone the large network of Digicel My Cash or Vodafone E-Moni, M-PAiSA, M-Tala and M-Vatu agents.\n\nCook Islands \u2013 Vodafone E-Moni\u00a0 \u2192 click here for more information\n\nFiji \u2013 Digicel My Cash\u00a0 \u2192 click here for more information\n\nFiji \u2013 Vodafone M-PAiSA \u00a0\u2192 click here for more information\n\nSamoa \u2013 Digicel My Cash\u00a0 \u2192 click here for more information\n\nSamoa \u2013 Vodafone M-Tala \u00a0\u2192 click here for more information\n\nTonga \u2013 Digicel My Cash \u2192 click here for more information\n\nVanuatu \u2013 Vodafone M-Vatu\u00a0 \u2192 click here for more information\n\nFor more answers to questions please visit our\u00a0FAQs.\n\nFor more information on how to use Rocket Remit click\u00a0here.\n\n\u00a0\n\n   \n\n\u00a9 2026 mHITs Limited. All rights reserved.\n\nSupervised in Australia: ASIC | ABN 82 107 753 613 | Registered with AUSTRAC | IND100252593-001\n\nSupervised in New Zealand: DIA | Company Number 9007548 | NZBN 9429051747312 | FSP1006542\n\nwww.mhitslimited.com\nSEND MONEY TO:\n Angola\n Australia\n Bangladesh\n Benin\n Botswana\n Brazil\n Burkina Faso\n Burundi\n Cambodia\n Cameroon\n Chad\n China\n Colombia\n Congo Brazzaville\n Congo DRC\n Cook Islands\n Egypt\n El Salvador\n Ethiopia\n Fiji\n Ghana\n Guatemala\n Guinea\n Guinea Bissau\n India\n Indonesia\n Ivory Coast\n Kenya\n Lebanon\n Lesotho\n Liberia\n Madagascar\n Malawi\n Malaysia\n Mali\n Mauritania\n Mongolia\n Morocco\n Mozambique\n Nepal\n Nicaragua\n Niger\n Nigeria\n Pakistan\n Philippines\n Papua New Guinea\n Rwanda\n Samoa\n Senegal\n Sierra Leone\n Solomon Islands\n Somalia\n South Africa\n Sri Lanka\n Tanzania\n Thailand\n Togo\n Tonga\n Uganda\n Vanuatu\n Vietnam\n Zambia\n Zimbabwe\nHow it works\nFAQs Rocket Remit\nAbout us\nRocket blog\nOnline Safety\nPrivacy Policy\nContact Rocket Remit\nTerms & Conditions\nSERVICE DISRUPTION NOTICE - BANGLADESH WALLETS\n\nDear Valued Customer,\n\n\n\n\nWe want to inform you BKash\u00a0(BANGLADESH) corridor has been temporarily suspended. This is due to widespread cyber security challenges in Bangladesh earlier in the day..\n\n\n\n\nYour transactions will remain in \"Pending\" status and will be queued for automatic processing once the maintenance is complete.\n\n\n\n\nTherefore, please avoid sending transactions during the downtime to minimise errors.\n\n\n\n\nWe apologise for any inconvenience this activity may cause and appreciate your patience and understanding.\n\n\n\n\nIf you have any questions or concerns, please do not hesitate to contact us.\n\nCONTINUE\nPowered by Formilla.com"
+}

@@ -1,0 +1,8 @@
+remitly: page read | https://www.remitly.com/au/en/money-transfer/send-money-to-tonga | 33.7 s | 54 responses | -> scratch/round-14/triage/remitly/20261222T113856Z
+western-union: page read | https://www.westernunion.com/au/en/currency-converter.html | 102.3 s | 120 responses | -> scratch/round-14/triage/western-union/20261222T113937Z
+commonwealth-bank: page read | https://www.commbank.com.au/international/foreign-exchange-calculator.html | 14.3 s | 12 responses | -> scratch/round-14/triage/commonwealth-bank/20261222T114126Z
+xe: page read | https://www.xe.com/en-au/send-money/ | 43.1 s | 36 responses | -> scratch/round-14/triage/xe/20261222T114146Z
+rocket-remit: page read | https://www.rocketremit.com/au/send_money/tonga/#/ | 23.2 s | 40 responses | -> scratch/round-14/triage/rocket-remit/20261222T114236Z
+ofx: page read | https://www.ofx.com/en-au/ | 18.8 s | 58 responses | -> scratch/round-14/triage/ofx/20261222T114306Z
+suncorp: BLOCKED: challenge script referenced in page | https://www.suncorpbank.com.au/bank-and-save/international/paying-overseas-bank-accounts.html | 5.6 s | 10 responses | -> scratch/round-14/triage/suncorp/20261222T114331Z
+westpac-australia: page read | https://www.westpac.com.au/personal-banking/services/foreign-exchange-rates/ | 13.9 s | 22 responses | -> scratch/round-14/triage/westpac-australia/20261222T114344Z

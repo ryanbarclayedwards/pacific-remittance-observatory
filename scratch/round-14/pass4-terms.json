@@ -1,0 +1,12 @@
+[
+ {"slug": "remitly", "name": "Remitly terms", "url": "https://www.remitly.com/au/en/legal/agreement"},
+ {"slug": "western-union", "name": "Western Union terms", "url": "https://www.westernunion.com/au/en/legal/terms-conditions-digital.html"},
+ {"slug": "worldremit", "name": "WorldRemit terms", "url": "https://www.worldremit.com/en-au/about-us/terms-and-conditions"},
+ {"slug": "xe", "name": "Xe legal", "url": "https://www.xe.com/en-au/legal/"},
+ {"slug": "rocket-remit", "name": "Rocket Remit terms", "url": "https://www.rocketremit.com/au/terms-conditions/"},
+ {"slug": "imex", "name": "IMEX terms", "url": "https://imexpacificmoney.com/terms-conditions/"},
+ {"slug": "kiwibank", "name": "Kiwibank website terms", "url": "https://www.kiwibank.co.nz/about-us/governance/legal-documents-and-information/website-terms-of-use/"},
+ {"slug": "commonwealth-bank", "name": "CommBank important info", "url": "https://www.commbank.com.au/important-info.html"},
+ {"slug": "nab", "name": "NAB website disclaimer", "url": "https://www.nab.com.au/common/website-disclaimer"},
+ {"slug": "samoa-money-transfer", "name": "Samoa Money Transfer home (terms link)", "url": "https://samoamoneytransfer.co.nz/"}
+]

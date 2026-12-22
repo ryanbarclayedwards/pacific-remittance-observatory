@@ -1,0 +1,16 @@
+{
+ "provider": "Westpac (Australia)",
+ "slug": "westpac-australia",
+ "url": "https://www.westpac.com.au/personal-banking/services/currency-converter/",
+ "started_utc": "2026-12-22T11:33:33+00:00",
+ "robots_page": "unknown (robots.txt unreadable)",
+ "actions": [],
+ "steps": [],
+ "responses": [],
+ "browser": "chromium 161.0.8219.4",
+ "playwright": "1.66.1",
+ "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36 PacificRemittanceObservatory/0.3-browser-triage (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)",
+ "result": "ERROR: Page.goto: net::ERR_NETWORK_CHANGED at https://www.westpac.com.au/personal-banking/services/currency-converter/",
+ "seconds": 9.6,
+ "capture_error": "Page.content: Unable to retrieve content because the page is navigating and changing the content."
+}
