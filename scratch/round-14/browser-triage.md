@@ -447,3 +447,43 @@ It is kept outside the repository, because `.pdf` would be a new file type under
 General Terms §1.2 lists, among things a user must not do: to copy or monitor its channels "by
 using any robot, spider, or other automatic device" without written permission. That is the
 same kind of prohibition as Remitly's.
+
+---
+
+## Follow-up, 23 December 2026 (second)
+
+### Your decisions
+
+- **WorldRemit:** not built, because its terms prohibit it. PROVIDERS.md quotes §1.2.
+- **Western Union:** the product, if it is ever built, is Money In Minutes paid by card. It
+  isn't built until we know which price is standard.
+
+### Western Union
+
+- **Promotions page** (`/au/en/australia-promotions.html`, one visit): it lists dated campaigns
+  and past winners, for example a Fiji mobile top-up offer for July 2026. It says nothing about
+  the struck-through fee and rate the converter shows.
+
+  **It does not settle which price is standard, so Western Union stays "not yet
+  established".** The page lists winners' names and postcodes, so its rendered HTML and text
+  are not committed; only the visit log is.
+- **Terms of use, plainly:** I found no clause on automated access in Western Union's terms. I
+  read:
+  - the global Terms and Conditions, which the AU "Terms and Conditions Digital" link redirects
+    to, by keyword search of the whole page;
+  - the AU "Intellectual Property" page, which covers only its trademarks and logos.
+
+  I found no separate website terms of use. I did not read the AU retail terms.
+- **Card fee:** for Money In Minutes paid by card, the quote's fee was **0** for TOP, FJD and
+  WST, against a struck-through A$9.00. The response has no separate card surcharge field, and
+  none was shown.
+
+### Commonwealth Bank, with `?ts=`
+
+- **Request:** one plain request, `AUD.json?ts=<ms>`, returned 200 JSON (`cf-cache-status:
+  MISS`). The file's own timestamp is "23/12/2026 10:06:09 am".
+- **Date check:** that is 28 minutes before the request if read as Sydney time. The file
+  states no timezone, and Sydney is implied by the bank, not written. **Confirmed `client_api`,
+  current.**
+- **Requirement:** the connector must send `ts`, as the page does. Without it the CDN serves a
+  copy from 26 August 2026.

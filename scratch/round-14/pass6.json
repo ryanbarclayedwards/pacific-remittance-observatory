@@ -1,0 +1,4 @@
+[
+ {"slug": "western-union", "name": "Western Union AU promotions", "url": "https://www.westernunion.com/au/en/australia-promotions.html", "actions": [{"wait": 3000}]},
+ {"slug": "western-union", "name": "Western Union intellectual property", "url": "https://www.westernunion.com/au/en/legal/intellectual-property.html", "actions": [{"wait": 2000}]}
+]
