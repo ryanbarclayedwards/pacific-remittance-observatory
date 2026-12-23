@@ -256,6 +256,23 @@ CONNECTORS: dict[str, dict] = {
             "provider_name_raw": "ANZ",
         },
     },
+    "imex": {
+        "module": "collect.imex.connector",
+        "provider_slug": "imex",
+        "error_row": {
+            "source_url": "https://api.imexpacificmoney.com/api/currency_rates",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.16",
+            "collection_method": "client_api",
+            "origin_country_iso3": "NZL",
+            "origin_currency": "NZD",
+            "destination_country_iso3": "TON",
+            "destination_currency": "TOP",
+            "amount_sent": 200.0,
+            "provider_id": "imex",
+            "provider_name_raw": "IMEX",
+        },
+    },
     # "bnz" (NZD->TOP, Tier 1 published_tariff, Round 8) was removed 2026-12-13: reclassified
     # to Tier 3, unobservable -- unreachable from cloud infrastructure (GitHub Actions), three
     # consecutive ReadTimeouts on 11-13 Dec 2026, issue #3; reachable from a residential
