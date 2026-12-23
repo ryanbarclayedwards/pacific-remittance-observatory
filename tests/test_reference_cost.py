@@ -133,3 +133,55 @@ def test_benchmark_is_chosen_by_destination_never_substituted(tmp_path):
     out = cost.compute_for_store(tmp_path).set_index("observation_id")
     assert out.loc["p1", "benchmark_source"] == "rbf"
     assert out.loc["p1", "cost_pct"] == pytest.approx(0.0)
+
+
+# --- METHODOLOGY v0.16 §2.2: a fee charged on top of the amount sent (maintainer decision 2026-12-23) ---
+
+FEE_COLS = ["observation_id", "provider_id", "connector_id", "availability_status", "collected_at",
+            "provider_quote_timestamp", "origin_currency", "destination_currency", "amount_sent",
+            "amount_received", "fee", "fee_currency", "amount_sent_includes_fee", "provider_fx_rate"]
+
+
+def _fee_store(tmp_path, rows):
+    bench = ["b1", "nrbt", "benchmarks.nrbt", "observed", "2026-12-10T19:00:00+00:00", "", "NZD", "TOP",
+             "1", "1.5", "", "", "", "1.5"]
+    pd.DataFrame([bench] + rows, columns=FEE_COLS).to_csv(tmp_path / "2026-12.csv", index=False)
+    return cost.compute_for_store(tmp_path).set_index("observation_id")
+
+
+def _p(oid, fee, fee_cur, includes):
+    # NZ$1,000 at 1.29 -> 1,290 TOP received; benchmark 1.5 -> 1,500 TOP; 210 TOP margin
+    return [oid, "x", "x.nzd_top", "observed", "2026-12-10T20:00:00+00:00", "", "NZD", "TOP",
+            "1000", "1290", fee, fee_cur, includes, "1.29"]
+
+
+def test_fee_on_top_in_sending_currency_is_added_at_the_benchmark_rate(tmp_path):
+    out = _fee_store(tmp_path, [_p("s", "7", "NZD", "false")])
+    # (210 + 7 x 1.5) / 1500 = 14.7%
+    assert out.loc["s", "cost_status"] == "computed"
+    assert out.loc["s", "cost_pct"] == pytest.approx(14.7)
+    assert "charged on top" in out.loc["s", "cost_reason"]
+
+
+def test_fee_on_top_in_receiving_currency_is_added_as_is(tmp_path):
+    out = _fee_store(tmp_path, [_p("r", "7", "TOP", "false")])
+    # (210 + 7) / 1500
+    assert out.loc["r", "cost_pct"] == pytest.approx(217 / 1500 * 100)
+
+
+@pytest.mark.parametrize("fee_cur", ["", "USD"])
+def test_fee_on_top_with_unknown_currency_is_not_computed(tmp_path, fee_cur):
+    out = _fee_store(tmp_path, [_p("u", "7", fee_cur, "false")])
+    assert pd.isna(out.loc["u", "cost_pct"]) and out.loc["u", "cost_status"] == "fee_currency_unknown"
+
+
+@pytest.mark.parametrize("includes", ["true", ""])
+def test_fee_included_or_not_stated_is_unchanged(tmp_path, includes):
+    """true or null: the Round 4 arithmetic exactly, fee not added (it is in amount_received if deducted)."""
+    out = _fee_store(tmp_path, [_p("n", "7", "NZD", includes)])
+    assert out.loc["n", "cost_pct"] == pytest.approx(cost.cost_pct_value(1000, 1290, 1.5))
+    assert out.loc["n", "cost_pct"] == pytest.approx(14.0)
+
+
+def test_fee_on_top_formula_reduces_to_round4_with_no_fee():
+    assert cost.cost_pct_fee_on_top(200.0, 285.0, 1.5, 0.0) == pytest.approx(cost.cost_pct_value(200.0, 285.0, 1.5))

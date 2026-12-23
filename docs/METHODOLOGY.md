@@ -1,9 +1,16 @@
-# METHODOLOGY v0.15 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
+# METHODOLOGY v0.16 (draft — E1 and E2 decided; collection methods extended; E5 remains open)
 
 **Do not treat this as settled.** Sections marked OPEN are research decisions for the
 maintainer, not implementation details for an agent.
 
 **Version history:**
+- v0.16 (2026-12-23) adds to §2.2 **a fee charged on top of the amount sent**, by maintainer
+  decision. Where the source states the fee is added on top (`amount_sent_includes_fee =
+  false`), the fee is counted in the cost, following the World Bank's Remittance Prices
+  Worldwide convention: total cost = fee + exchange-rate margin, as a share of the amount sent.
+  Rows with `amount_sent_includes_fee` true or null are computed exactly as before; when made,
+  all 2,044 existing cost results were identical, and Round 4's pinned figures did not move.
+  New `cost_status`: `fee_currency_unknown`.
 - v0.15 (2026-12-21) adds `rendered_quote` to §3: a quote read from a provider's public
   calculator in an automated browser, allowed by maintainer decision (CLAUDE.md v2.3 §1.5 and
   §3; `scratch/round-14/plan-browser-collection.md`). Where the price arrives in a network
@@ -105,6 +112,37 @@ state it outright. A connector or importer may only set it to `true`/`false` whe
 *says* so explicitly (a fee schedule stating "fee deducted from transfer amount," for instance)
 — never by back-solving. This is already how every connector and the 2023 audit importer behave;
 this entry just makes the rule explicit rather than leaving it as an open question.
+
+**A fee charged on top — DECIDED, 2026-12-23 (v0.16).** The formula above only sees a fee
+deducted before `amount_received`: it lowers what arrives, so the margin includes it. A fee the
+sender pays *in addition to* the amount sent is invisible to it, and a provider charging that way
+would look cheaper than it is. So, only where `amount_sent_includes_fee = false` (stated by the
+source, never inferred, as above):
+
+```
+fee_value          = fee × benchmark_rate   if the fee is in the sending currency
+                   = fee                    if the fee is in the receiving currency
+implicit_cost_value = benchmark_receive_value − amount_received + fee_value
+cost_pct            = implicit_cost_value / benchmark_receive_value × 100
+```
+
+The denominator stays the amount sent, at the benchmark rate. This is the convention of the
+World Bank's Remittance Prices Worldwide (RPW): total cost is the transfer fee plus the
+foreign-exchange margin, expressed as a percentage of the amount sent (CLAIMS.md I15). RPW's
+own reference rate for the margin is not what this project uses; the benchmark here is the
+receiving-country central bank's rate (§2.3). If the fee's currency is not stated, or is
+neither the sending nor the receiving currency, `cost_pct` is not computed and `cost_status` is
+`fee_currency_unknown`. Rows with `amount_sent_includes_fee` true or null are unchanged.
+
+Worked example (IMEX, 23 December 2026 figures): NZ$1,000 to Tonga at 1.29 gives TOP 1,290;
+the fee is NZ$7 on top. Against an NRBT rate of 1.33583, the benchmark value is TOP 1,335.83 and
+the fee is worth TOP 9.35. cost_pct = (1,335.83 − 1,290 + 9.35) / 1,335.83 = 4.13%. Without the
+fee it would read 3.43%.
+
+**The 2023 audit is unchanged.** Its data records a fee per row but not whether it was deducted
+or added; inferring that from which formula fits would be back-solving (E2 above), so its rows
+stay null and are computed as before. The 617 audit rows with a fee above zero are listed in
+`scratch/round-14/audit-2023-fee-convention.csv`, each marked "not stated in the audit's data".
 
 ### 2.3 Benchmark rate — DECIDED (E1), 2026-09-09
 

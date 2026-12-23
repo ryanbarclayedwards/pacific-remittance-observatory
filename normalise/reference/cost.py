@@ -49,6 +49,15 @@ What this module adds around the unchanged arithmetic, and nothing else:
    pre-Round 9 rule (UTC date of `collected_at` for every row), kept so Round 4's figures stay
    pinned and old and new can be compared; it is not the definition.
 
+4. **A fee added on top** (METHODOLOGY §2.2, v0.16; maintainer decision 2026-12-23). The Round 4
+   arithmetic only sees a fee deducted before `amount_received`. Where the source states the fee
+   is charged on top (`amount_sent_includes_fee` is false), the fee is added to the implicit
+   cost, the World Bank Remittance Prices Worldwide convention (total cost = fee + exchange-rate
+   margin, as a share of the amount sent): at the benchmark rate when it is in the sending
+   currency, as is when it is in the receiving currency. If its currency is not stated, cost_pct
+   is not computed (`fee_currency_unknown`). Rows with `amount_sent_includes_fee` true or null
+   are computed exactly as before, by `cost_pct_value()`, unchanged.
+
 Derived figures are never written to store/ (schema policy). The CLI writes them to a file the
 caller names -- the website build writes `site/_data/cost.csv`.
 
@@ -101,7 +110,12 @@ REASONS = {
         "captures a fee deducted before the amount received."
     ),
     "no_benchmark": "No National Reserve Bank of Tonga rate for this date and origin currency.",
+    "fee_currency_unknown": (
+        "The fee is charged on top of the amount sent, but its currency is not stated, so it "
+        "cannot be added to the cost."
+    ),
 }
+FEE_ON_TOP_NOTE = " The fee, charged on top of the amount sent, is included (METHODOLOGY §2.2, v0.16)."
 
 
 def cost_pct_value(amount_sent: float, amount_received: float, benchmark_rate: float) -> float:
@@ -110,6 +124,21 @@ def cost_pct_value(amount_sent: float, amount_received: float, benchmark_rate: f
     implicit_cost = benchmark_receive - amount_received
     cost_pct = implicit_cost / benchmark_receive * 100
     return cost_pct
+
+
+def cost_pct_fee_on_top(amount_sent: float, amount_received: float, benchmark_rate: float,
+                        fee_in_destination_currency: float) -> float:
+    """Total cost when the fee is charged on top of amount_sent (METHODOLOGY §2.2, v0.16): the
+    fee, already converted to destination-currency units, is added to the implicit cost; the
+    denominator stays the amount sent at the benchmark rate."""
+    benchmark_receive = amount_sent * benchmark_rate
+    implicit_cost = benchmark_receive - amount_received + fee_in_destination_currency
+    return implicit_cost / benchmark_receive * 100
+
+
+def _is_false(v) -> bool:
+    """amount_sent_includes_fee is false only when stated: a real False, or the store's 'false'."""
+    return v is False or (isinstance(v, str) and v.strip().lower() == "false")
 
 
 @dataclass
@@ -170,6 +199,11 @@ def compute_for_observation(
         return no("amount_received_missing")
     if _blank(row.get("fee")):
         return no("fee_unknown")
+    fee_on_top = _is_false(row.get("amount_sent_includes_fee"))
+    if fee_on_top:
+        fee_cur = "" if _blank(row.get("fee_currency")) else str(row["fee_currency"]).strip().upper()
+        if fee_cur not in (str(row.get("origin_currency", "")).upper(), str(row.get("destination_currency", "")).upper()):
+            return no("fee_currency_unknown")
 
     collected = datetime.fromisoformat(str(row["collected_at"]).replace("Z", "+00:00"))
     basis = "date" if (match == "utc-date" or row.get("connector_id") in DATE_ONLY_CONNECTORS) else "time"
@@ -183,9 +217,16 @@ def compute_for_observation(
     if res is None or (res.is_carried_forward and not carry_forward):
         return no("no_benchmark")
 
-    value = cost_pct_value(float(row["amount_sent"]), float(row["amount_received"]), res.rate)
+    if fee_on_top:
+        fee = float(row["fee"])
+        fee_dest = fee if fee_cur == str(row["destination_currency"]).upper() else fee * res.rate
+        value = cost_pct_fee_on_top(float(row["amount_sent"]), float(row["amount_received"]), res.rate, fee_dest)
+    else:
+        value = cost_pct_value(float(row["amount_sent"]), float(row["amount_received"]), res.rate)
     reason = (REASONS["computed"] if benchmark_source == BENCHMARK_SOURCE
               else f"Computed against the {bname} benchmark (METHODOLOGY §2.2).")
+    if fee_on_top:
+        reason += FEE_ON_TOP_NOTE
     return CostResult(
         oid, value, "computed", reason,
         benchmark_source=benchmark_source,

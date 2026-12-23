@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **A fee charged on top of the amount sent is counted in `cost_pct`** (maintainer decision
+  2026-12-23, Round 14; `docs/METHODOLOGY.md` v0.15 → v0.16 §2.2). Only where
+  `amount_sent_includes_fee` is false (stated by the source): the fee is added to the implicit
+  cost, at the benchmark rate if it is in the sending currency and as is if in the receiving
+  currency. This is the World Bank RPW convention: fee + exchange-rate margin, as a share of the
+  amount sent (CLAIMS I15). A fee in an unstated or third currency gives the new `cost_status`
+  `fee_currency_unknown`, with no cost. `normalise/reference/cost.py` adds
+  `cost_pct_fee_on_top()`; `cost_pct_value()`, Round 4's arithmetic, is unchanged.
+  **Migration:** none. No stored row has `amount_sent_includes_fee = false`, so all 2,044 cost
+  results were recomputed identical in every column, and Round 4's pinned figures did not move.
+  The 2023 audit's 617 rows with a fee are listed in
+  `scratch/round-14/audit-2023-fee-convention.csv`. The audit does not say whether each fee was
+  deducted or added, so they stay null. The schema does not change.
 - **`rendered_quote`: quotes read from public calculators in an automated browser**
   (maintainer decision 2026-12-21, Round 14; `CLAUDE.md` v2.2 → v2.3 §1.5, §3 and §4;
   `docs/METHODOLOGY.md` v0.14 → v0.15 §3; `schema/observation.schema.json` v0.7 → v0.8). The

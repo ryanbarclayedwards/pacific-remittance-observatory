@@ -57,7 +57,7 @@ fee_statement_raw_payload_sha256,SHA-256 of the archived fee-wording page,,obser
 fee_statement_raw_payload_path,Path of the archived fee-wording page,,observation
 benchmark_quality_flag,Central bank rate flagged as a possible error,"Central bank rows only. true: the rate moved 3% or more from the bank's last unflagged day while its other currencies moved under 1%; shown as published, never corrected. false: checked, not flagged. Empty: not checked.",observation
 cost_pct,"Cost vs central bank rate, % of amount sent at that rate",(amount_sent × central bank rate − amount_received) ÷ (amount_sent × central bank rate) × 100. Includes the exchange-rate margin and any fee taken out of the amount sent; a fee charged on top is not included. Compare within one destination only.,cost (derived)
-cost_status,Whether cost could be calculated (computed or why not),"computed, or why not: fee_unknown, no_benchmark, amount_received_missing, not_observed.",cost (derived)
+cost_status,Whether cost could be calculated (computed or why not),"computed, or why not: fee_unknown, fee_currency_unknown (a fee charged on top in an unstated currency), no_benchmark, amount_received_missing, not_observed.",cost (derived)
 cost_reason,"Why cost was not calculated, in words",,cost (derived)
 cost_bench_source,Central bank used for the cost,,cost (derived)
 cost_bench_rate,Central bank rate used for the cost,,cost (derived)
