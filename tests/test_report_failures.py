@@ -182,3 +182,44 @@ def test_rows_without_the_flag_column_raise_no_flag_alert(tmp_path):
     store = tmp_path / "s"
     _write(store, "2026-12.csv", [_row("benchmarks.nrbt", "observed"), _row("orbitremit", "observed")])
     assert _eval(store, {}) == []
+
+
+# --- watched provider rates unchanged day to day (IMEX, maintainer decision 2026-12-24) ------
+
+def _imex(day, cur, rate):
+    return {"connector_id": "imex", "availability_status": "observed",
+            "collected_at": f"2026-12-{day:02d}T23:40:00+00:00", "origin_currency": "NZD",
+            "destination_currency": cur, "provider_fx_rate": rate,
+            "status_detail": "detail", "raw_payload_path": "archive/x.json.gz"}
+
+
+def _watch(tmp_path, rows, now_day):
+    store = tmp_path / "s"
+    _write(store, "2026-12.csv", rows)
+    return [a for a in rf.evaluate(store, {}, connectors=["imex"], steps=OK_STEPS,
+                                   now=datetime(2026, 12, now_day, 23, 50, tzinfo=timezone.utc))
+            if "identical to the previous day" in a.title]
+
+
+def test_imex_moving_rates_no_alert(tmp_path):
+    rows = [_imex(10, "TOP", "1.29"), _imex(10, "WST", "1.54"), _imex(11, "TOP", "1.30"), _imex(11, "WST", "1.54")]
+    assert _watch(tmp_path, rows, 11) == []
+
+
+def test_imex_identical_to_previous_day_alerts_not_red_with_streak(tmp_path):
+    rows = [_imex(d, c, r) for d in (9, 10, 11) for c, r in [("TOP", "1.29"), ("WST", "1.54")]]
+    rows = [_imex(8, "TOP", "1.28"), _imex(8, "WST", "1.54")] + rows
+    alerts = _watch(tmp_path, rows, 11)
+    assert len(alerts) == 1 and not alerts[0].red
+    assert alerts[0].title == "[collector] imex: rates identical to the previous day's"
+    assert "3 consecutive collection days" in alerts[0].body and "a week" not in alerts[0].body
+
+
+def test_imex_a_week_unchanged_says_tell_the_maintainer(tmp_path):
+    rows = [_imex(d, c, r) for d in range(1, 9) for c, r in [("TOP", "1.29"), ("WST", "1.54")]]
+    body = _watch(tmp_path, rows, 8)[0].body
+    assert "8 consecutive collection days" in body and "before any `imex` cost is shown" in body
+
+
+def test_imex_single_day_no_alert(tmp_path):
+    assert _watch(tmp_path, [_imex(24, "TOP", "1.29"), _imex(24, "WST", "1.54")], 24) == []

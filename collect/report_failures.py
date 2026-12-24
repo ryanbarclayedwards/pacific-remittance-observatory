@@ -21,6 +21,7 @@ Conditions, and what each does:
 | a workflow step (tests, collect, validate) failed     | yes   | yes     |
 | a benchmark's values unchanged for 3+ business days   | yes   | no      |
 | a benchmark row this run carries the quality flag     | yes   | no      |
+| a watched provider's rates identical to previous day  | yes   | no      |
 
 A connector's honest error row is the system working, so it alerts without turning the run
 red; three days of it trips the staleness check, which does.
@@ -33,6 +34,13 @@ days are identical for every origin currency. There is no holiday calendar, by m
 decision: Christmas, Boxing Day and New Year can raise a false alarm, which costs one issue. Issues are deduplicated by
 title: an open issue with the same title gets a comment instead of a duplicate. GitHub emails
 the repository owner on new issues -- that email is the alert.
+
+Provider rates unchanged (maintainer decision 2026-12-24, for IMEX, whose rates are published to
+two decimals): for each connector in PRICE_WATCH, the last observed `provider_fx_rate` per
+corridor on each UTC collection date, any day of the week. If the latest date's rates equal the
+previous date's for every corridor, it alerts, with the number of consecutive identical days.
+At UNCHANGED_PROVIDER_WEEK days (a week) the alert says so: the maintainer is to be told before any
+cost from that provider is shown on the site. One issue per connector; each further day comments.
 
 Uses only the workflow's own GITHUB_TOKEN (permission `issues: write`), never a personal token
 or any other account (CLAUDE.md section 1.4). If opening an issue itself fails, the job goes
@@ -58,6 +66,8 @@ STALE_AFTER = timedelta(days=3)
 UNCHANGED_BUSINESS_DAYS = 3
 BENCHMARK_PREFIX = "benchmarks."
 TITLE_PREFIX = "[collector]"
+PRICE_WATCH = ("imex",)          # maintainer decision 2026-12-24
+UNCHANGED_PROVIDER_WEEK = 7
 
 
 @dataclass
@@ -165,6 +175,55 @@ def evaluate(
 
     alerts.extend(_unchanged_benchmarks(store_dir, connectors, title_prefix))
     alerts.extend(_flagged_benchmarks(rows, title_prefix))
+    alerts.extend(_unchanged_provider_rates(store_dir, connectors, title_prefix))
+    return alerts
+
+
+def _unchanged_provider_rates(store_dir: Path, connectors: list[str], title_prefix: str) -> list[Alert]:
+    """A watched provider (PRICE_WATCH) whose rates on the latest collection date are identical,
+    for every corridor, to the previous collection date's. Compared as stored text."""
+    wanted = [c for c in connectors if c in PRICE_WATCH]
+    if not wanted:
+        return []
+    cols = ["connector_id", "availability_status", "collected_at", "origin_currency",
+            "destination_currency", "provider_fx_rate", "raw_payload_path"]
+    frames = []
+    for p in sorted(store_dir.glob("*.csv")):
+        df = _read(p)
+        if df.empty or not set(cols) <= set(df.columns):
+            continue
+        frames.append(df[df["connector_id"].isin(wanted) & (df["availability_status"] == "observed")
+                         & (df["provider_fx_rate"].fillna("") != "")].reindex(columns=cols))
+    if not frames:
+        return []
+    obs = pd.concat(frames, ignore_index=True)
+    if obs.empty:
+        return []
+    obs["t"] = pd.to_datetime(obs["collected_at"], utc=True, format="ISO8601")
+    obs["day"] = obs["t"].dt.date
+    obs["corridor"] = obs["origin_currency"] + "->" + obs["destination_currency"]
+    alerts = []
+    for cid, mine in obs.sort_values("t").groupby("connector_id"):
+        last = mine.groupby(["day", "corridor"]).tail(1)
+        by_day = {d: dict(zip(g["corridor"], g["provider_fx_rate"])) for d, g in last.groupby("day")}
+        days = sorted(by_day)
+        if len(days) < 2 or by_day[days[-1]] != by_day[days[-2]]:
+            continue
+        streak = 1
+        while streak < len(days) and by_day[days[-1 - streak]] == by_day[days[-1]]:
+            streak += 1
+        rates = ", ".join(f"{k} {v}" for k, v in sorted(by_day[days[-1]].items()))
+        week = (f"\n\n**{streak} days without a change, a week or more.** By maintainer decision, tell "
+                f"the maintainer before any `{cid}` cost is shown on the site."
+                if streak >= UNCHANGED_PROVIDER_WEEK else "")
+        alerts.append(Alert(
+            f"{title_prefix} {cid}: rates identical to the previous day's",
+            f"`{cid}` rates on {days[-1]} (UTC) are identical to {days[-2]}'s for every corridor: {rates}. "
+            f"Identical on {streak} consecutive collection days ({days[-streak]} to {days[-1]}). The "
+            f"rates may simply not have moved; check the archived payloads before changing anything."
+            f"{week}",
+            red=False,
+        ))
     return alerts
 
 
