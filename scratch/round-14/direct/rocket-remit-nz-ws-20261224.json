@@ -1,0 +1,23 @@
+{
+ "url": "https://api.rocketremit.com/v3/remit/corridor/NZ/WS",
+ "requested_utc": "2026-12-24T01:22:12+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)",
+ "status": 200,
+ "response_headers": {
+  "date": "Thu, 24 Dec 2026 01:22:13 GMT",
+  "server": "Apache/2.4.59 (Debian)",
+  "vary": "Origin,Access-Control-Request-Method,Access-Control-Request-Headers",
+  "access-control-allow-origin": "app://localhost",
+  "access-control-allow-credentials": "true",
+  "access-control-expose-headers": "X-Auth-Token",
+  "x-auth-token": "[value not stored]",
+  "content-type": "application/json;charset=UTF-8",
+  "content-language": "en-US",
+  "keep-alive": "timeout=5, max=100",
+  "connection": "Keep-Alive",
+  "transfer-encoding": "chunked"
+ },
+ "sha256": "203718173b623f1d50fd579929a5e7cf9aace9df4e7df7bb318eea6e784b6c00",
+ "bytes": 198,
+ "body": "{\"receiveCountry\":\"Samoa\",\"sendCurrency\":\"NZD\",\"receiveCurrency\":\"WST\",\"sendLimit\":{\"min\":2500,\"max\":100000},\"fee\":0,\"fxRate\":1.44328446,\"discount\":{\"fee\":0,\"fxRate\":1.52005491,\"type\":\"FIRST_TIME\"}}"
+}

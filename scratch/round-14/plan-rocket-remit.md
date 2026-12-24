@@ -165,3 +165,20 @@ For each corridor and amount *A*:
 2. **`x-auth-token` in the archive:** (a) accept (recommended) or (b) a separate archive change.
 3. **Fee on top for AU:** `false`, citing "Total to Pay" with the caveat (recommended), or null.
 4. **NZ terms:** one visit to read them before NZD→TOP is collected, or the AU terms are enough.
+
+## Outcome, 24 December 2026 (maintainer decisions of 24 December)
+
+- **Corridors:** one plain request each, AU and NZ to TO, FJ and WS. All six answered, and all
+  six have a benchmark, so all six are built (`scratch/round-14/direct/rocket-remit-*-20261224.json`).
+- **Fee: deducted, not on top.** The plan above got this wrong. The calculator's own code
+  (`scratch/round-14/direct/rocket-remit-main-js-excerpts.txt`) computes the receive amount as
+  `(n-this.effectiveFee)*this.effectiveRate`, and "Total to Pay" is the send amount itself.
+  So `amount_sent_includes_fee = true` and amount received = (amount − fee) × rate. The fee
+  is counted in cost through the amount received, the Round 4 path, and not by the v0.16
+  fee-on-top rule.
+- **Token:** `collect/archive.py` no longer stores the values of cookie, authorization or
+  token-bearing headers for any connector, only their names. The committed response is redacted.
+- **`rr-user-agent`:** `main.js` sends `RR-User-Agent` only on `POST /remit/advice`, the
+  send step, which the collector never calls. The corridor request does not need it.
+- **NZ terms:** read on 24 December. They are the same text as the AU terms, with no wording on
+  automated access.

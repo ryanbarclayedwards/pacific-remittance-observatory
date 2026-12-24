@@ -1,0 +1,23 @@
+{
+ "url": "https://api.rocketremit.com/v3/remit/corridor/AU/TO",
+ "requested_utc": "2026-12-24T01:21:58+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)",
+ "status": 200,
+ "response_headers": {
+  "date": "Thu, 24 Dec 2026 01:21:59 GMT",
+  "server": "Apache/2.4.59 (Debian)",
+  "vary": "Origin,Access-Control-Request-Method,Access-Control-Request-Headers",
+  "access-control-allow-origin": "app://localhost",
+  "access-control-allow-credentials": "true",
+  "access-control-expose-headers": "X-Auth-Token",
+  "x-auth-token": "[value not stored]",
+  "content-type": "application/json;charset=UTF-8",
+  "content-language": "en-US",
+  "keep-alive": "timeout=5, max=100",
+  "connection": "Keep-Alive",
+  "transfer-encoding": "chunked"
+ },
+ "sha256": "38e92bb87cd21a58033f1defe77de0cbb698c020dbffa76a187a8ac66261cc8c",
+ "bytes": 208,
+ "body": "{\"receiveCountry\":\"Tonga\",\"sendCurrency\":\"AUD\",\"receiveCurrency\":\"TOP\",\"sendLimit\":{\"min\":2500,\"max\":100000},\"fee\":399,\"fxRate\":1.5035404799999998,\"discount\":{\"fee\":0,\"fxRate\":1.58184988,\"type\":\"FIRST_TIME\"}}"
+}

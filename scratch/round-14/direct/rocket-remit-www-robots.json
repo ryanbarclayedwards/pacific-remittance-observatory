@@ -1,0 +1,30 @@
+{
+ "url": "https://www.rocketremit.com/robots.txt",
+ "requested_utc": "2026-12-24T01:21:56+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)",
+ "status": 200,
+ "response_headers": {
+  "content-type": "text/plain; charset=utf-8",
+  "content-length": "130",
+  "connection": "keep-alive",
+  "date": "Thu, 24 Dec 2026 01:21:46 GMT",
+  "server": "Apache",
+  "x-robots-tag": "noindex, follow",
+  "link": "<https://www.rocketremit.com/wp-json/>; rel=\"https://api.w.org/\"",
+  "content-encoding": "gzip",
+  "vary": "Accept-Encoding",
+  "x-cache": "Hit from cloudfront",
+  "via": "1.1 10f71e3cfec00a1465b0e424379daaea.cloudfront.net (CloudFront)",
+  "x-amz-cf-pop": "BNE50-P3",
+  "x-amz-cf-id": "sJMeoKaPm2Dt14jsoRSmawGeF6SmhqJbRdTlRia49FeuxnePiFEdfQ==",
+  "age": "10",
+  "x-xss-protection": "1; mode=block",
+  "x-frame-options": "SAMEORIGIN",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "x-content-type-options": "nosniff",
+  "strict-transport-security": "max-age=31536000"
+ },
+ "sha256": "af22e71ba35fd6c6d19acec250d116dda1b66d4889dd58954bd8e168083b3798",
+ "bytes": 177,
+ "body": "# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: https://www.rocketremit.com/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK"
+}

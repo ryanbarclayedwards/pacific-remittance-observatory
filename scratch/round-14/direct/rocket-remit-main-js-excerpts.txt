@@ -1,0 +1,19 @@
+Rocket Remit calculator code, verbatim excerpts.
+Source: https://www.rocketremit.com/wp-content/themes/rocket-9.4.1/main.js
+One plain request, 2026-12-24, honest user agent. Full file not committed:
+1405313 bytes, sha256 91a06118450da2545e2dc51278bd7e7fb28a3858670c750bb928c6b26bffd531.
+
+[found x1] get effectiveFee(){return this.corridorInfo?.discount?.fee!==void 0?this.corridorInfo.discount.fee:this.corridorInfo?.fee||0}
+[found x1] get amountConverted(){return Math.max((this.sendAmountCtrl.value||0)-this.effectiveFee,0)}
+[found x1] this.sendAmountCtrl.valueChanges.subscribe(n=>{if(n&&this.effectiveRate){let o=(n-this.effectiveFee)*this.effectiveRate;
+[found x1] this.receiveAmountCtrl.valueChanges.subscribe(n=>{if(n&&this.effectiveRate){let o=n/this.effectiveRate+this.effectiveFee;
+[found x1] get effectiveRate(){return this.hasPromoRate?this.corridorInfo?.discount?.fxRate||0:this.corridorInfo?.fxRate||0}
+[found x1] get hasPromoRate(){return!!this.corridorInfo?.discount?.fxRate&&this.corridorInfo.discount.fxRate!==this.corridorInfo.fxRate}
+[found x1] sendAmountCtrl=new Le(1e4,[Ie.required])
+[found x1] D(60,"Total to Pay:")
+[found x1] lt("",Dt(63,35,r.sendAmountCtrl.value||0,r.senderCurrency)," ",r.senderCurrency,"")
+[found x1] lt("",Dt(44,29,r.amountConverted,r.senderCurrency)," ",r.senderCurrency,"")
+[found x1] lt("",Dt(70,38,r.receiveAmountCtrl.value||0,r.receiverCurrency)," ",r.receiverCurrency,"")
+[found x1] getCorridorInfo(n,o){return this.http.get(`${this.config.serverUrl}/${this.config.apiVersion}/remit/corridor/${n}/${o}`)
+[found x1] excludeRequestUrls:[`/${ut.apiVersion}/register`,`/${ut.apiVersion}/auth/password/.*`,`/${ut.apiVersion}/remit/corridor/.*`]
+[found x1] return o>0&&(l=s(l/o)*o),l/r/Math.pow(10,this.exponent)}   (the axCurrency pipe: minor units -> major for display)
