@@ -122,7 +122,7 @@
    "post_data": "[not kept: third-party or telemetry request body]"
   },
   {
-   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797939350&event_id=ccb709de-4770-4dac-a6ca-bfbcd912dfdb&conversion_event=true&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=2ec592ff-4b7b-4132-b2a1-014027812146&sdid=33f24333-9658-4c5e-8940-a875e803a7f5&storage_type=local&timezone=GMT%2B1000&touchpoint_timestamp=1797939350&u=33f24333-9658-4c5e-8940-a875e803a7f5&n=__PAGE_VISIT__&is_revenue_event=f",
+   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797939350&event_id=ccb709de-4770-4dac-a6ca-bfbcd912dfdb&conversion_event=true&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=2ec592ff-4b7b-4132-b2a1-014027812146&sdid=33f24333-9658-4c5e-8940-a875e803a7f5&storage_type=local&timezone=[redacted]00&touchpoint_timestamp=1797939350&u=33f24333-9658-4c5e-8940-a875e803a7f5&n=__PAGE_VISIT__&is_revenue_event=f",
    "status": 200,
    "type": "xhr",
    "method": "POST",
@@ -133,7 +133,7 @@
    "post_data": "[not kept: third-party or telemetry request body]"
   },
   {
-   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797939350&event_id=366de365-1bcc-44b3-9fd3-2a6fbeef7b1c&conversion_event=false&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=2ec592ff-4b7b-4132-b2a1-014027812146&sdid=33f24333-9658-4c5e-8940-a875e803a7f5&storage_type=local&timezone=GMT%2B1000&touchpoint_timestamp=1797939350&u=33f24333-9658-4c5e-8940-a875e803a7f5&n=Singular-%20All%20page%20views&i",
+   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797939350&event_id=366de365-1bcc-44b3-9fd3-2a6fbeef7b1c&conversion_event=false&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=2ec592ff-4b7b-4132-b2a1-014027812146&sdid=33f24333-9658-4c5e-8940-a875e803a7f5&storage_type=local&timezone=[redacted]00&touchpoint_timestamp=1797939350&u=33f24333-9658-4c5e-8940-a875e803a7f5&n=Singular-%20All%20page%20views&i",
    "status": 200,
    "type": "xhr",
    "method": "POST",

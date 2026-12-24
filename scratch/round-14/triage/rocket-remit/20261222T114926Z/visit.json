@@ -515,7 +515,7 @@
    ]
   },
   {
-   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797940174&event_id=6d78f8dc-f9bf-4d3a-855b-b40c93c06230&conversion_event=true&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=2d58c6c7-5024-4579-b091-7824e38f7e6d&sdid=a489ebde-87a2-4bed-a2ca-cea263c42c15&storage_type=local&timezone=GMT%2B1000&touchpoint_timestamp=1797940174&u=a489ebde-87a2-4bed-a2ca-cea263c42c15&n=__PAGE_VISIT__&is_revenue_event=f",
+   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797940174&event_id=6d78f8dc-f9bf-4d3a-855b-b40c93c06230&conversion_event=true&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=2d58c6c7-5024-4579-b091-7824e38f7e6d&sdid=a489ebde-87a2-4bed-a2ca-cea263c42c15&storage_type=local&timezone=[redacted]00&touchpoint_timestamp=1797940174&u=a489ebde-87a2-4bed-a2ca-cea263c42c15&n=__PAGE_VISIT__&is_revenue_event=f",
    "status": 200,
    "type": "xhr",
    "method": "POST",
@@ -547,7 +547,7 @@
    ]
   },
   {
-   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797940174&event_id=cbf2adb9-5ae6-4083-8219-1431f4f6e01e&conversion_event=false&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=2d58c6c7-5024-4579-b091-7824e38f7e6d&sdid=a489ebde-87a2-4bed-a2ca-cea263c42c15&storage_type=local&timezone=GMT%2B1000&touchpoint_timestamp=1797940174&u=a489ebde-87a2-4bed-a2ca-cea263c42c15&n=Singular-%20All%20page%20views&i",
+   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797940174&event_id=cbf2adb9-5ae6-4083-8219-1431f4f6e01e&conversion_event=false&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=2d58c6c7-5024-4579-b091-7824e38f7e6d&sdid=a489ebde-87a2-4bed-a2ca-cea263c42c15&storage_type=local&timezone=[redacted]00&touchpoint_timestamp=1797940174&u=a489ebde-87a2-4bed-a2ca-cea263c42c15&n=Singular-%20All%20page%20views&i",
    "status": 200,
    "type": "xhr",
    "method": "POST",

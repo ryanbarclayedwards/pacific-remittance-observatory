@@ -167,7 +167,7 @@
    "body": "{\"timestamp\":1797939764055,\"status\":401,\"error\":\"Unauthorized\",\"path\":\"/v3/api/auth/validate\"}"
   },
   {
-   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797939762&event_id=0ab2e086-b9f1-41ad-b283-71e0ea5451e6&conversion_event=true&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=05b79874-bb54-4f39-a6b8-1484b5b4e796&sdid=3a1c3ef1-05bf-40f2-8fc4-3a3910f42c14&storage_type=local&timezone=GMT%2B1000&touchpoint_timestamp=1797939762&u=3a1c3ef1-05bf-40f2-8fc4-3a3910f42c14&n=__PAGE_VISIT__&is_revenue_event=f",
+   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797939762&event_id=0ab2e086-b9f1-41ad-b283-71e0ea5451e6&conversion_event=true&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=05b79874-bb54-4f39-a6b8-1484b5b4e796&sdid=3a1c3ef1-05bf-40f2-8fc4-3a3910f42c14&storage_type=local&timezone=[redacted]00&touchpoint_timestamp=1797939762&u=3a1c3ef1-05bf-40f2-8fc4-3a3910f42c14&n=__PAGE_VISIT__&is_revenue_event=f",
    "status": 200,
    "type": "xhr",
    "method": "POST",
@@ -249,7 +249,7 @@
    "body": "{\"timestamp\":1797939764729,\"status\":401,\"error\":\"Unauthorized\",\"path\":\"/v3/api/auth/validate\"}"
   },
   {
-   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797939762&event_id=f2b48b73-c686-4d88-bc3f-33c50cd822fd&conversion_event=false&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=05b79874-bb54-4f39-a6b8-1484b5b4e796&sdid=3a1c3ef1-05bf-40f2-8fc4-3a3910f42c14&storage_type=local&timezone=GMT%2B1000&touchpoint_timestamp=1797939762&u=3a1c3ef1-05bf-40f2-8fc4-3a3910f42c14&n=Singular-%20All%20page%20views&i",
+   "url": "https://sdk-api-v1.singular.net/api/v1/event?current_device_time=1797939762&event_id=f2b48b73-c686-4d88-bc3f-33c50cd822fd&conversion_event=false&k=SDID&a=mhits_limited_7faa798f&p=Web&i=com.rocketremit&screen_height=900&screen_width=1280&sdk=WebSDK-v1.4.12&singular_instance_id=05b79874-bb54-4f39-a6b8-1484b5b4e796&sdid=3a1c3ef1-05bf-40f2-8fc4-3a3910f42c14&storage_type=local&timezone=[redacted]00&touchpoint_timestamp=1797939762&u=3a1c3ef1-05bf-40f2-8fc4-3a3910f42c14&n=Singular-%20All%20page%20views&i",
    "status": 200,
    "type": "xhr",
    "method": "POST",
