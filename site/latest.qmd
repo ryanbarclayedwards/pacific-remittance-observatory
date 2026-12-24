@@ -42,14 +42,21 @@ scenarioById = new Map(scenarios.map(s => [s.observation_id, s]))
 newest = d3.max(latestObserved, d => d.collected_at)
 destinations = DESTINATION_ORDER.filter(c => latestObserved.some(d => d.destination_currency === c))
 SHORT = ({fee_unknown: "fee not published", no_benchmark: "no central bank rate for this date",
-          amount_received_missing: "amount received missing", not_observed: "not a price"})
+          amount_received_missing: "amount received missing", not_observed: "not a price",
+          fee_currency_unknown: "fee currency not stated"})
+// A fee the source states is charged on top of the amount sent (METHODOLOGY v0.16): the sender
+// pays the amount plus the fee. Shown only when the fee is in the sending currency.
+feeOnTop = d => /^false$/i.test(d.amount_sent_includes_fee || "") && d.fee !== ""
+money = (cur, v) => `${MONEY[cur] ?? ""}${fmtNum(v, Number.isInteger(v) ? 0 : 2)}${MONEY[cur] ? "" : " " + cur}`
+youPay = d => feeOnTop(d) && d.fee_currency === d.origin_currency
+  ? html`<br><span class="status-note">You pay ${money(d.origin_currency, num(d.amount_sent) + num(d.fee))} (${money(d.origin_currency, num(d.amount_sent))} plus the ${money(d.fee_currency, num(d.fee))} fee)</span>` : ""
 isOrbitScenario = d => d.provider_id === "orbitremit" && scenarioById.has(d.observation_id)
 laterFee = d => (/(\$\d+(?:\.\d+)?) per transaction/.exec(d.fee_statement || "") || [])[1]
 providerCell = d => isOrbitScenario(d)
   ? html`<strong>OrbitRemit</strong><br><span class="status-note">New customers' first transfer (fee-free promotion)</span>`
   : html`<strong>${d.provider_name_raw}</strong>${d.option_name_raw && d.option_name_raw !== d.provider_name_raw ? html`<br><span class="status-note">${d.option_name_raw}</span>` : ""}`
 feeCell = d => isOrbitScenario(d) ? html`0 <span class="status-note">on the first transfer</span>`
-  : d.fee !== "" ? `${fmtNum(num(d.fee))} ${d.fee_currency}`
+  : d.fee !== "" ? html`${fmtNum(num(d.fee))} ${d.fee_currency}${feeOnTop(d) ? html` <span class="status-note">added to what you pay</span>` : ""}`
   : html`<span class="status-note">Not published</span>`
 costText = c => {
   if (!c) return html`<span class="status-note">Not calculated</span>`
@@ -69,7 +76,7 @@ priceTable = (rs, {withAmount = false} = {}) => html`<div class="table-wrap"><ta
 <th>Cost compared with the central bank's rate</th><th>How we got this price</th><th>When we checked</th></tr></thead>
 <tbody>${rs.map(d => html`<tr><td>${providerCell(d)}</td>
   ${withAmount ? html`<td class="num">${MONEY[d.origin_currency] ?? ""}${fmtNum(num(d.amount_sent), 0)}</td>` : ""}
-  <td class="headline-num">${fmtNum(num(d.amount_received))} ${d.destination_currency}</td>
+  <td class="headline-num">${fmtNum(num(d.amount_received))} ${d.destination_currency}${youPay(d)}</td>
   <td>${feeCell(d)}</td><td>${costCell(d)}</td><td>${howCell(d)}</td><td>${whenCell(d)}</td></tr>`)}</tbody></table></div>
 ${rs.filter(isOrbitScenario).slice(0, 1).map(d => html`<p class="status-note table-foot">OrbitRemit, later transfers: ${laterFee(d) ? `a fee OrbitRemit states as "${laterFee(d)} per transaction"` : "a per-transaction fee"}, at an exchange rate it does not publish, so no price is shown for returning customers.</p>`)}`
 ```
@@ -110,6 +117,8 @@ moreDetail(html, "How to read these tables", html`
 <p><strong>A fee of zero is not a low cost.</strong> Most of what a transfer costs is usually in the
 exchange rate, which the "cost" column captures. It compares what your family receives with what
 the receiving country's central bank rate would give for the same amount sent.</p>
+<p><strong>"You pay"</strong> appears where a provider charges its fee on top of the amount sent.
+The sender pays the amount plus the fee, and the fee is counted in the cost column.</p>
 <p><strong>Costs compare within one destination, not across destinations.</strong> ${ACROSS_DESTINATIONS}</p>
 <p><strong>"Not published"</strong> means the provider's page states no fee for that price. The
 fee is unknown, not zero, so no cost is calculated for that row.</p>

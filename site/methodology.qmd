@@ -10,7 +10,7 @@ common = load(d3)
 manifest = common.manifest
 // The summary below was written for this version of docs/METHODOLOGY.md. If the full document
 // has moved on, the page says so (Round 13 drift guard).
-SUMMARY_VERSION = "0.14"
+SUMMARY_VERSION = "0.16"
 FULL = "https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/docs/METHODOLOGY.md"
 ```
 
@@ -25,7 +25,7 @@ manifest.methodology_version && manifest.methodology_version !== SUMMARY_VERSION
 This is a short summary for readers. The full methodology, with every decision, its date and
 its reasoning, is
 [`docs/METHODOLOGY.md`](https://github.com/ryanbarclayedwards/pacific-remittance-observatory/blob/main/docs/METHODOLOGY.md)
-in the repository. This summary was written for version 0.14 of that document.
+in the repository. This summary was written for version 0.16 of that document.
 
 ## What is collected
 
@@ -52,12 +52,14 @@ give for the same amount:
 
 > cost (%) = (amount sent × central bank rate − amount received) ÷ (amount sent × central bank rate) × 100
 
-It includes the exchange-rate margin and any fee taken out of the amount sent. A fee charged on
-top of the amount sent is not in the figure, so the site shows the fee separately, beside the
-cost. **A fee of zero is not a low cost:**
-most of the cost is usually in the exchange rate. Where a provider does not state its fee for a
-price, the fee is unknown, not zero, and no cost is calculated. (Full document, sections 2.2 and
-2.5.)
+It includes the exchange-rate margin and the provider's fee. A fee taken out of the amount sent
+is already reflected in what your family receives. A fee the provider says it charges on top of
+the amount sent is added to the cost. This follows the World Bank's convention: fee plus
+exchange-rate margin, as a share of the amount sent. Where a provider does not say which it
+does, only what your family receives is used, and the fee is shown separately, beside the cost.
+**A fee of zero is not a low cost:** most of the cost is usually in the exchange rate. Where a
+provider does not state its fee for a price, the fee is unknown, not zero, and no cost is
+calculated. (Full document, section 2.2.)
 
 ## The central bank rates
 
