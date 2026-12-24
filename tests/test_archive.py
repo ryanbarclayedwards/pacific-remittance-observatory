@@ -6,6 +6,7 @@ cases guard against the specific false positives Round 2's sweep actually produc
 bundled "Captcha" error-message strings, Western Union's Akamai *hostname* (not a challenge),
 and Remitly's unrelated `this.blocked` JS variable.
 """
+import gzip
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -228,4 +229,36 @@ def test_hash_is_over_body_only_so_redirect_metadata_changes_no_path(tmp_path, m
     sha_a, path_a = archive_bytes("p", "https://example.test/x", 200, {}, b"same", fetched_at=when)
     sha_b, path_b = archive_bytes("q", "https://example.test/x", 200, {}, b"same", fetched_at=when,
                                   final_url="https://example.test/y", redirects=[])
+    assert sha_a == sha_b and path_a.name == path_b.name
+
+
+# Header values never stored (maintainer decision 2026-12-24): names kept, values replaced.
+
+def test_cookie_authorization_and_token_header_values_are_not_stored(tmp_path, monkeypatch):
+    monkeypatch.setattr(archive_mod, "ARCHIVE_ROOT", tmp_path)
+    url = "https://example.test/api"
+    body = b'{"fee":399}'
+    hdrs = {"Set-Cookie": "sid=abc123", "X-Auth-Token": "eyJhbGciOi.secret.sig", "x-csrf-token": "t0k",
+            "X-Session-Id": "s1", "Authorization": "Bearer xyz", "Content-Type": "application/json",
+            "Access-Control-Expose-Headers": "X-Auth-Token"}
+    res = fetch_and_archive("p", url, transport=_mock({url: (200, hdrs, body)}))
+    env = _envelope(res.archive_path)
+    h = {k.lower(): v for k, v in env["headers"].items()}
+    for name in ("set-cookie", "x-auth-token", "x-csrf-token", "x-session-id", "authorization"):
+        assert h[name] == archive_mod.HEADER_VALUE_PLACEHOLDER
+    assert h["content-type"] == "application/json"
+    assert h["access-control-expose-headers"] == "X-Auth-Token"   # a header *naming* a token is kept
+    raw = gzip.decompress(res.archive_path.read_bytes()).decode()
+    for secret in ("abc123", "eyJhbGciOi", "t0k", "Bearer xyz"):
+        assert secret not in raw
+    import hashlib
+    assert res.sha256 == hashlib.sha256(body).hexdigest() and res.archive_path.name == f"{res.sha256}.json.gz"
+    assert env["body"] == body.decode()
+
+
+def test_header_redaction_changes_no_hash_or_path(tmp_path, monkeypatch):
+    monkeypatch.setattr(archive_mod, "ARCHIVE_ROOT", tmp_path)
+    when = datetime(2026, 12, 24, tzinfo=timezone.utc)
+    sha_a, path_a = archive_bytes("p", "https://example.test/x", 200, {}, b"same", fetched_at=when)
+    sha_b, path_b = archive_bytes("q", "https://example.test/x", 200, {"x-auth-token": "t"}, b"same", fetched_at=when)
     assert sha_a == sha_b and path_a.name == path_b.name

@@ -10,7 +10,7 @@
   "access-control-allow-origin": "app://localhost",
   "access-control-allow-credentials": "true",
   "access-control-expose-headers": "X-Auth-Token",
-  "x-auth-token": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJTcHJpbmcgU2VjdXJpdHkgUkVTVCBHcmFpbHMgUGx1Z2luIiwic3ViIjoiX19ncmFpbHMuYW5vbnltb3VzLnVzZXJfXyIsImV4cCI6MTc5Nzk4MjY5MCwiaWF0IjoxNzk3OTgwODkwLCJyb2xlcyI6WyJST0xFX0FOT05ZTU9VUyJdfQ.ECzjY36Krw-67388fOJ7R9rMJJpnJ00QGvM4rpSFRK4",
+  "x-auth-token": "[value not stored: redacted 2026-12-24, maintainer decision]",
   "content-type": "application/json;charset=UTF-8",
   "content-language": "en-US",
   "keep-alive": "timeout=5, max=100",

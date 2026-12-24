@@ -15,6 +15,7 @@ import base64
 import gzip
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -36,6 +37,25 @@ USER_AGENT = (
     "PacificRemittanceObservatory/0.2 "
     "(+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)"
 )
+
+# Response headers whose values are never written to the archive, only their names (maintainer
+# decision 2026-12-24, Round 14). A cookie, an authorization value or a token a server hands out
+# (e.g. Rocket Remit's anonymous `x-auth-token`) is not evidence of a price, and storing it would
+# publish it. Matched case-insensitively: these exact names, plus any name containing one of
+# the fragments. The body, and so raw_payload_sha256 and the archive path, are never affected.
+HEADER_VALUES_NOT_STORED = frozenset({"set-cookie", "cookie", "authorization", "proxy-authorization"})
+HEADER_NAME_FRAGMENTS_NOT_STORED = re.compile(r"token|auth|session|secret|api[-_]?key|csrf|xsrf", re.I)
+HEADER_VALUE_PLACEHOLDER = "[value not stored]"
+
+
+def stored_headers(headers: dict) -> dict:
+    """The response headers as written to the archive envelope: every name kept, but the value of
+    a cookie, authorization or token-bearing header replaced by HEADER_VALUE_PLACEHOLDER."""
+    return {k: (HEADER_VALUE_PLACEHOLDER
+                if k.lower() in HEADER_VALUES_NOT_STORED or HEADER_NAME_FRAGMENTS_NOT_STORED.search(k)
+                else v)
+            for k, v in headers.items()}
+
 
 # Phrases from the *visible body* of known bot-challenge and interstitial pages. Deliberately
 # conservative: Round 2's sweep found several false-positive-prone strings in genuine pages
@@ -187,7 +207,7 @@ def archive_bytes(
            if final_url is not None else {}),
         "fetched_at": fetched_at.isoformat(),
         "status_code": status_code,
-        "headers": {k: v for k, v in headers.items()},
+        "headers": stored_headers(headers),
         "encoding": encoding,
         "body": body_text,
     }
