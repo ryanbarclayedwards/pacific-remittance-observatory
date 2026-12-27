@@ -22,7 +22,7 @@ Two different kinds of data, shown as two visibly different series and never joi
   The audit covered Tonga only, so Fiji and Samoa have no 2023 series.
 - **Automated collection** (filled marks, one colour per provider): prices the collector read
   from providers' public pages each day, from September 2026. A circle is a quote from the
-  provider's website. A square or triangle is a price calculated from a bank's published rate
+  provider's website. A square or triangle is a price calculated from a provider's published rate
   and fees (from its rate table or its public rate feed), not a live quote.
 
 The change from one to the other is a **methodological break**. The two series differ in how
@@ -39,11 +39,12 @@ observed = rows.filter(d => d.availability_status === "observed")
 // split a series into runs of consecutive days so no line bridges a gap (no interpolation)
 segmented = (arr, gapDays) => {
   const out = []
-  for (const [, g] of d3.group(arr, d => d.origin_currency, d => d.provider_id, d => d.amount_sent)) for (const [, h] of g) for (const [, v] of h) {
+  // option_id too: a provider's standard and first-transfer prices are separate series, never joined
+  for (const [, g] of d3.group(arr, d => d.origin_currency, d => [d.provider_id, d.option_id || ""].join("|"), d => d.amount_sent)) for (const [, h] of g) for (const [, v] of h) {
     let s = 0, prev = null
     for (const d of v.slice().sort((a, b) => day(a) - day(b))) {
       if (prev && (day(d) - prev) / 864e5 > gapDays) s++
-      prev = day(d); out.push({...d, seg: [d.origin_currency, d.provider_id, d.amount_sent, s].join("|")})
+      prev = day(d); out.push({...d, seg: [d.origin_currency, d.provider_id, d.option_id || "", d.amount_sent, s].join("|")})
     }
   }
   return out
@@ -57,7 +58,10 @@ destinations = Array.from(new Set(observed.filter(d => isProviderRow(d) || isBen
 // (slot 1 is the 2023 audit); any further provider folds into "Other providers".
 autoOrder = Array.from(d3.rollup(observed.filter(isProviderRow), v => d3.min(v, d => d.collected_at), d => d.provider_name_raw))
   .sort((a, b) => d3.ascending(a[1], b[1])).map(([name]) => name)
-SLOTS = ["#f47230", "#00b894", "#f2a600", "#ee7fac"]  // categorical slots 2-5 (slot 1, blue, is the 2023 audit); validated light and dark, 2026-12-14
+SLOTS = ["#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"]  // categorical slots 2-7 in the palette's fixed order (slot 1, blue, is the 2023 audit). Slots 6-7 added 2026-12-27; light mode passes (contrast relief: table views); dark mode fails the lightness band on slots 4-5 (#f2a600, #ee7fac), not yet fixed
+isPromo = d => /^true$/i.test(d.rate_is_promotional || "")
+priceType = d => isPromo(d) ? "New customers' first transfer (promotion)" : "Standard price"
+PROMO_NOTE = "Dashed lines and hollow marks are a new customer's first-transfer price, a promotion. It is a separate series from the provider's standard price and is never joined to it. Compare it with other first-transfer prices, not with a standard price."
 autoLabel = name => autoOrder.indexOf(name) < SLOTS.length ? `Automated: ${name}` : "Automated: other providers"
 benchLabel = d => `${BANK_SHORT[d.provider_id] ?? d.provider_name_raw} rate`
 ```
@@ -130,13 +134,20 @@ Plot.plot({
       channels: {"Central bank": d => BANK_NAME[d.provider_id] ?? d.provider_name_raw, Date: d => day(d).toISOString().slice(0, 10)}, tip: true}),
     Plot.dot(auditIn, {x: day, y: d => num(d.provider_fx_rate), fy: "origin_currency", stroke: () => "2023 manual audit", r: 3, strokeWidth: 1.2,
       channels: {Provider: "provider_name_raw", Platform: "source_url", Date: d => d.collected_at.slice(0, 10)}, tip: true}),
-    Plot.line(autoSeg, {x: day, y: d => num(d.provider_fx_rate), z: "seg", fy: "origin_currency", stroke: d => autoLabel(d.provider_name_raw), strokeWidth: 2}),
-    Plot.dot(autoSeg, {x: day, y: d => num(d.provider_fx_rate), fy: "origin_currency", fill: d => autoLabel(d.provider_name_raw), r: 4,
+    Plot.line(autoSeg.filter(d => !isPromo(d)), {x: day, y: d => num(d.provider_fx_rate), z: "seg", fy: "origin_currency", stroke: d => autoLabel(d.provider_name_raw), strokeWidth: 2}),
+    Plot.line(autoSeg.filter(isPromo), {x: day, y: d => num(d.provider_fx_rate), z: "seg", fy: "origin_currency", stroke: d => autoLabel(d.provider_name_raw), strokeWidth: 2, strokeDasharray: "5,3"}),
+    // standard price: filled marks; first-transfer price (a promotion): hollow marks, constant fill "none"
+    ...[false, true].map(promo => Plot.dot(autoSeg.filter(d => isPromo(d) === promo), {x: day, y: d => num(d.provider_fx_rate), fy: "origin_currency",
+      ...(promo ? {fill: "none", stroke: d => autoLabel(d.provider_name_raw), strokeWidth: 1.5} : {fill: d => autoLabel(d.provider_name_raw)}), r: 4,
       symbol: methodLabel,
-      channels: {Provider: "provider_name_raw", "Amount sent": d => `${d.amount_sent} ${d.origin_currency}`, "Amount received": d => `${fmtNum(num(d.amount_received))} ${d.destination_currency}`,
-        Method: methodLabel, "Checked": d => fmtTs(d.collected_at)}, tip: true}),
+      channels: {Provider: "provider_name_raw", Price: priceType, "Amount sent": d => `${d.amount_sent} ${d.origin_currency}`, "Amount received": d => `${fmtNum(num(d.amount_received))} ${d.destination_currency}`,
+        Method: methodLabel, "Checked": d => fmtTs(d.collected_at)}, tip: true})),
   ]
 })
+```
+
+```{ojs}
+autoSeg.some(isPromo) ? html`<p class="status-note">${PROMO_NOTE}</p>` : html``
 ```
 
 ::: {.status-note}
@@ -156,7 +167,7 @@ published on its page.</p>`)
 ```{ojs}
 html`<details><summary>Table view of the plotted provider quotes</summary>${Inputs.table(
   auditIn.concat(autoSeg).map(d => ({Series: d.collection_method === "manual_audit" ? "2023 manual audit" : "Automated", Checked: d.collection_method === "manual_audit" ? d.collected_at.slice(0, 10) : fmtTs(d.collected_at),
-    Provider: d.provider_name_raw, Route: `${place(d.origin_currency)} → ${place(d.destination_currency)}`, "Amount sent": num(d.amount_sent),
+    Provider: d.provider_name_raw, Price: d.collection_method === "manual_audit" ? "" : priceType(d), Route: `${place(d.origin_currency)} → ${place(d.destination_currency)}`, "Amount sent": num(d.amount_sent),
     "Amount received": num(d.amount_received), "Quoted rate": num(d.provider_fx_rate),
     Method: methodLabel(d),
     "observation_id": d.observation_id})), {rows: 15})}</details>`
@@ -213,13 +224,17 @@ costRows.length === 0 ? md`*No total cost can be computed for ${place(dest)} yet
   width, height: 420,
   x: {label: null}, y: {label: "Cost compared with the central bank's rate, %", grid: true},
   fx: {label: null, tickFormat: c => `${c} → ${dest}`},
+  marginRight: 110,
+  fy: {label: null, tickFormat: p => p === "Standard price" ? "Standard price" : "First transfer\n(promotion)", domain: ["Standard price", "New customers' first transfer (promotion)"].filter(p => costRows.some(d => (d.collection_method === "manual_audit" ? "Standard price" : priceType(d)) === p))},
   color: {legend: true, domain: costDomain, range: costDomain.map(l => colourRange[colourDomain.indexOf(l)])},
   symbol: {legend: true, domain: ["Same-day central bank rate", "Earlier day's rate"], range: ["circle", "diamond"]},
   marks: [
     Plot.ruleY([0], {stroke: "currentColor", strokeOpacity: 0.4}),
-    Plot.dot(costRows, {x: day, y: "cost", fx: "origin_currency", symbol: d => d.carried ? "Earlier day's rate" : "Same-day central bank rate",
-      stroke: costLabel, fill: d => d.carried ? "none" : costLabel(d), fillOpacity: 0.5, r: 3,
-      channels: {Provider: "provider_name_raw", Source: "source_url", "Central bank": d => BANK_NAME[d.c.benchmark_source] ?? d.c.benchmark_source, "Rate dated": d => d.c.benchmark_source_date, "Days old": d => d.c.benchmark_age_days, "Rate flagged": d => isFlagged(d.c.benchmark_quality_flag) ? "yes" : "no"}, tip: true})
+    // Hollow = compared with an earlier day's rate. A constant fill "none" on its own mark: "none" returned
+    // from a colour channel is an unknown category and Plot drops the mark (fixed 2026-12-27).
+    ...[false, true].map(carried => Plot.dot(costRows.filter(d => d.carried === carried), {x: day, y: "cost", fx: "origin_currency", fy: d => d.collection_method === "manual_audit" ? "Standard price" : priceType(d), symbol: () => carried ? "Earlier day's rate" : "Same-day central bank rate",
+      stroke: costLabel, ...(carried ? {fill: "none"} : {fill: costLabel, fillOpacity: 0.5}), r: 3,
+      channels: {Provider: "provider_name_raw", Price: d => d.collection_method === "manual_audit" ? "" : priceType(d), Source: "source_url", "Central bank": d => BANK_NAME[d.c.benchmark_source] ?? d.c.benchmark_source, "Rate dated": d => d.c.benchmark_source_date, "Days old": d => d.c.benchmark_age_days, "Rate flagged": d => isFlagged(d.c.benchmark_quality_flag) ? "yes" : "no"}, tip: true}))
   ]
 })
 ```
@@ -231,6 +246,6 @@ flaggedCosts.length === 0 ? md`` : md`**${flaggedCosts.length} point${flaggedCos
 
 ```{ojs}
 html`<details><summary>Table view of cost</summary>${Inputs.table(costRows.map(d => ({Checked: d.collection_method === "manual_audit" ? d.collected_at.slice(0, 10) : fmtTs(d.collected_at), Provider: d.provider_name_raw,
-  Route: `${place(d.origin_currency)} → ${place(d.destination_currency)}`, "Amount sent": num(d.amount_sent), Source: d.source_url, "Central bank": BANK_NAME[d.c.benchmark_source] ?? d.c.benchmark_source, "Cost, %": d.cost,
+  Price: d.collection_method === "manual_audit" ? "" : priceType(d), Route: `${place(d.origin_currency)} → ${place(d.destination_currency)}`, "Amount sent": num(d.amount_sent), Source: d.source_url, "Central bank": BANK_NAME[d.c.benchmark_source] ?? d.c.benchmark_source, "Cost, %": d.cost,
   "Earlier day's rate": d.carried, "Days old": num(d.c.benchmark_age_days), observation_id: d.observation_id})), {rows: 15})}</details>`
 ```

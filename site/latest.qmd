@@ -35,7 +35,10 @@ latestOf = arr => Array.from(
   d3.rollup(arr.filter(d => d.availability_status === "observed"), v => d3.greatest(v, d => d.collected_at), groupKey).values())
 // Alphabetical by provider, then amount: never by amount received or cost (maintainer decision,
 // at least until the fortnight of scheduled runs ends, about 30 December 2026).
+// A provider's standard price comes before its first-transfer price (rate_is_promotional), never merged.
+isPromoRow = d => /^true$/i.test(d.rate_is_promotional || "")
 byName = (a, b) => d3.ascending(a.provider_name_raw, b.provider_name_raw) || d3.ascending(num(a.amount_sent), num(b.amount_sent))
+  || d3.ascending(+isPromoRow(a), +isPromoRow(b))
 latestObserved = latestOf(providerRows).sort(byName)
 retiredLatest = latestOf(retiredRows).sort(byName)
 scenarioById = new Map(scenarios.map(s => [s.observation_id, s]))
@@ -51,11 +54,16 @@ money = (cur, v) => `${MONEY[cur] ?? ""}${fmtNum(v, Number.isInteger(v) ? 0 : 2)
 youPay = d => feeOnTop(d) && d.fee_currency === d.origin_currency
   ? html`<br><span class="status-note">You pay ${money(d.origin_currency, num(d.amount_sent) + num(d.fee))} (${money(d.origin_currency, num(d.amount_sent))} plus the ${money(d.fee_currency, num(d.fee))} fee)</span>` : ""
 isOrbitScenario = d => d.provider_id === "orbitremit" && scenarioById.has(d.observation_id)
+// A first-transfer price stored as its own row (e.g. Rocket Remit's FIRST_TIME price), labelled as OrbitRemit's is.
+isFirstTransfer = d => !isOrbitScenario(d) && isPromoRow(d)
+FIRST_NOTE = "A first-transfer price is a one-off offer for a new customer's first transfer. Compare it with other first-transfer prices, not with a standard price."
 laterFee = d => (/(\$\d+(?:\.\d+)?) per transaction/.exec(d.fee_statement || "") || [])[1]
 providerCell = d => isOrbitScenario(d)
   ? html`<strong>OrbitRemit</strong><br><span class="status-note">New customers' first transfer (fee-free promotion)</span>`
+  : isFirstTransfer(d) ? html`<strong>${d.provider_name_raw}</strong><br><span class="status-note">New customers' first transfer (promotional rate${num(d.fee) === 0 ? ", no fee" : ""})</span>`
   : html`<strong>${d.provider_name_raw}</strong>${d.option_name_raw && d.option_name_raw !== d.provider_name_raw ? html`<br><span class="status-note">${d.option_name_raw}</span>` : ""}`
 feeCell = d => isOrbitScenario(d) ? html`0 <span class="status-note">on the first transfer</span>`
+  : isFirstTransfer(d) && d.fee !== "" ? html`${fmtNum(num(d.fee))} ${d.fee_currency} <span class="status-note">on the first transfer</span>`
   : d.fee !== "" ? html`${fmtNum(num(d.fee))} ${d.fee_currency}${feeOnTop(d) ? html` <span class="status-note">added to what you pay</span>` : ""}`
   : html`<span class="status-note">Not published</span>`
 costText = c => {
@@ -78,6 +86,7 @@ priceTable = (rs, {withAmount = false} = {}) => html`<div class="table-wrap"><ta
   ${withAmount ? html`<td class="num">${MONEY[d.origin_currency] ?? ""}${fmtNum(num(d.amount_sent), 0)}</td>` : ""}
   <td class="headline-num">${fmtNum(num(d.amount_received))} ${d.destination_currency}${youPay(d)}</td>
   <td>${feeCell(d)}</td><td>${costCell(d)}</td><td>${howCell(d)}</td><td>${whenCell(d)}</td></tr>`)}</tbody></table></div>
+${rs.some(d => isOrbitScenario(d) || isFirstTransfer(d)) ? html`<p class="status-note table-foot">${FIRST_NOTE}</p>` : ""}
 ${rs.filter(isOrbitScenario).slice(0, 1).map(d => html`<p class="status-note table-foot">OrbitRemit, later transfers: ${laterFee(d) ? `a fee OrbitRemit states as "${laterFee(d)} per transaction"` : "a per-transaction fee"}, at an exchange rate it does not publish, so no price is shown for returning customers.</p>`)}`
 ```
 
