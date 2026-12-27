@@ -1,0 +1,28 @@
+{
+ "url": "https://rates.kiwibank.co.nz/robots.txt",
+ "requested_utc": "2026-12-27T00:46:26+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)",
+ "status": 403,
+ "response_headers": {
+  "content-type": "application/json",
+  "content-length": "42",
+  "x-amz-cf-pop": "SYD62-P3, BNE50-P1",
+  "x-amz-apigw-id": "JBPrmGyuywMEUpg=",
+  "x-amzn-requestid": "4d185232-95e0-4314-a934-f67f62ef837c",
+  "x-amzn-errortype": "MissingAuthenticationTokenException",
+  "x-amz-cf-id": "MZXBjKQajiqnR7uPYDA1D22kv676ysBN91Hg8IqwK8n3B6hk9-s1bA==",
+  "cache-control": "max-age=0",
+  "date": "Sun, 27 Dec 2026 00:46:27 GMT",
+  "connection": "keep-alive",
+  "x-forwarded-host": "https://www.kiwibank.co.nz",
+  "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://player.vimeo.com https://f.vimeocdn.com https://7295740.collect.igodigital.com https://*.doubleclick.net https://api.addressfinder.io https://api.lo.ranqx.com https://calculators.gbst.com https://connect.facebook.net https://maps.googleapis.com https://media.kiwibank.co.nz https://*.googlesyndication.com https://snap.licdn.com https://www.google-analytics.com https://www.googletagmanager.com https://www.googletagservices.com https://www.youtube.com https://*.optimizely.com https://optimizely.s3.amazonaws.com https://cdn-assets-prod.s3.amazonaws.com https://*.googletagmanager.com https://youtube.com https://www.youtube.com https://*.qualtrics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://media.kiwibank.co.nz; connect-src 'self' https://player.vimeo.com https://f.vimeocdn.com https://*.optimizely.com https://*.google.com https://*.kiwibank.co.nz https://api.lo.ranqx.com https://*.doubleclick.net https://maps.googleapis.com https://public-web-deployment.ent.ap-southeast-2.aws.found.io https://*.google-analytics.com https://*.googletagmanager.com https://*.linkedin.com https://api.addressfinder.io https://*.qualtrics.com https://*.googlesyndication.com; font-src 'self' https://fonts.gstatic.com https://media.kiwibank.co.nz https://fonts.googleapis.com; frame-src https://ui.ranqx.com https://player.vimeo.com https://vimeo.com https://*.typeform.com https://bugcrowd.com https://*.doubleclick.net https://cloud.communication.kiwibank.co.nz https://cloud.communications.kiwibank.co.nz https://kiwibank.prod.digital.gbst.com https://www.youtube.com https://youtube.com https://a25750620975.cdn.optimizely.com https://a25750620975.cdn-pci.optimizely.com https://*.googletagmanager.com; img-src 'self' data: https://i.vimeocdn.com https://f.vimeocdn.com https://*.doubleclick.net https://i.ytimg.com https://maps.googleapis.com https://maps.gstatic.com https://media.kiwibank.co.nz https://nova.collect.igodigital.com https://*.linkedin.com https://www.facebook.com https://*.google-analytics.com https://www.google.co.nz https://*.googletagmanager.com https://app.optimizely.com https://cdn.optimizely.com https://www.google.com https://*.googlesyndication.com https://*.2mdn.net https://www.google.com.au https://*.qualtrics.com; frame-ancestors 'self' https://app.optimizely.com; object-src 'self' data:;",
+  "strict-transport-security": "max-age=31536000; includeSubDomains",
+  "referrer-policy": "strict-origin-when-cross-origin",
+  "x-content-type-options": "nosniff",
+  "x-xss-protection": "1; mode=block",
+  "x-frame-options": "DENY",
+  "ak-test": "true"
+ },
+ "sha256": "f249b63cb2fcb66b47e86f906c98f8fd912e82dd035b4e53d7e72fc1960cfd16",
+ "body": "{\"message\":\"Missing Authentication Token\"}"
+}
