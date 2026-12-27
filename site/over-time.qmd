@@ -58,7 +58,27 @@ destinations = Array.from(new Set(observed.filter(d => isProviderRow(d) || isBen
 // (slot 1 is the 2023 audit); any further provider folds into "Other providers".
 autoOrder = Array.from(d3.rollup(observed.filter(isProviderRow), v => d3.min(v, d => d.collected_at), d => d.provider_name_raw))
   .sort((a, b) => d3.ascending(a[1], b[1])).map(([name]) => name)
-SLOTS = ["#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"]  // categorical slots 2-7 in the palette's fixed order (slot 1, blue, is the 2023 audit). Slots 6-7 added 2026-12-27; light mode passes (contrast relief: table views); dark mode fails the lightness band on slots 4-5 (#f2a600, #ee7fac), not yet fixed
+// Categorical slots 2-7 in the reference palette's fixed order (slot 1, blue, is the 2023 audit).
+// Each mode uses its own validated column (2026-12-27): light on the light surface passes, with
+// contrast relief (four slots below 3:1, so the table views are required); dark on #222222 passes
+// every check. Until 2026-12-27 the light values were used in both modes, and the dark-mode
+// lightness band failed on slots 4-5; the earlier comment saying both modes were validated was wrong.
+SLOTS_LIGHT = ["#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"]
+SLOTS_DARK  = ["#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef"]
+SLOTS = dark ? SLOTS_DARK : SLOTS_LIGHT
+AUDIT_COLOUR = dark ? "#338ced" : "#257de0"
+BENCH_COLOUR = dark ? "#9c9c9c" : "#666666"
+// Plot's own stylesheet paints charts white; in dark mode that left white axis text on a white
+// chart. Charts now sit on the surface their colours were validated against.
+PLOT_STYLE = dark ? "--plot-background: #222222; background: #222222; color: #dee2e6;" : undefined
+// Follows the site's light/dark toggle (Quarto sets body.quarto-dark), so the charts redraw on a switch.
+dark = Generators.observe(notify => {
+  const f = () => notify(document.body.classList.contains("quarto-dark"))
+  f()
+  const o = new MutationObserver(f)
+  o.observe(document.body, {attributes: true, attributeFilter: ["class"]})
+  return () => o.disconnect()
+})
 isPromo = d => /^true$/i.test(d.rate_is_promotional || "")
 priceType = d => isPromo(d) ? "New customers' first transfer (promotion)" : "Standard price"
 PROMO_NOTE = "Dashed lines and hollow marks are a new customer's first-transfer price, a promotion. It is a separate series from the provider's standard price and is never joined to it. Compare it with other first-transfer prices, not with a standard price."
@@ -109,8 +129,8 @@ auditIn = audit.filter(inRange)
 autoLabels = Array.from(new Set(autoOrder.filter(n => auto.some(d => d.provider_name_raw === n)).map(autoLabel)))
 benchLabels = Array.from(new Set(bench.map(benchLabel)))
 colourDomain = [...(audit.length ? ["2023 manual audit"] : []), ...autoLabels, ...benchLabels]
-colourRange = colourDomain.map(l => l === "2023 manual audit" ? "#257de0" : l.startsWith("Automated: other") ? "#999999"
-  : l.startsWith("Automated: ") ? SLOTS[autoOrder.indexOf(l.slice(11))] : "#666666")
+colourRange = colourDomain.map(l => l === "2023 manual audit" ? AUDIT_COLOUR : l.startsWith("Automated: other") ? "#999999"
+  : l.startsWith("Automated: ") ? SLOTS[autoOrder.indexOf(l.slice(11))] : BENCH_COLOUR)
 TARIFF = "Calculated: published rate table"
 FEED = "Calculated: public rate feed"
 LIVE = "Quote from the provider's website"
@@ -119,6 +139,7 @@ RENDERED = "Quote read from the website calculator"
 methodLabel = d => d.collection_method === "published_tariff" ? TARIFF : d.collection_method === "client_api" ? FEED
   : d.collection_method === "manual_audit" ? "2023 manual audit" : d.collection_method === "rendered_quote" ? RENDERED : LIVE
 Plot.plot({
+  style: PLOT_STYLE,
   width, height: 460, marginRight: 70,
   x: {domain, label: null}, y: {label: `${dest} per 1 unit sent`, grid: true},
   fy: {label: null, tickFormat: c => `${c} → ${dest}`},
@@ -221,6 +242,7 @@ costLabel = d => d.collection_method === "manual_audit" ? "2023 manual audit" : 
 costRows = auditCost.concat(autoCost)
 costDomain = colourDomain.filter(l => costRows.some(d => costLabel(d) === l))
 costRows.length === 0 ? md`*No total cost can be computed for ${place(dest)} yet.*` : Plot.plot({
+  style: PLOT_STYLE,
   width, height: 420,
   x: {label: null}, y: {label: "Cost compared with the central bank's rate, %", grid: true},
   fx: {label: null, tickFormat: c => `${c} → ${dest}`},
