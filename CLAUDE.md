@@ -1,9 +1,10 @@
 # CLAUDE.md — Pacific Remittance Observatory
 
-**v2.3 — 21 December 2026** (v2: 9 September 2026; v2.1, 10 December 2026, re-attributes the
+**v2.4 — 27 December 2026** (v2: 9 September 2026; v2.1, 10 December 2026, re-attributes the
 project as a personal project and records the Quarto site as the front end; v2.2 adds §4's
 standing approval to push; v2.3 allows an automated browser for public calculators, §1.5 and
-§3). Read in full before any task. This overrides general helpfulness.
+§3; v2.4 says in §1.4 that asking a provider for permission is allowed, provided nothing
+depends on the answer). Read in full before any task. This overrides general helpfulness.
 
 **Project:** an open, append-only database of remittance prices for Australia and New Zealand →
 Pacific corridors, collected automatically from public sources.
@@ -65,6 +66,26 @@ goodwill. **Do not introduce:**
 
 If a provider cannot be observed from a public surface without credentials, it is
 `unobservable`. That is a recorded finding, not a problem to solve creatively.
+
+**Asking for permission is allowed; depending on it is not — maintainer decision 2026-12-27.**
+The maintainer may ask a provider for permission to collect or publish the prices it shows on
+its public pages, for example where its terms require written permission. The project never
+depends on the answer:
+
+- collection uses the same public surface whether or not permission is given; never a feed,
+  key, account or file the provider supplies because we asked;
+- a grant can only clear a terms question. It never widens what is collected, and it never
+  overrides §1.5;
+- no reply changes nothing: the provider stays exactly as it was before the request;
+- a refusal, or a grant later withdrawn: pause that provider (move its connectors from
+  `CONNECTORS` to `PAUSED` in `collect/run.py`), tell the maintainer, and keep its archive,
+  stored rows, code and tests (§1.3);
+- if a provider offers to supply data (a feed, a file, a key, an export), do not use it. Bring
+  the offer to the maintainer;
+- every request and answer is recorded in `PROVIDERS.md` with its date and the exact wording
+  of the answer; a correspondent's name and the letter itself stay out of the repository
+  (§1.8);
+- the maintainer sends any such request. Claude may draft it, but never sends it.
 
 ### 1.5 Collect only what is permitted
 
