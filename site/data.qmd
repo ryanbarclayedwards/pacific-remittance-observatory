@@ -6,7 +6,7 @@ toc: true
 ```{ojs}
 //| output: false
 import {load, num, fmtTs, fmtDate, fmtNum, AUTOMATED_START, isActiveIn, isProviderRow, isBenchmark, place,
-  BANK_NAME, moreDetail, sourceNote} from "./common.js"
+  BANK_NAME, moreDetail, sourceNote, pausedNotes} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -143,6 +143,10 @@ html`<div class="table-wrap"><table class="obs-table table table-sm">
     <td>${STATUS_PLAIN[d.availability_status] ?? d.availability_status}${d.availability_status !== "observed" ? html`<br><span class="status-note">${d.status_detail}</span>` : ""}</td>
     <td>${newest ? fmtTs(newest) : "None"}${age != null && age > 3 ? html`<br><strong>${age} days old</strong>` : ""}</td></tr>`
 })}</tbody></table></div>`
+```
+
+```{ojs}
+html`${pausedNotes(html, rows.filter(d => !active(d) && isProviderRow(d)), fmtTs)}`
 ```
 
 ### Recent runs

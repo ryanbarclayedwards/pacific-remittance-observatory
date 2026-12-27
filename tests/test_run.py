@@ -89,7 +89,7 @@ def test_main_exits_nonzero_when_nothing_written(monkeypatch):
     assert run_mod.main(["--all"]) == 1
 
 
-@pytest.mark.parametrize("cid", list(run_mod.CONNECTORS))
+@pytest.mark.parametrize("cid", list(run_mod.CONNECTORS) + list(run_mod.PAUSED))
 def test_registry_metadata_matches_connector_constants(cid):
     """The static error-row metadata must not drift from the connector's own constants.
 
@@ -98,7 +98,7 @@ def test_registry_metadata_matches_connector_constants(cid):
     a skip until Round 11 (reports/11-samoa.md §5.1), which let a registry entry pointing at a
     missing module pass CI. collect/run.py still survives such a failure at run time, writing an
     archived error row; the test suite must not."""
-    meta = run_mod.CONNECTORS[cid]
+    meta = {**run_mod.CONNECTORS, **run_mod.PAUSED}[cid]
     try:
         mod = importlib.import_module(meta["module"])
     except Exception as exc:  # noqa: BLE001 -- any import failure is a failure here
@@ -112,3 +112,16 @@ def test_registry_metadata_matches_connector_constants(cid):
     assert er["provider_name_raw"] == mod.PROVIDER_NAME_RAW
     assert meta["provider_slug"] == mod.PROVIDER_ID
     assert mod.CONNECTOR_ID == cid
+
+
+def test_wise_is_paused_and_never_run(monkeypatch):
+    """Maintainer decision 2026-12-27: Wise's terms prohibit automated access without written
+    permission. No Wise connector is in the registry, and naming one is refused before any
+    import or request."""
+    assert not [c for c in run_mod.CONNECTORS if c.startswith("wise")]
+    assert sorted(run_mod.PAUSED) == ["wise.aud_fjd", "wise.aud_wst", "wise.nzd_top", "wise.nzd_wst"]
+    imported = []
+    monkeypatch.setattr(run_mod.importlib, "import_module", lambda name: imported.append(name))
+    with pytest.raises(SystemExit):
+        run_mod.run_all(["wise.nzd_top"])
+    assert imported == []

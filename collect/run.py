@@ -135,75 +135,6 @@ CONNECTORS: dict[str, dict] = {
             "provider_name_raw": "OrbitRemit",
         },
     },
-    "wise.aud_fjd": {
-        "module": "collect.wise.aud_fjd",
-        "provider_slug": "wise",
-        "error_row": {
-            "source_url": "https://wise.com/au/currency-converter/aud-to-fjd-rate",
-            "connector_version": "0.1.0",
-            "methodology_version": "0.13",
-            "collection_method": "public_quote",
-            "origin_country_iso3": "AUS",
-            "origin_currency": "AUD",
-            "destination_country_iso3": "FJI",
-            "destination_currency": "FJD",
-            "amount_sent": 1000.0,
-            "provider_id": "wise",
-            "provider_name_raw": "Wise",
-        },
-    },
-    "wise.nzd_top": {
-        "module": "collect.wise.nzd_top",
-        "provider_slug": "wise",
-        "error_row": {
-            "source_url": "https://wise.com/nz/currency-converter/nzd-to-top-rate",
-            "connector_version": "0.1.1",
-            "methodology_version": "0.13",
-            "collection_method": "public_quote",
-            "origin_country_iso3": "NZL",
-            "origin_currency": "NZD",
-            "destination_country_iso3": "TON",
-            "destination_currency": "TOP",
-            "amount_sent": 1000.0,
-            "provider_id": "wise",
-            "provider_name_raw": "Wise",
-        },
-    },
-    # Round 11: Wise Samoa, after benchmarks.cbs was observed from GitHub Actions.
-    "wise.aud_wst": {
-        "module": "collect.wise.aud_wst",
-        "provider_slug": "wise",
-        "error_row": {
-            "source_url": "https://wise.com/au/currency-converter/aud-to-wst-rate",
-            "connector_version": "0.1.0",
-            "methodology_version": "0.13",
-            "collection_method": "public_quote",
-            "origin_country_iso3": "AUS",
-            "origin_currency": "AUD",
-            "destination_country_iso3": "WSM",
-            "destination_currency": "WST",
-            "amount_sent": 1000.0,
-            "provider_id": "wise",
-            "provider_name_raw": "Wise",
-        },
-    },
-    "wise.nzd_wst": {
-        "module": "collect.wise.nzd_wst",
-        "provider_slug": "wise",
-        "error_row": {
-            "source_url": "https://wise.com/nz/currency-converter/nzd-to-wst-rate",
-            "connector_version": "0.1.0",
-            "methodology_version": "0.13",
-            "collection_method": "public_quote",
-            "origin_country_iso3": "NZL",
-            "origin_currency": "NZD",
-            "destination_country_iso3": "WSM",
-            "destination_currency": "WST",
-            "amount_sent": 1000.0,
-            "provider_id": "wise",
-            "provider_name_raw": "Wise",
-        },
-    },
     # Round 11: OrbitRemit Samoa, after benchmarks.cbs was observed from GitHub Actions.
     "orbitremit.aud_wst": {
         "module": "collect.orbitremit.aud_wst",
@@ -298,6 +229,85 @@ CONNECTORS: dict[str, dict] = {
     # Do not re-add it from another network: that would be a way round a block (CLAUDE.md 1.5).
 }
 
+# Paused by the maintainer, 2026-12-27 (PROVIDERS.md; scratch/round-14/terms-review.md): Wise's
+# Australian and New Zealand Customer Agreements, clause 8.2(c), prohibit using "any robot,
+# spider, other automatic device, or manual process to monitor or copy our websites without our
+# prior written permission". These connectors are not in CONNECTORS, so `--all` never runs them,
+# no request is made to wise.com, and the health checks (collect/report_failures.py, which read
+# CONNECTORS) do not treat the gap as a failure. Code, tests, stored rows and archive are kept.
+# Re-adding one to CONNECTORS is a maintainer decision.
+PAUSED: dict[str, dict] = {
+    "wise.aud_fjd": {
+        "module": "collect.wise.aud_fjd",
+        "provider_slug": "wise",
+        "error_row": {
+            "source_url": "https://wise.com/au/currency-converter/aud-to-fjd-rate",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.13",
+            "collection_method": "public_quote",
+            "origin_country_iso3": "AUS",
+            "origin_currency": "AUD",
+            "destination_country_iso3": "FJI",
+            "destination_currency": "FJD",
+            "amount_sent": 1000.0,
+            "provider_id": "wise",
+            "provider_name_raw": "Wise",
+        },
+    },
+    "wise.nzd_top": {
+        "module": "collect.wise.nzd_top",
+        "provider_slug": "wise",
+        "error_row": {
+            "source_url": "https://wise.com/nz/currency-converter/nzd-to-top-rate",
+            "connector_version": "0.1.1",
+            "methodology_version": "0.13",
+            "collection_method": "public_quote",
+            "origin_country_iso3": "NZL",
+            "origin_currency": "NZD",
+            "destination_country_iso3": "TON",
+            "destination_currency": "TOP",
+            "amount_sent": 1000.0,
+            "provider_id": "wise",
+            "provider_name_raw": "Wise",
+        },
+    },
+    "wise.aud_wst": {
+        "module": "collect.wise.aud_wst",
+        "provider_slug": "wise",
+        "error_row": {
+            "source_url": "https://wise.com/au/currency-converter/aud-to-wst-rate",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.13",
+            "collection_method": "public_quote",
+            "origin_country_iso3": "AUS",
+            "origin_currency": "AUD",
+            "destination_country_iso3": "WSM",
+            "destination_currency": "WST",
+            "amount_sent": 1000.0,
+            "provider_id": "wise",
+            "provider_name_raw": "Wise",
+        },
+    },
+    "wise.nzd_wst": {
+        "module": "collect.wise.nzd_wst",
+        "provider_slug": "wise",
+        "error_row": {
+            "source_url": "https://wise.com/nz/currency-converter/nzd-to-wst-rate",
+            "connector_version": "0.1.0",
+            "methodology_version": "0.13",
+            "collection_method": "public_quote",
+            "origin_country_iso3": "NZL",
+            "origin_currency": "NZD",
+            "destination_country_iso3": "WSM",
+            "destination_currency": "WST",
+            "amount_sent": 1000.0,
+            "provider_id": "wise",
+            "provider_name_raw": "Wise",
+        },
+    },
+}
+PAUSED_SINCE = "2026-12-27"
+
 
 def new_collection_run_id() -> str:
     return f"run-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{uuid.uuid4().hex[:8]}"
@@ -350,6 +360,10 @@ def connector_failure_row(cid: str, stage: str, exc: BaseException, collection_r
 
 def run_all(connector_ids: list[str] | None = None) -> list[dict]:
     ids = connector_ids or list(CONNECTORS)
+    paused = [cid for cid in ids if cid in PAUSED]
+    if paused:
+        # Never a request to a paused provider, even when named on the command line.
+        raise SystemExit(f"collect.run: {', '.join(paused)} paused since {PAUSED_SINCE}; not run (see PAUSED)")
     collection_run_id = new_collection_run_id()
     all_observations: list[dict] = []
 

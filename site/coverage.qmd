@@ -70,8 +70,10 @@ providers it does observe even less representative of the market.
 The collector covers three destinations: Tonga, Fiji and Samoa. **From New Zealand, no bank's
 price is collected for any of them.** That includes New Zealand → Samoa, which was 13% of the
 comparisons on Send Money Pacific between August 2021 and May 2023, more than any corridor
-except one, according to a 2023 review of that programme. Only two money transfer operators, OrbitRemit and Wise, are
-collected on that corridor. For the New Zealand banks:
+except one, according to a 2023 review of that programme. Only money transfer operators are
+collected on that corridor ([Latest prices](latest.qmd) lists them); Wise was among them until
+26 December 2026, when we paused it because its terms prohibit automated access. For the New
+Zealand banks:
 
 - **BNZ:** unreachable from the collector (above).
 - **ANZ (New Zealand), Westpac (New Zealand) and ASB:** they block automated access.

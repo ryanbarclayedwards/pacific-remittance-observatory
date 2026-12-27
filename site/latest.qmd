@@ -7,7 +7,7 @@ page-layout: full
 ```{ojs}
 //| output: false
 import {load, num, fmtTs, fmtDate, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout,
-  isActiveIn, RETIRED, RETIRED_FALLBACK, ACROSS_DESTINATIONS, nzdTopFlag, flagNote, isFlagged, FLAG_NOTE,
+  isActiveIn, RETIRED, RETIRED_FALLBACK, pausedNotes, ACROSS_DESTINATIONS, nzdTopFlag, flagNote, isFlagged, FLAG_NOTE,
   METHOD_PLAIN, BANK_NAME, DESTINATION_ORDER, ORIGIN_ORDER, MONEY, moreDetail, sourceNote} from "./common.js"
 common = load(d3)
 manifest = common.manifest
@@ -114,8 +114,8 @@ html`${destinations.map(dst => {
     ${main.length ? priceTable(main) : html`<p class="status-note">No provider has a recorded price for ${MONEY[o]}1,000 on this route.</p>`}`
   })}
   ${others.length ? moreDetail(html, `Other amounts sent to ${place(dst)}`, html`
-    <p class="status-note">Only providers collected at these amounts are shown. ANZ is collected at 200, 500 and 1,000;
-    OrbitRemit from 200 to 10,000; Wise at 1,000 only.</p>
+    <p class="status-note">Only providers collected at these amounts are shown. ANZ, IMEX and Rocket Remit are
+    collected at 200, 500 and 1,000; OrbitRemit from 200 to 10,000.</p>
     ${ORIGIN_ORDER.filter(o => others.some(d => d.origin_currency === o)).map(o => html`<h4>From ${place(o)}</h4>
       ${priceTable(others.filter(d => d.origin_currency === o), {withAmount: true})}`)}`) : ""}`
 })}`
@@ -208,14 +208,18 @@ ${sourceNote(html, "I1, I13, I14, H3")}`)
 ```
 
 ```{ojs}
-retiredLatest.length === 0 ? html`` : moreDetail(html, "Providers no longer collected", html`
+html`${pausedNotes(html, retiredRows, fmtTs)}`
+```
+
+```{ojs}
+retiredLatest.length === 0 ? html`` : moreDetail(html, retiredLatest.some(d => (RETIRED[d.connector_id] ?? {}).paused) ? "Providers paused or no longer collected" : "Providers no longer collected", html`
 <p class="status-note">These prices are <strong>not current</strong> and are not comparable with the tables
 above. They remain in the data and on <a href="over-time.qmd">Over time</a> as dated points.</p>
 ${Array.from(d3.group(retiredLatest, d => d.connector_id)).map(([cid, rs]) => {
   const r = RETIRED[cid] ?? RETIRED_FALLBACK
   const d0 = rs[0]
   return html`<h4>${d0.provider_name_raw}, ${place(d0.origin_currency)} → ${place(d0.destination_currency)}: last checked ${fmtTs(d3.max(rs, d => d.collected_at))}</h4>
-  <p class="status-note">${r.since ? `Not collected automatically since ${r.since}. ` : ""}${r.why}</p>
+  <p class="status-note">${r.paused ? `Collection paused by us on ${r.since}; the price below is its last, not a current one. ` : r.since ? `Not collected automatically since ${r.since}. ` : ""}${r.why}</p>
   ${priceTable(rs, {withAmount: true})}`
 })}`)
 ```

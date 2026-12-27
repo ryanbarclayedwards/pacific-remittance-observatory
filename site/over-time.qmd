@@ -6,7 +6,7 @@ toc: true
 ```{ojs}
 //| output: false
 import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, ACROSS_DESTINATIONS, NZD_TOP_OFFSET, isFlagged, FLAG_NOTE,
-  BANK_NAME, BANK_SHORT, moreDetail, sourceNote} from "./common.js"
+  BANK_NAME, BANK_SHORT, moreDetail, sourceNote, pausedNotes} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -169,6 +169,10 @@ Plot.plot({
 
 ```{ojs}
 autoSeg.some(isPromo) ? html`<p class="status-note">${PROMO_NOTE}</p>` : html``
+```
+
+```{ojs}
+html`${pausedNotes(html, autoSeg, fmtTs)}`
 ```
 
 ::: {.status-note}

@@ -80,10 +80,27 @@ export const isActiveIn = manifest => d =>
 
 // Why a connector left the registry: one line each, shown on Latest prices. A retired connector
 // missing here still moves out of the live tables; it is shown with the fallback line.
+// paused: true means we stopped it ourselves (a decision, not a failure or an outage).
+const WISE_PAUSED = {paused: true, since: "27 December 2026", why: "Paused by us: Wise's customer agreements (Australia and New Zealand, clause 8.2(c)) prohibit using \"any robot, spider, other automatic device, or manual process to monitor or copy our websites without our prior written permission\". This was not a collection failure or an outage."}
 export const RETIRED = ({
+  "wise.aud_fjd": WISE_PAUSED, "wise.aud_wst": WISE_PAUSED, "wise.nzd_top": WISE_PAUSED, "wise.nzd_wst": WISE_PAUSED,
   bnz: {since: "13 December 2026", why: "Reclassified as not observable: its page timed out on every attempt from the collector's cloud host (GitHub Actions), though it loaded from a residential connection on 10 December 2026. It is not collected from anywhere else, because that could be a way round a block."},
 })
 export const RETIRED_FALLBACK = {since: null, why: "No longer in the collector's registry."}
+
+// One line per provider we paused ourselves, for any page showing its rows: when, why, and the
+// date of its last price, so a paused provider is never read as an outage or a current price.
+export function pausedNotes(html, rows, fmtTs) {
+  const by = new Map()
+  for (const d of rows) {
+    const r = RETIRED[d.connector_id]
+    if (!r || !r.paused || d.availability_status !== "observed") continue
+    const k = d.provider_name_raw, cur = by.get(k)
+    if (!cur || d.collected_at > cur.last) by.set(k, {name: k, r, last: d.collected_at})
+  }
+  return Array.from(by.values()).map(p => html`<p class="status-note"><strong>${p.name}: collection paused by us on ${p.r.since}.</strong>
+    Its last price was read ${fmtTs(p.last)}; nothing after that date is an outage or a missing price. ${p.r.why}</p>`)
+}
 
 // What is being collected now: provider x corridor with an observed row in the newest month of
 // data, from a connector still in the registry (pass isActiveIn(manifest) as `active`).
@@ -153,3 +170,4 @@ export const callout = (html, n) => html`<div class="callout callout-style-defau
 <div class="callout-header d-flex align-content-center"><div class="callout-icon-container"><i class="callout-icon"></i></div>
 <div class="callout-title-container flex-fill"><span class="screen-reader-only">Warning</span>${n.title}</div></div>
 <div class="callout-body-container callout-body"><p>${n.body}</p></div></div>`
+
