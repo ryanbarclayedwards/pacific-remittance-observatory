@@ -78,6 +78,7 @@ import pandas as pd
 from collect.benchmark_lookup import (
     MAX_CARRY_FORWARD_DAYS,
     PUBLISHER_TZ,
+    is_conflict_at,
     load_published_rates_from_store,
     resolve_benchmark_rate,
 )
@@ -115,6 +116,10 @@ REASONS = {
         "cannot be added to the cost."
     ),
 }
+# Approved by the maintainer 2026-12-27 (CLAIMS H7). Wording only: the status stays
+# no_benchmark and rule 5 (METHODOLOGY §2.3) is unchanged.
+CONFLICT_REASON = ("No {bname} rate can be used for this quote: on the latest date available, it "
+                   "published two different rates for this currency, and neither is used.")
 FEE_ON_TOP_NOTE = " The fee, charged on top of the amount sent, is included (METHODOLOGY §2.2, v0.16)."
 
 
@@ -187,10 +192,11 @@ def compute_for_observation(
     oid = row.get("observation_id", "")
     bname = BENCHMARK_NAMES.get(benchmark_source, benchmark_source)
 
-    def no(status: str) -> CostResult:
+    def no(status: str, conflict: bool = False) -> CostResult:
         reason = REASONS[status]
         if status == "no_benchmark":
-            reason = f"No {bname} rate for this date and origin currency."
+            reason = (CONFLICT_REASON.format(bname=bname) if conflict
+                      else f"No {bname} rate for this date and origin currency.")
         return CostResult(oid, None, status, reason)
 
     if row.get("availability_status") != "observed":
@@ -215,7 +221,10 @@ def compute_for_observation(
         res = resolve_benchmark_rate(collected, row["origin_currency"], publications,
                                      publisher_tz=PUBLISHER_TZ[benchmark_source])
     if res is None or (res.is_carried_forward and not carry_forward):
-        return no("no_benchmark")
+        conflict = (res is None and basis == "time"
+                    and is_conflict_at(collected, row["origin_currency"], publications,
+                                       publisher_tz=PUBLISHER_TZ[benchmark_source]))
+        return no("no_benchmark", conflict)
 
     if fee_on_top:
         fee = float(row["fee"])

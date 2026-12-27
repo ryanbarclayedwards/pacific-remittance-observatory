@@ -141,6 +141,25 @@ def _resolve_at(at: datetime, currency: str, publications: dict, tz: ZoneInfo | 
         raise ValueError("time-basis matching needs a timezone-aware datetime")
     if tz is None:
         raise ValueError("time-basis matching needs the publisher's time zone")
+    found = _latest_available(at, currency, publications, tz)
+    if found is None:
+        return None
+    offset, candidate_date, pub = found
+    if isinstance(pub, ConflictingPublication):
+        return None
+    return BenchmarkResolution(
+        rate=pub.rate,
+        is_carried_forward=offset > 0,
+        age_days=offset,
+        source_observation_id=pub.observation_id,
+        source_date=candidate_date,
+        available_from=pub.available_from,
+    )
+
+
+def _latest_available(at: datetime, currency: str, publications: dict, tz: ZoneInfo):
+    """(offset, stated date, publication) of the most recent publication available at `at`,
+    within MAX_CARRY_FORWARD_DAYS; None if there is none. May be a ConflictingPublication."""
     quote_local_date = at.astimezone(tz).date()
     for offset in range(0, MAX_CARRY_FORWARD_DAYS + 1):
         candidate_date = quote_local_date - timedelta(days=offset)
@@ -149,17 +168,16 @@ def _resolve_at(at: datetime, currency: str, publications: dict, tz: ZoneInfo | 
             continue
         if pub.available_from > at:
             continue  # not yet shown to be published at the quote's moment
-        if isinstance(pub, ConflictingPublication):
-            return None
-        return BenchmarkResolution(
-            rate=pub.rate,
-            is_carried_forward=offset > 0,
-            age_days=offset,
-            source_observation_id=pub.observation_id,
-            source_date=candidate_date,
-            available_from=pub.available_from,
-        )
+        return offset, candidate_date, pub
     return None
+
+
+def is_conflict_at(at: datetime, currency: str, publications: dict, *, publisher_tz: ZoneInfo) -> bool:
+    """True when the quote gets no benchmark because the most recent stated date available to it
+    carries two different rates (METHODOLOGY §2.3 rule 5). Used only to explain the gap in
+    words; it never changes which rate, if any, is used."""
+    found = _latest_available(at, currency, publications, publisher_tz)
+    return found is not None and isinstance(found[2], ConflictingPublication)
 
 
 def end_of_local_day(d: date, tz: ZoneInfo) -> datetime:

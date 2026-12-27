@@ -185,3 +185,27 @@ def test_fee_included_or_not_stated_is_unchanged(tmp_path, includes):
 
 def test_fee_on_top_formula_reduces_to_round4_with_no_fee():
     assert cost.cost_pct_fee_on_top(200.0, 285.0, 1.5, 0.0) == pytest.approx(cost.cost_pct_value(200.0, 285.0, 1.5))
+
+
+def test_conflicting_publication_reason_names_the_conflict():
+    """CLAIMS H7, maintainer-approved wording 2026-12-27: a quote whose latest available NRBT
+    date carries two different rates is still no_benchmark (rule 5 unchanged), but its reason
+    says why. A plain gap keeps the old reason."""
+    from datetime import datetime, timezone
+    from collect.benchmark_lookup import ConflictingPublication, Publication, PUBLISHER_TZ, is_conflict_at
+    import datetime as dt
+    tz = PUBLISHER_TZ["nrbt"]
+    seen = datetime(2026, 12, 22, 23, 40, tzinfo=timezone.utc)
+    pubs = {(dt.date(2026, 12, 23), "NZD"): ConflictingPublication((1.336898, 1.339047), seen)}
+    at = datetime(2026, 12, 23, 23, 39, tzinfo=timezone.utc)
+    assert is_conflict_at(at, "NZD", pubs, publisher_tz=tz)
+    assert not is_conflict_at(at, "AUD", pubs, publisher_tz=tz)
+    row = {"observation_id": "x", "availability_status": "observed", "amount_received": "1300",
+           "fee": "0", "amount_sent": "1000", "origin_currency": "NZD", "destination_currency": "TOP",
+           "collected_at": at.isoformat(), "connector_id": "imex", "amount_sent_includes_fee": ""}
+    res = cost.compute_for_observation(row, {}, benchmark_source="nrbt", publications=pubs)
+    assert res.cost_status == "no_benchmark"
+    assert "two different rates" in res.cost_reason
+    row["origin_currency"] = "AUD"
+    res = cost.compute_for_observation(row, {}, benchmark_source="nrbt", publications=pubs)
+    assert res.cost_reason == "No National Reserve Bank of Tonga rate for this date and origin currency."
