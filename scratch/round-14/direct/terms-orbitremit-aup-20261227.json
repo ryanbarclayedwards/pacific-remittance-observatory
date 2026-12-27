@@ -1,0 +1,43 @@
+{
+ "url": "https://www.orbitremit.com/legal/acceptable-use-policy",
+ "final_url": "https://www.orbitremit.com/legal/acceptable-use-policy",
+ "requested_utc": "2026-12-27T01:10:13+00:00",
+ "user_agent": "PacificRemittanceObservatory/0.2 (+https://github.com/ryanbarclayedwards/pacific-remittance-observatory)",
+ "status": 200,
+ "response_headers": {
+  "date": "Sun, 27 Dec 2026 01:10:14 GMT",
+  "content-type": "text/html; charset=utf-8",
+  "transfer-encoding": "chunked",
+  "connection": "keep-alive",
+  "cache-control": "s-maxage=300, stale-while-revalidate=31535700",
+  "x-xss-protection": "1; mode=block",
+  "permissions-policy": "microphone=(), display-capture=()",
+  "set-cookie": "[value not stored]",
+  "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+  "x-nextjs-cache": "MISS",
+  "x-nextjs-prerender": "1",
+  "x-nextjs-stale-time": "300",
+  "via": "1.1 google",
+  "link": "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\"; title=\"LLM-readable site index\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\"; title=\"OrbitRemit agent capabilities\"",
+  "strict-transport-security": "max-age=31536000",
+  "cf-cache-status": "DYNAMIC",
+  "expect-ct": "max-age=86400, enforce",
+  "referrer-policy": "same-origin",
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "SAMEORIGIN",
+  "content-encoding": "gzip",
+  "server": "cloudflare",
+  "cf-ray": "a70471c00e894877-BNE",
+  "alt-svc": "h3=\":443\"; ma=86400"
+ },
+ "sha256": "6d480cdb18b87c17069a278a89bfa337dba7fdbba85b204927a55eaba0c6aa13",
+ "bytes": 78913,
+ "text": "Home / Legal / Acceptable Use Policy Acceptable Use Policy (AUP) This Policy was last updated on 12 August 2019. Further changes or updates to this policy will be made available on the Updates page of our website. How You Can and Cannot Use our Services You may use our website, App and Services only for the purpose of finding out about, accessing or using the Services. When using our Services, you must do so in a manner that is lawful, ethical and considerate of other users and potential users. You may not use our Services in any way that: is unlawful or fraudulent, abusive, harmful or attempts to evade tax assumes another person's identity or authority compromises the security of any OrbitRemit Service, App, website or third party network, system, server, or account to impersonate OrbitRemit, OrbitRemit personnel or any other person or entity in any way that restricts or inhibits anyone's use of OrbitRemit's services attempts to reverse engineer, dissemble or otherwise misuse OrbitRemit's intellectual property rights in the Services, website or App introduces or is likely to introduce harmful programs such as viruses or spyware provides or operates financial services without a required licence When using our Services you must: guard against any misuse which aims to disrupt our website, the Services or any third party; not copy or use any part of our Services in breach of our Terms not access our Services without appropriate authority not interfere with, damage, or disrupt our Services, website; the equipment or network on which our website operates or is stored, not use your Account in a way that is likely to result in complaints, disputes, reversals, chargebacks, or other liabilities to any person What we can do if you breach this AUP If we consider that you have breached this AUP we may: terminate or suspend your use of or Services; if we consider it appropriate report such action to any regulatory or other relevant legal authority and/or take legal action against you Changes to this AUP We may change this Acceptable Use Policy at any time by amending this page. Meanings Words defined in our Terms have the same meaning in this AUP Services includes the provision of our website and App Use in this AUP includes visiting or browsing the website, downloading the App, searching or using the App or website. Doing something referred to in this AUP includes attempting to do such thing. Products OrbitRemit Personal OrbitPlatinum Resources Help centre Currency converter How it works Destinations Send money to the Philippines Send money to India Send money to Indonesia Send money to Nepal Send money to Sri Lanka View all destinations Company About OrbitRemit Blog Security Partners and sponsorships Careers Trustpilot reviews NZ government transfers IRD transfers MSD transfers MOJ transfers New Zealand: OrbitRemit is registered with the Department of Internal Affairs (DIA) as a money remitter. OrbitRemit is listed as a reporting entity with Company Number: 2174112 and NZBN: 9429032555066. Financial Service Providers Registration: FSP7721. 1/182 Vivian Street, Te Aro, Wellington, 6011, New Zealand Australia: OrbitRemit holds an Australian Financial Services Licence (AFSL) and is regulated by the Australian Securities and Investments Commission (ASIC). OrbitRemit is registered with the Australian Transaction Reports and Analysis Centre (AUSTRAC) as a money remitter. AFSL number: 470646. AUSTRAC registration number: IND100439420-001. 388 George St, Sydney, NSW 2000, Australia Privacy policy · Terms and conditions · Manage cookie preferences © Copyright 2008 - 2026 OrbitRemit Limited Products OrbitRemit Personal OrbitPlatinum Resources Help centre Currency converter How it works Destinations Send money to the Philippines Send money to India Send money to Indonesia Send money to Nepal Send money to Sri Lanka View all destinations Company About OrbitRemit Blog Security Partners and sponsorships Careers Trustpilot reviews NZ government transfers IRD transfers MSD transfers MOJ transfers New Zealand: OrbitRemit is registered with the Department of Internal Affairs (DIA) as a money remitter. OrbitRemit is listed as a reporting entity with Company Number: 2174112 and NZBN: 9429032555066. Financial Service Providers Registration: FSP7721. 1/182 Vivian Street, Te Aro, Wellington, 6011, New Zealand Australia: OrbitRemit holds an Australian Financial Services Licence (AFSL) and is regulated by the Australian Securities and Investments Commission (ASIC). OrbitRemit is registered with the Australian Transaction Reports and Analysis Centre (AUSTRAC) as a money remitter. AFSL number: 470646. AUSTRAC registration number: IND100439420-001. 388 George St, Sydney, NSW 2000, Australia Privacy policy · Terms and conditions · Manage cookie preferences © Copyright 2008 - 2026 OrbitRemit Limited",
+ "terms_links": [
+  "/legal",
+  "/legal/acceptable-use-policy",
+  "/legal/privacy-policy",
+  "/legal/terms-of-use",
+  "/legal/updates"
+ ]
+}
