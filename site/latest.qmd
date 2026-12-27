@@ -7,7 +7,7 @@ page-layout: full
 ```{ojs}
 //| output: false
 import {load, num, fmtTs, fmtDate, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout,
-  isActiveIn, RETIRED, RETIRED_FALLBACK, pausedNotes, ACROSS_DESTINATIONS, nzdTopFlag, flagNote, isFlagged, FLAG_NOTE,
+  isActiveIn, RETIRED, RETIRED_FALLBACK, pausedNotes, unchangedRateNotes, ACROSS_DESTINATIONS, nzdTopFlag, flagNote, isFlagged, FLAG_NOTE,
   METHOD_PLAIN, BANK_NAME, DESTINATION_ORDER, ORIGIN_ORDER, MONEY, moreDetail, sourceNote} from "./common.js"
 common = load(d3)
 manifest = common.manifest
@@ -87,6 +87,7 @@ priceTable = (rs, {withAmount = false} = {}) => html`<div class="table-wrap"><ta
   <td class="headline-num">${fmtNum(num(d.amount_received))} ${d.destination_currency}${youPay(d)}</td>
   <td>${feeCell(d)}</td><td>${costCell(d)}</td><td>${howCell(d)}</td><td>${whenCell(d)}</td></tr>`)}</tbody></table></div>
 ${rs.some(d => isOrbitScenario(d) || isFirstTransfer(d)) ? html`<p class="status-note table-foot">${FIRST_NOTE}</p>` : ""}
+${unchangedRateNotes(html, rs, rows)}
 ${rs.filter(isOrbitScenario).slice(0, 1).map(d => html`<p class="status-note table-foot">OrbitRemit, later transfers: ${laterFee(d) ? `a fee OrbitRemit states as "${laterFee(d)} per transaction"` : "a per-transaction fee"}, at an exchange rate it does not publish, so no price is shown for returning customers.</p>`)}`
 ```
 

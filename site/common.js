@@ -171,3 +171,23 @@ export const callout = (html, n) => html`<div class="callout callout-style-defau
 <div class="callout-title-container flex-fill"><span class="screen-reader-only">Warning</span>${n.title}</div></div>
 <div class="callout-body-container callout-body"><p>${n.body}</p></div></div>`
 
+
+// Maintainer decision 2026-12-27, to be reassessed on 11 January 2027: wherever a cost from one of
+// these connectors is shown, say that its published rate has not moved. The note is computed
+// from the stored rows, so it disappears by itself on the first day the rate for that route
+// differs from the first one recorded.
+export const UNCHANGED_RATE_NOTES = ({imex: "IMEX's published rate has not changed since we began collecting it."})
+export function unchangedRateNotes(html, shown, allRows) {
+  const notes = []
+  for (const [cid, text] of Object.entries(UNCHANGED_RATE_NOTES)) {
+    const routes = new Set(shown.filter(d => d.connector_id === cid).map(d => `${d.origin_currency}|${d.destination_currency}`))
+    if (!routes.size) continue
+    const still = [...routes].every(k => {
+      const rates = new Set(allRows.filter(d => d.connector_id === cid && d.availability_status === "observed"
+        && `${d.origin_currency}|${d.destination_currency}` === k && d.provider_fx_rate !== "").map(d => Number(d.provider_fx_rate)))
+      return rates.size === 1
+    })
+    if (still) notes.push(html`<p class="status-note table-foot">${text}</p>`)
+  }
+  return notes
+}

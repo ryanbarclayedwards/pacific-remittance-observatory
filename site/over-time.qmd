@@ -6,7 +6,7 @@ toc: true
 ```{ojs}
 //| output: false
 import {load, num, fmtTs, fmtNum, AUTOMATED_START, isBenchmark, isProviderRow, place, benchmarkNotes, callout, ACROSS_DESTINATIONS, NZD_TOP_OFFSET, isFlagged, FLAG_NOTE,
-  BANK_NAME, BANK_SHORT, moreDetail, sourceNote, pausedNotes} from "./common.js"
+  BANK_NAME, BANK_SHORT, moreDetail, sourceNote, pausedNotes, unchangedRateNotes} from "./common.js"
 common = load(d3)
 manifest = common.manifest
 outages = common.outages
@@ -263,6 +263,10 @@ costRows.length === 0 ? md`*No total cost can be computed for ${place(dest)} yet
       channels: {Provider: "provider_name_raw", Price: d => d.collection_method === "manual_audit" ? "" : priceType(d), Source: "source_url", "Central bank": d => BANK_NAME[d.c.benchmark_source] ?? d.c.benchmark_source, "Rate dated": d => d.c.benchmark_source_date, "Days old": d => d.c.benchmark_age_days, "Rate flagged": d => isFlagged(d.c.benchmark_quality_flag) ? "yes" : "no"}, tip: true}))
   ]
 })
+```
+
+```{ojs}
+html`${unchangedRateNotes(html, autoCost, observed)}`
 ```
 
 ```{ojs}
