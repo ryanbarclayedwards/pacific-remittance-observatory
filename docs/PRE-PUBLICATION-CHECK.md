@@ -112,6 +112,21 @@ visibility (public vs. private) — before pushing, not after.
 git remote -v
 ```
 
+## 9. Publishing the site: advice first
+
+**Maintainer decision, 2026-12-27.** The site (`site/`, GitHub Pages) is not published, and
+`site.yml` is not run to deploy it, until the maintainer has confirmed in writing, in the
+conversation or a commit, that they have had advice on both of these:
+
+- the reuse, copying and publication clauses in providers' terms
+  (`scratch/round-14/terms-review.md`, and `PROVIDERS.md` rows marked "reuse terms under
+  review");
+- the third-party pages archived in this repository (`archive/` and the saved pages under
+  `scratch/`), and whether they may be published.
+
+This is a gate, not a checklist item: passing sections 1–8 does not clear it. It applies to
+the site only. Pushing this repository's code and data is governed by CLAUDE.md §4 and §1.8.
+
 ## Then, and only then
 
 Push. Watch the first CI run. Fix what breaks.
